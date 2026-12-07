@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.28)
 
 # NOTE: update EXECUTABLE_NAME in .github/workflows/cmake.yml when changing executable name in this file
-# for now, the project name is used as the executable name
-set(MAIN_PROJECT_NAME "oop")
+# Executable and library names are derived from MAIN_PROJECT_NAME.
+set(MAIN_PROJECT_NAME "melody")
 set(MAIN_EXECUTABLE_NAME "${MAIN_PROJECT_NAME}_main")
 set(MAIN_LIBRARY_NAME "${MAIN_PROJECT_NAME}")
 set(TESTS_EXECUTABLE_NAME "${MAIN_PROJECT_NAME}_test")
@@ -30,6 +30,22 @@ include(cmake/RegisterTests.cmake)
 ###############################################################################
 
 # External dependencies with FetchContent
+include(FetchContent)
+
+set(FETCHCONTENT_QUIET OFF CACHE INTERNAL "Override verbose output" FORCE)
+set(FETCHCONTENT_UPDATES_DISCONNECTED ON CACHE INTERNAL "Override update strategy" FORCE)
+set(SFML_WARNINGS_AS_ERRORS OFF)
+
+FetchContent_Declare(
+    SFML
+    SYSTEM
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 3.1.0
+    GIT_SHALLOW 1
+    GIT_PROGRESS ON
+)
+
+FetchContent_MakeAvailable(SFML)
 
 # include(FetchContent)
 #
@@ -53,8 +69,13 @@ include(cmake/RegisterTests.cmake)
 ###############################################################################
 
 # External dependencies with find_package
+find_package(Threads REQUIRED)
 
-# find_package(Threads REQUIRED)
+if(APPLE)
+elseif(UNIX)
+    find_package(X11)
+endif()
+
 
 ###############################################################################
 
@@ -104,11 +125,20 @@ target_include_directories(${MAIN_LIBRARY_NAME} SYSTEM PRIVATE
 ###############################################################################
 
 # Link libraries
+target_link_libraries(${MAIN_EXECUTABLE_NAME} PRIVATE
+    ${MAIN_LIBRARY_NAME}
+    SFML::Graphics
+    SFML::Window
+    SFML::System
+    SFML::Audio
+    Threads::Threads
+)
 
-target_link_libraries(${MAIN_EXECUTABLE_NAME} PRIVATE ${MAIN_LIBRARY_NAME})
+if(APPLE)
+elseif(UNIX)
+    target_link_libraries(${MAIN_EXECUTABLE_NAME} PRIVATE X11)
+endif()
 
-# target_link_directories(${MAIN_EXECUTABLE_NAME} PRIVATE ${<SomeLib>_BINARY_DIR}/lib)
-# target_link_libraries(${MAIN_EXECUTABLE_NAME} <SomeLib>)
 
 ###############################################################################
 

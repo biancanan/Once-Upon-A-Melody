@@ -1,209 +1,360 @@
-# Nu primesc notă pentru că nu am pus titlu și descriere
+# Once Upon a Melody
 
-### Folosiți template-ul corespunzător grupei voastre!
+*Some melodies never truly end. They simply wait for someone to play them again.*
 
-| Laborant  | Link template                                |
-|-----------|----------------------------------------------|
-| Dragoș B  | https://github.com/Ionnier/oop-template      |
-| Tiberiu M | https://github.com/MaximTiberiu/oop-template |
-| Marius MC | https://github.com/mcmarius/oop-template     |
+## About the Game
 
-### Important!
+**Once Upon a Melody** is an educational musical adventure game developed in C++, combining storytelling, classical music, music theory, and interactive instrument-playing experiences.
 
-Aveți voie cu agenți care generează cod doar dacă păstrați AGENTS.md și de `.internal/` *pe toată durata semestrului*.
-Știm că se poate trișa foarte ușor. Ideea nu este să învățați să trișați mai bine, ci să înțelegeți ce faceți.
-Codul generat pus "ca să fie"/pe care nu îl înțelegeți nu se punctează.
+The game aims to provide an engaging environment where players can discover classical music, learn fundamental musical concepts, and develop their musical skills through interactive challenges.
 
-Codul din proiect trebuie să poată fi ușor de înțeles și de modificat de către altcineva. Pentru detalii, veniți la ore.
+## Story
 
-O cerință nu se consideră îndeplinită dacă este realizată doar prin cod generat.
+In the small coastal town of **Evernote Bay**, music was once at the heart of the community. However, over the years, its beloved annual music festival gradually faded into memory.
 
-- **Fără cod de umplutură/fără sens!**
-- **Fără copy-paste!**
-- **Fără variabile globale!**
-- **Fără atribute publice!**
-- **Fără date în cod!** Datele vor fi citite din fișier, rețea sau bază de date, aveți exemple destule.
-- **Obligatoriu** fișiere cu date mai multe din care să citiți, obligatoriu cu biblioteci externe: fișiere (local sau server) sau baze de date
-- obligatoriu (TBD) să integrați cel puțin două biblioteci externe pe lângă cele pentru stocare
+After inheriting **Bohemian Nocturne**, a music shop once owned by their grandfather Arthur, the protagonist discovers an unfinished musical arrangement that holds the key to restoring the town's musical heritage.
 
-**NOU!** Livrabile pentru toate temele:
-- aplicație
-- bibliotecă
-- interfața publică pentru bibliotecă
+Inspired by Franz Liszt's *Liebestraum No. 3*, the player embarks on a journey through four instruments, recovering musical fragments and completing Arthur's unfinished dream.
 
-### Tema 0
+## Planned Features
 
-- [ ] Nume proiect (poate fi schimbat ulterior)
-- [ ] Scurtă descriere a temei alese, ce v-ați propus să implementați
+### Musical Instruments
 
-## Tema 1
+The game will feature four playable instruments, each introducing distinct musical challenges and gameplay mechanics.
 
-#### Cerințe
-- [ ] definirea a minim **3-4 clase** folosind compunere cu clasele definite de voi; moștenirile nu se iau în considerare aici
-- [ ] constructori de inițializare cu parametri pentru fiecare clasă
-- [ ] pentru o aceeași (singură) clasă: constructor de copiere, `operator=` de copiere, destructor
-<!-- - [ ] pentru o altă clasă: constructor de mutare, `operator=` de mutare, destructor -->
-<!-- - [ ] pentru o altă clasă: toate cele 5 funcții membru speciale -->
-- [ ] `operator<<` pentru **toate** clasele pentru afișare (`std::ostream`) folosind compunere de apeluri cu `operator<<`
-- [ ] cât mai multe `const` (unde este cazul) și funcții `private`
-- [ ] implementarea a minim 3 funcții membru publice pentru funcționalități netriviale specifice temei alese, dintre care cel puțin 1-2 funcții mai complexe
-  - nu doar citiri/afișări sau adăugat/șters elemente într-un/dintr-un vector
-- [ ] scenariu de utilizare **cu sens** a claselor definite:
-  - crearea de obiecte și apelarea tuturor funcțiilor membru publice în main
-  - vor fi adăugate în fișierul `tastatura.txt` DOAR exemple de date de intrare de la tastatură (dacă există) pentru a acoperi cât mai multe cazuri; dacă aveți nevoie de date din fișiere, creați alte fișiere separat
-- [ ] minim 52-60% din codul propriu să fie C++, adică să aveți mai mult cod decât ce e inclus în template; testele nu se pun, nu vă luați după procentajul din interfața web; detalii la ore
-- [x] `.gitattributes` configurat corect (nu trebuie făcute modificări aici)
-- [ ] tag de `git`: de exemplu `v0.1`
-- [ ] serviciu de integrare continuă (CI) cu **toate bifele**; exemplu: GitHub Actions
-- [ ] code review #1 2 proiecte
+| Instrument | Chapter |
+|---|---|
+| Piano | Echo of the Notes |
+| Violin | Strings of Memory |
+| Harp | Threads of Harmony |
+| Flute | A Breath of Dreams |
 
-## Tema 2
+### Gameplay
 
-#### Cerințe
-- [ ] separarea codului din clase în `.h` (sau `.hpp`) și `.cpp`
-- [ ] moșteniri:
-  - minim o clasă de bază și **3 clase derivate** din aceeași ierarhie; cele 3 derivate moștenesc aceeași clasă de bază
-  - ierarhia trebuie să fie cu bază proprie, nu derivată dintr-o clasă predefinită
-  - [ ] funcții virtuale (pure) apelate prin pointeri de bază din clasa care conține atributul de tip pointer de bază
-    - minim o funcție virtuală va fi **specifică temei** (i.e. nu simple citiri/afișări sau preluate din biblioteci i.e. draw/update/render)
-    - constructori virtuali (clone): sunt necesari, dar nu se consideră funcții specifice temei
-    - afișare virtuală, interfață non-virtuală
-  - [ ] apelarea constructorului din clasa de bază din constructori din derivate
-  - [ ] clasă cu atribut de tip pointer la o clasă de bază cu derivate; aici apelați funcțiile virtuale prin pointer de bază, eventual prin interfața non-virtuală din bază
-    - [ ] suprascris cc/op= pentru copieri/atribuiri corecte, copy and swap
-    - [ ] `dynamic_cast`/`std::dynamic_pointer_cast` pentru downcast cu sens
-    - [ ] smart pointers (recomandat, opțional)
-- [ ] excepții
-  - [ ] ierarhie proprie cu baza `std::exception` sau derivată din `std::exception`; minim **3** clase pentru erori specifice distincte
-    - clasele de excepții trebuie să trateze categorii de erori distincte (exemplu de erori echivalente: citire fișiere cu diverse extensii)
-  - [ ] utilizare cu sens: de exemplu, `throw` în constructor (sau funcție care întoarce un obiect), `try`/`catch` în `main`
-  - această ierarhie va fi complet independentă de ierarhia cu funcții virtuale
-- [ ] funcții și atribute `static`
-- [ ] STL
-- [ ] cât mai multe `const`
-- [ ] funcții *de nivel înalt*, de eliminat cât mai mulți getters/setters/funcții low-level
-- [ ] minim 75-78% din codul propriu să fie C++; testele nu se pun, nu vă luați după procentajul din interfața web
-- [ ] la sfârșit: commit separat cu adăugarea unei noi clase derivate fără a modifica restul codului, **pe lângă cele 3 derivate deja adăugate** din aceeași ierarhie
-  - noua derivată nu poate fi una existentă care a fost ștearsă și adăugată din nou
-  - noua derivată va fi integrată în codul existent (adică va fi folosită, nu adăugată doar ca să fie)
-- [ ] tag de `git` pe commit cu **toate bifele**: de exemplu `v0.2`
-- [ ] code review #2 2 proiecte
+- Three difficulty levels for each instrument.
+- Interactive instrument simulations.
+- Musical staff and note representation.
+- Note recognition and musical memory challenges.
+- Instrument-specific sound playback.
+- Progressive difficulty and chapter unlocking.
+- Performance evaluation and scoring.
+- An introductory music theory section.
+- Narrative-driven progression.
+- Player progress management.
+- A final musical performance.
 
-## Tema 3
+The musical challenges will be based on selected fragments of Franz Liszt's *Liebestraum No. 3*.
 
-#### Cerințe
-- [ ] 2 șabloane de proiectare (design patterns)
-- [ ] o clasă șablon cu sens; minim **2 instanțieri**
-  - [ ] preferabil și o funcție șablon (template) cu sens; minim 2 instanțieri
-- [ ] minim 80-90% din codul propriu să fie C++; testele nu se pun, nu vă luați după procentajul din interfața web
-<!-- - [ ] o specializare pe funcție/clasă șablon -->
-- [ ] tag de `git` pe commit cu **toate bifele**: de exemplu `v0.3` sau `v1.0`
-- [ ] code review #3 2 proiecte
+## Development Status
 
-## Instrucțiuni de compilare
+The project is currently in its initial development stage.
 
-Proiectul este configurat cu CMake.
+- [x] Game concept and storyline.
+- [x] Definition of the main gameplay mechanics.
+- [x] Selection of the musical composition.
+- [x] Repository initialization.
+- [x] Development environment configuration.
+- [x] SFML 3.1.0 integration.
+- [x] Successful initial build on Windows.
+- [x] Successful execution of the initial template test.
+- [ ] Object-oriented game architecture.
+- [ ] Graphical user interface.
+- [ ] Audio playback system.
+- [ ] Instrument-specific gameplay.
+- [ ] Level progression and scoring system.
+- [ ] Save and load functionality.
+- [ ] Final integration and testing.
 
-Instrucțiuni pentru terminal:
+## Technologies and Tools
 
-1. Pasul de configurare
-```sh
+| Technology | Purpose |
+|---|---|
+| C++23 | Core application development and object-oriented programming |
+| SFML 3.1.0 | Graphics, window management, input events, and audio |
+| CMake | Build configuration and dependency management |
+| MSVC | C++ compiler used for Windows development |
+| CTest | Automated testing |
+| Git | Version control |
+| GitHub | Source code hosting and collaboration |
+| GitHub Actions | Continuous integration |
+| Visual Studio Code | Development environment |
+
+SFML is integrated through CMake's `FetchContent` module, allowing the required dependencies to be downloaded automatically during project configuration.
+
+## Project Structure
+
+The project follows the architecture provided by the Marius MC Object-Oriented Programming template.
+
+| Directory / File | Description |
+|---|---|
+| `app/` | Application entry point and user interaction |
+| `include/` | Public library interface |
+| `src/` | Core library implementation |
+| `src/internal/` | Internal implementation details |
+| `assets/` | Audio, graphical, and musical resources |
+| `tests/` | Automated tests |
+| `ext/` | External dependencies included locally |
+| `cmake/` | Auxiliary CMake configuration modules |
+| `scripts/` | Build, testing, and verification scripts |
+| `.github/` | GitHub Actions workflows |
+| `.internal/` | Template documentation |
+| `CMakeLists.txt` | Main build configuration |
+| `tastatura.txt` | Sample standard input data |
+| `README.md` | Project documentation |
+
+The project is organized into three main deliverables:
+
+- Application executable: `melody_main`
+- Static library: `melody`
+- Public library interface: `include/`
+
+## Getting Started
+
+### Prerequisites
+
+- A C++23-compatible compiler
+- CMake 3.28 or later
+- Git
+- An internet connection for the initial dependency download
+
+For Windows development, the project has been configured and tested using:
+
+- Visual Studio Build Tools 2026
+- MSVC 19.51.36248 (x64)
+- Windows SDK
+- CMake 4.3.1
+- Visual Studio Code
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/biancanan/Once-Upon-A-Melody.git
+cd Once-Upon-A-Melody
+```
+
+### 2. Configure the Development Environment on Windows
+
+Open **x64 Native Tools Command Prompt for VS 2026**.
+
+Navigate to the project directory and launch Visual Studio Code:
+
+```cmd
+cd /d "PATH_TO_PROJECT"
+code .
+```
+
+Replace `PATH_TO_PROJECT` with the actual location of the cloned repository.
+
+This ensures that Visual Studio Code inherits the environment variables required by MSVC and CMake.
+
+Verify the available tools:
+
+```powershell
+cl
+cmake --version
+```
+
+### 3. Configure the Project
+
+```powershell
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-# sau ./scripts/cmake.sh configure
 ```
 
-Sau pe Windows cu GCC folosind Git Bash:
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -G Ninja
-# sau ./scripts/cmake.sh configure -g Ninja
-```
+CMake generates the build files and automatically retrieves SFML 3.1.0 and its dependencies.
 
-Pentru a configura cu ASan, avem opțiunea `-DUSE_ASAN=ON` (nu merge pe Windows cu GCC):
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DUSE_ASAN=ON
-# sau ./scripts/cmake.sh configure -e "-DUSE_ASAN=ON"
-```
+For multi-configuration generators such as Visual Studio, the active build configuration is selected during the build step.
 
+### 4. Build the Project
 
-La acest pas putem cere să generăm fișiere de proiect pentru diverse medii de lucru.
-
-
-2. Pasul de compilare
-```sh
+```powershell
 cmake --build build --config Debug --parallel 6
-# sau ./scripts/cmake.sh build
 ```
 
-Cu opțiunea `parallel` specificăm numărul de fișiere compilate în paralel.
+This command builds the application, the static library, the external dependencies, and the test executable.
 
-3. Pasul de testare
-```sh
+### 5. Run the Tests
+
+```powershell
 ctest --test-dir build -C Debug --output-on-failure
-# sau ./scripts/cmake.sh test
 ```
 
-Testele sunt **condiție, nu punctaj**: CI verde include și testele. Nu se punctează nici numărul
-lor, nici acoperirea (coverage). Testați logica de domeniu din `src/`, prin interfața publică din
-`include/`, fără `std::cin` și fără căi absolute. Ce e greu de testat — UI complex, evenimente
-aleatoare, un server real — rămâne în `app/` și se verifică prin smoke tests și la demo.
+Tests are designed to validate the core application logic through the public library interface, without relying on interactive input or absolute file paths.
 
-4. Pasul de instalare (opțional)
-```sh
+### 6. Run the Application
+
+On Windows, using the Visual Studio generator:
+
+```powershell
+.\build\Debug\melody_main.exe
+```
+
+### 7. Install the Application (Optional)
+
+```powershell
 cmake --install build --config Debug --prefix install_dir
-# sau ./scripts/cmake.sh install
 ```
 
-Vezi și [`scripts/cmake.sh`](scripts/cmake.sh).
+Run the installed application on Windows:
 
-Observație: folderele `build/` și `install_dir/` sunt adăugate în fișierul `.gitignore` deoarece
-conțin fișiere generate și nu ne ajută să le versionăm.
-
-## Instrucțiuni pentru a rula executabilul
-
-Există mai multe variante:
-
-1. Din directorul de build (implicit `build`). Executabilul se află la locația `./build/oop_main` după ce a fost rulat pasul de compilare al proiectului (`./scripts/cmake.sh build` - pasul 2 de mai sus).
-
-```sh
-./build/oop_main
+```powershell
+.\install_dir\bin\melody_main.exe
 ```
 
-2. Din directorul `install_dir`. Executabilul se află la locația `./install_dir/bin/oop_main` după ce a fost rulat pasul de instalare (`./scripts/cmake.sh install` - pasul 4 de mai sus).
+The `build/` and `install_dir/` directories are excluded from version control because they contain generated files.
 
-```sh
-./install_dir/bin/oop_main
+## Memory Management and Testing
+
+The project provides support for memory-related diagnostics through AddressSanitizer and the testing infrastructure inherited from the original template.
+
+To configure a build with AddressSanitizer:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DUSE_ASAN=ON
 ```
 
-3. Rularea programului folosind Valgrind se poate face executând script-ul `./scripts/run_valgrind.sh` din rădăcina proiectului. Pe Windows acest script se poate rula folosind WSL (Windows Subsystem for Linux). Valgrind se poate rula în modul interactiv folosind: `RUN_INTERACTIVE=true ./scripts/run_valgrind.sh`
+AddressSanitizer availability depends on the operating system and compiler.
 
-Implicit, nu se rulează interactiv, iar datele pentru `std::cin` sunt preluate din fișierul `tastatura.txt`.
+On compatible Linux environments, Valgrind checks can be performed using:
 
-```sh
-RUN_INTERACTIVE=true ./scripts/run_valgrind.sh
-# sau
+```bash
 ./scripts/run_valgrind.sh
 ```
 
-Valgrind rulează și testele.
+These tools help identify memory leaks, invalid memory accesses, and other memory management issues.
 
-4. Pentru a rula executabilul folosind ASan, este nevoie ca la pasul de configurare (vezi mai sus) să fie activat acest sanitizer. Ar trebui să meargă pe macOS și Linux. Pentru Windows, ar merge doar cu MSVC (nerecomandat).
+## Continuous Integration
 
-Comanda este aceeași ca la pasul 1 sau 2. Nu merge combinat cu Valgrind.
+The project uses GitHub Actions to automate build, testing, and code verification workflows.
 
-```sh
-./build/oop_main
-./build/oop_test
-# sau
-./install_dir/bin/oop_main
-./install_dir/bin/oop_test
-```
+The main workflow is located at:
+
+`.github/workflows/cmake.yml`
+
+The configured targets are:
+
+- Application executable: `melody_main`
+- Test executable: `melody_test`
+
+Cross-platform CI validation is pending.
+
+---
+
+## Object-Oriented Programming Course Requirements
+
+This project is developed as part of the Object-Oriented Programming course at the Faculty of Mathematics and Computer Science, University of Bucharest.
+
+**Laboratory instructor:** Marius MC
+
+**Base template:** [mcmarius/oop-template](https://github.com/mcmarius/oop-template)
+
+### General Requirements
+
+- No unnecessary or meaningless code.
+- No unjustified code duplication.
+- No global variables.
+- No public data members.
+- No hardcoded application data.
+- Data must be loaded from multiple external files, network sources, or databases using external libraries.
+- At least two additional external libraries besides those used for data storage, subject to confirmation of the course requirement.
+- Clear separation between the application, library implementation, and public library interface.
+- Preserve `AGENTS.md` and `.internal/` throughout the semester.
+- Generated code alone does not satisfy a course requirement.
+- All submitted code must be understood and maintainable.
+
+## Assignment 0
+
+- [x] Project name.
+- [x] Short description of the proposed application and its intended functionality.
+
+## Assignment 1
+
+### Requirements
+
+- [ ] Define at least 3–4 classes using composition with custom classes. Inheritance does not count towards this requirement.
+- [ ] Parameterized constructors for every class.
+- [ ] Implement a copy constructor, copy assignment operator (`operator=`), and destructor for the same class.
+- [ ] Implement `operator<<` for all classes using `std::ostream` and composition of stream insertion calls.
+- [ ] Use `const` and private member functions wherever appropriate.
+- [ ] Implement at least three meaningful, non-trivial public member functions specific to the project, including at least one or two more complex functions.
+  - Simple input/output operations or adding and removing elements from a container are not sufficient.
+- [ ] Provide meaningful usage scenarios for the implemented classes.
+  - Create objects and call all public member functions in `main`.
+  - Include sufficient sample standard input data in `tastatura.txt`, where applicable.
+  - Store application data in separate files.
+- [ ] Reach the required 52–60% threshold for original C++ code, excluding tests and following the course-specific calculation method rather than GitHub language statistics.
+- [x] Properly configured `.gitattributes`.
+- [ ] Git version tag, such as `v0.1`.
+- [ ] Fully functional continuous integration checks.
+- [ ] Code review #1 for two projects.
+
+## Assignment 2
+
+### Requirements
+
+- [ ] Separate class declarations and implementations into `.h`/`.hpp` and `.cpp` files.
+- [ ] Implement a custom inheritance hierarchy containing at least one base class and three derived classes sharing the same base class.
+  - [ ] Virtual or pure virtual functions invoked through base-class pointers from a class containing a base-class pointer member.
+  - [ ] At least one meaningful virtual function specific to the application, excluding basic input/output and library rendering functions.
+  - [ ] Virtual constructors through the `clone()` mechanism.
+  - [ ] Virtual printing with a non-virtual interface.
+  - [ ] Invoke base-class constructors from derived-class constructors.
+- [ ] Implement a class containing a pointer to the base class.
+  - [ ] Correct copy construction and copy assignment using the copy-and-swap idiom.
+  - [ ] Meaningful downcasting using `dynamic_cast` or `std::dynamic_pointer_cast`.
+  - [ ] Smart pointers, where appropriate (recommended, optional).
+- [ ] Implement a custom exception hierarchy derived from `std::exception` or one of its derived classes.
+  - [ ] At least three exception classes representing distinct error categories.
+  - [ ] Meaningful use of `throw`, `try`, and `catch`.
+  - [ ] The exception hierarchy must be independent of the main inheritance hierarchy.
+- [ ] Static member functions and data members.
+- [ ] Standard Template Library (STL).
+- [ ] Appropriate use of `const`.
+- [ ] High-level member functions, minimizing unnecessary getters and setters.
+- [ ] Reach the required 75–78% threshold for original C++ code, excluding tests and following the course-specific calculation method.
+- [ ] Create a separate commit introducing a new fourth derived class, in addition to the three existing derived classes, without modifying the remaining code.
+  - The new derived class must not be a previously deleted class.
+  - The new class must be meaningfully integrated into the application.
+- [ ] Git version tag on the commit satisfying all requirements, such as `v0.2`.
+- [ ] Code review #2 for two projects.
+
+## Assignment 3
+
+### Requirements
+
+- [ ] Implement two meaningful design patterns.
+- [ ] Implement a meaningful class template with at least two instantiations.
+- [ ] Preferably, implement a meaningful function template with at least two instantiations.
+- [ ] Reach the required 80–90% threshold for original C++ code, excluding tests and following the course-specific calculation method.
+- [ ] Git version tag on the commit satisfying all requirements, such as `v0.3` or `v1.0`.
+- [ ] Code review #3 for two projects.
+
+---
 
 ## License
 
-The project is licensed under [AGPLv3](LICENSE).
+This project is licensed under the [GNU Affero General Public License v3.0](LICENSE).
 
-The [template repository](https://github.com/mcmarius/oop-template) itself is licensed under [Unlicense](LICENSE.template).
+The original [OOP template](https://github.com/mcmarius/oop-template) is licensed under the [Unlicense](LICENSE.template).
 
-## Resurse
+External libraries and musical assets are subject to their respective licenses.
 
-- adăugați trimiteri **detaliate** către resursele externe care v-au ajutat sau pe care le-ați folosit
+## References and Resources
+
+### Development
+
+- [Marius MC — OOP Template](https://github.com/mcmarius/oop-template)
+- [OOP Template — SFML 3 Branch](https://github.com/mcmarius/oop-template/tree/sfml3)
+- [SFML Official Website](https://www.sfml-dev.org/)
+- [SFML 3.1.0 Source Code](https://github.com/SFML/SFML/tree/3.1.0)
+- [CMake Documentation](https://cmake.org/documentation/)
+- [Git Documentation](https://git-scm.com/doc)
+- [Microsoft C++ Documentation](https://learn.microsoft.com/en-us/cpp/)
+
+### Musical Inspiration
+
+- Franz Liszt — *Liebestraum No. 3 in A-flat major*, S.541/3.
+- [IMSLP — Liebesträume, S.541](https://imslp.org/wiki/Liebestr%C3%A4ume%2C_S.541_(Liszt%2C_Franz))
+
+## Acknowledgements
+
+Developed as an Object-Oriented Programming course project at the University of Bucharest, combining software engineering, classical music, and interactive learning.
