@@ -1,4 +1,6 @@
 #include "Note.h"
+#include <array>
+
 
 Note::Note(Note::NoteName name, int octave, Note::Accidental accidental, Note::Duration duration)
     : name_(name), octave_(octave), accidental_(accidental), duration_(duration) {}
@@ -20,89 +22,31 @@ Note::Duration Note::getDuration() const {
 }
 
 double Note::getDurationInBeats() const {
+    static const std::array<double, 5 > beats = {4.0, 2.0, 1.0, 0.5, 0.25}; // look-up table folosit in loc de switch
+    return beats[static_cast<int>(duration_)];                              // look-up table: indicele din enum alege durata in batai
+}
 
-    switch(duration_){
-        case Note::Duration::Whole:     return 4.0;
-        case Note::Duration::Half:      return 2.0;
-        case Note::Duration::Quarter:   return 1.0;
-        case Note::Duration::Eighth:    return 0.5;
-        case Note::Duration::Sixteenth: return 0.25;
-        default :                       return -1.0;
-    }
+int Note::getKeyNumber() const {
+    static const std::array<int, 7> distanceFromDo = {0, 2, 4, 5, 7, 9, 11};
+    static const std::array<int, 3> accidentalShift = {0, 1, -1};
+
+    return octave_ * 12 + distanceFromDo[static_cast<int>(name_)] + accidentalShift[static_cast<int>(accidental_)];
 }
 
 std::string Note::toString() const {
     std::string output = "";
 
-    switch(name_){
-        case Note::NoteName::Do: {
-            output+= "Do";
-            break;
-        }
-        case Note::NoteName::Re: {
-            output+= "Re";
-            break;
-        }
-        case Note::NoteName::Mi: {
-            output+= "Mi";
-            break;
-        }
-        case Note::NoteName::Fa: {
-            output+= "Fa";
-            break;
-        }
-        case Note::NoteName::Sol: {
-            output+= "Sol";
-            break;
-        }
-        case Note::NoteName::La: {
-            output+= "La";
-            break;
-        }
-        case Note::NoteName::Si: {
-            output+= "Si";
-            break;
-        }
-    }
+    static const std::array<std::string, 7> notes = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"};
+    output+= notes[static_cast<int>(name_)];
 
-    switch(accidental_){
-        case Note::Accidental::Natural: {
-            break;
-        }
-        case Note::Accidental::Sharp: {
-            output+="#";
-            break;
-        }
-        case Note::Accidental::Flat: {
-            output+="b";
-            break;
-        }
-    }
+    static const std::array<std::string, 3> accidentals = {"", "#", "b"};
+    output+=accidentals[static_cast<int>(accidental_)];
 
     output+=std::to_string(octave_);
     output+= " - ";
 
-    switch(duration_){
-        case Note::Duration::Whole: {
-            output+= "Whole";
-            break;
-        }
-        case Note::Duration::Half: {
-            output+= "Half";
-            break;
-        }
-        case Note::Duration::Quarter: {
-            output+= "Quarter";
-            break;
-        }
-        case Note::Duration::Eighth: {
-            output+= "Eighth";
-            break;
-        }
-        case Note::Duration::Sixteenth: {
-            output+= "Sixteenth";
-            break;
-        }
-    }
+    static const std::array<std::string, 5> durationNames = {"Whole", "Half", "Quarter", "Eighth", "Sixteenth"};
+    output+= durationNames[static_cast<int>(duration_)];
+
     return output;
 }

@@ -19,6 +19,7 @@ class Note{
         Duration getDuration() const;
 
         double getDurationInBeats() const;
+        int getKeyNumber() const;
         std::string toString() const;
 
     private:
