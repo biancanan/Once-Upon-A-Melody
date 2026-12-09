@@ -27,6 +27,8 @@ class Note{
         int octave_;
         Accidental accidental_;
         Duration duration_;
+
+        void checkOctave() const;
         
 };
 #endif // NOTE_H

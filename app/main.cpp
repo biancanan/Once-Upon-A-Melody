@@ -2,6 +2,7 @@
 #include <array>
 #include "Example.h"
 #include "Note.h"
+#include <stdexcept>
 
 int main() {
     // --- Test temporar Note (9 dec) ---
@@ -12,6 +13,14 @@ int main() {
     std::cout << a.toString() << " -> " << a.getKeyNumber() << "\n";
     std::cout << b.toString() << " -> " << b.getKeyNumber() << "\n";
     std::cout << c.toString() << " -> " << c.getKeyNumber() << "\n";
+
+    try {
+    Note bad(Note::NoteName::Do, 44, Note::Accidental::Natural, Note::Duration::Quarter);
+    std::cout << "Nu trebuia sa ajung aici!\n";
+}
+catch (const std::invalid_argument& e) {
+    std::cout << "Eroare prinsa: " << e.what() << "\n";
+}
     // std::cout << "Hello, world!\n";
     // Example e1;
     // e1.add(3);

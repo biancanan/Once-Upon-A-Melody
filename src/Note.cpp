@@ -1,9 +1,13 @@
 #include "Note.h"
 #include <array>
+#include <stdexcept>
+#include <string>
 
 
 Note::Note(Note::NoteName name, int octave, Note::Accidental accidental, Note::Duration duration)
-    : name_(name), octave_(octave), accidental_(accidental), duration_(duration) {}
+    : name_(name), octave_(octave), accidental_(accidental), duration_(duration) {
+        checkOctave();
+    }
 
 Note::NoteName Note::getName() const {
     return name_;
@@ -49,4 +53,17 @@ std::string Note::toString() const {
     output+= durationNames[static_cast<int>(duration_)];
 
     return output;
+}
+
+void Note::checkOctave() const {
+    const int minOctave = 3;
+    const int maxOctave = 7;
+    if(octave_ < minOctave || octave_ > maxOctave){
+            throw std::invalid_argument(
+        "Invalid octave: " + std::to_string(octave_)
+        + " (allowed range: " + std::to_string(minOctave)
+        + "-" + std::to_string(maxOctave) + ")"
+    );
+    }
+
 }
