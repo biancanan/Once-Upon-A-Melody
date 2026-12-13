@@ -3,24 +3,18 @@
 #include "Example.h"
 #include "Note.h"
 #include <stdexcept>
+#include "MelodyLoader.h"
+#include <exception>
 
 int main() {
-    // --- Test temporar Note (9 dec) ---
-    Note a(Note::NoteName::Do, 4, Note::Accidental::Sharp,   Note::Duration::Quarter);
-    Note b(Note::NoteName::Re, 4, Note::Accidental::Flat,    Note::Duration::Quarter);
-    Note c(Note::NoteName::Do, 5, Note::Accidental::Natural, Note::Duration::Quarter);
-
-    std::cout << a << " -> " << a.getKeyNumber() << "\n";
-    std::cout << b << " -> " << b.getKeyNumber() << "\n";
-    std::cout << c << " -> " << c.getKeyNumber() << "\n";
-
-    try {
-    Note bad(Note::NoteName::Do, 44, Note::Accidental::Natural, Note::Duration::Quarter);
-    std::cout << "Nu trebuia sa ajung aici!\n";
-}
-catch (const std::invalid_argument& e) {
-    std::cout << "Eroare prinsa: " << e.what() << "\n";
-}
+       try {
+        Melody melody = loadMelody("assets/melodies/piano_easy.json");
+        std::cout << melody;
+        std::cout << "Duration: " << melody.durationInSeconds() << " s\n";
+    }
+    catch (const std::exception& e) {
+        std::cout << "Error: " << e.what() << "\n";
+    }
     // std::cout << "Hello, world!\n";
     // Example e1;
     // e1.add(3);
