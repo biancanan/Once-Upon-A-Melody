@@ -346,9 +346,12 @@ External libraries and musical assets are subject to their respective licenses.
 - [OOP Template — SFML 3 Branch](https://github.com/mcmarius/oop-template/tree/sfml3)
 - [SFML Official Website](https://www.sfml-dev.org/)
 - [SFML 3.1.0 Source Code](https://github.com/SFML/SFML/tree/3.1.0)
+- [nlohmann/json](https://github.com/nlohmann/json)
+  - Versiune: [v3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0) (MIT)
 - [CMake Documentation](https://cmake.org/documentation/)
 - [Git Documentation](https://git-scm.com/doc)
 - [Microsoft C++ Documentation](https://learn.microsoft.com/en-us/cpp/)
+
 
 ### Musical Inspiration
 
