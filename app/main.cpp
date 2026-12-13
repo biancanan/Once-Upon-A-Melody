@@ -10,9 +10,9 @@ int main() {
     Note b(Note::NoteName::Re, 4, Note::Accidental::Flat,    Note::Duration::Quarter);
     Note c(Note::NoteName::Do, 5, Note::Accidental::Natural, Note::Duration::Quarter);
 
-    std::cout << a.toString() << " -> " << a.getKeyNumber() << "\n";
-    std::cout << b.toString() << " -> " << b.getKeyNumber() << "\n";
-    std::cout << c.toString() << " -> " << c.getKeyNumber() << "\n";
+    std::cout << a << " -> " << a.getKeyNumber() << "\n";
+    std::cout << b << " -> " << b.getKeyNumber() << "\n";
+    std::cout << c << " -> " << c.getKeyNumber() << "\n";
 
     try {
     Note bad(Note::NoteName::Do, 44, Note::Accidental::Natural, Note::Duration::Quarter);

@@ -37,22 +37,17 @@ int Note::getKeyNumber() const {
     return octave_ * 12 + distanceFromDo[static_cast<int>(name_)] + accidentalShift[static_cast<int>(accidental_)];
 }
 
-std::string Note::toString() const {
-    std::string output = "";
-
+std::ostream& operator<<(std::ostream& os, const Note& note){
     static const std::array<std::string, 7> notes = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"};
-    output+= notes[static_cast<int>(name_)];
-
     static const std::array<std::string, 3> accidentals = {"", "#", "b"};
-    output+=accidentals[static_cast<int>(accidental_)];
-
-    output+=std::to_string(octave_);
-    output+= " - ";
-
     static const std::array<std::string, 5> durationNames = {"Whole", "Half", "Quarter", "Eighth", "Sixteenth"};
-    output+= durationNames[static_cast<int>(duration_)];
 
-    return output;
+    os << notes[static_cast<int>(note.name_)] << accidentals[static_cast<int>(note.accidental_)] 
+        << note.octave_<< " - "<< durationNames[static_cast<int>(note.duration_)];
+
+    return os;
+
+
 }
 
 void Note::checkOctave() const {
