@@ -93,7 +93,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/Note.cpp
         src/Melody.cpp
         src/Example.cpp
-        src/MelodyLoader.cpp
+        src/DataLoader.cpp
         src/internal/Detail.cpp
 )
 

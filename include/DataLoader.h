@@ -1,5 +1,5 @@
-#ifndef MELODYLOADER_H
-#define MELODYLOADER_H
+#ifndef DATA_LOADER_H
+#define DATA_LOADER_H
 
 #include <string>
 #include "Melody.h"
