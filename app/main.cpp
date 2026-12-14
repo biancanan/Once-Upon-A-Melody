@@ -9,8 +9,16 @@
 int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
+        Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
+
         std::cout << melody;
         std::cout << "Duration: " << melody.durationInSeconds() << " s\n";
+
+        std::cout<< keyboard;
+        std::cout << "G -> " << keyboard.findKey('G') << "\n";
+        std::cout << "Y -> " << keyboard.findKey('Y') << "\n";
+        std::cout << "Z -> " << keyboard.findKey('Z') << "\n";
+
     }
     catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";

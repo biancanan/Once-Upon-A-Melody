@@ -92,8 +92,10 @@ target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
         src/Note.cpp
         src/Melody.cpp
-        src/Example.cpp
         src/DataLoader.cpp
+        src/Key.cpp
+        src/Keyboard.cpp
+        src/Example.cpp
         src/internal/Detail.cpp
 )
 

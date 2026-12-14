@@ -55,16 +55,21 @@ namespace {
 
         return iterator->second;
     }
-}
-
-Melody loadMelody(const std::string& path){
+    
+    nlohmann::json readJsonFile(const std::string& path){
     std::ifstream file(path);
     if(!file){
-        throw std::runtime_error("Cannot open melody file: " + path);
+        throw std::runtime_error("Cannot open data file: " + path);
     }
 
-    nlohmann::json data = nlohmann::json::parse(file);
+    return nlohmann::json::parse(file);
+}
+}
 
+
+Melody loadMelody(const std::string& path){
+    
+    nlohmann::json data = readJsonFile(path);
     std::vector<Note> notes;
     for(const auto& item: data.at("notes")){
         std::string nameText = item.at("name").get<std::string>();
@@ -82,4 +87,21 @@ Melody loadMelody(const std::string& path){
     std::string title = data.at("title").get<std::string>();
     int tempo = data.at("tempo").get<int>();
     return Melody(title, tempo, notes);
+}
+
+Keyboard loadKeyboard(const std::string& path){
+    nlohmann::json data = readJsonFile(path);
+    const auto& lowestNoteObject = data.at("lowestNote");
+    std::string lowestNoteName = lowestNoteObject.at("name").get<std::string>();
+    int lowestNoteOctave = lowestNoteObject.at("octave").get<int>();
+    std::string lowestNoteAccidental = lowestNoteObject.at("accidental").get<std::string>();
+
+    Note::NoteName name = noteNameFrom(lowestNoteName);
+    Note::Accidental accidental = noteAccidentalFrom(lowestNoteAccidental);
+
+    Note lowestNote = Note(name, lowestNoteOctave, accidental, Note::Duration::Quarter);
+
+    std::string computerKeys = data.at("computerKeys").get<std::string>();
+
+    return Keyboard(lowestNote, computerKeys);
 }

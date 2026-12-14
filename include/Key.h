@@ -14,5 +14,5 @@ class Key {
         int keyNumber_;
         char computerKey_;
         
-}
+};
 #endif
