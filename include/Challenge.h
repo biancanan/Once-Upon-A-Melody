@@ -1,0 +1,29 @@
+#ifndef CHALLENGE_H
+#define CHALLENGE_H
+#include <cstddef>
+#include <ostream>
+#include "Melody.h"
+#include "Keyboard.h"
+enum class PressResult {Correct, Wrong, Ignored};
+
+class Challenge {
+    private:
+        Melody melody_;
+        Keyboard keyboard_;
+        std::size_t position_;
+        int correct_;
+        int mistakes_;
+    public:
+        Challenge(const Melody& melody, const Keyboard& keyboard);
+        Challenge(const Challenge& other);
+        Challenge& operator=(const Challenge& other);
+        ~Challenge();
+        PressResult press(char key);
+        bool isFinished() const;
+        double accuracy() const;
+        int stars()const;
+
+        friend std::ostream& operator<<(std::ostream& os, const Challenge& challenge);
+
+};
+#endif
