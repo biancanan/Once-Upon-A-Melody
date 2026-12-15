@@ -95,6 +95,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/DataLoader.cpp
         src/Key.cpp
         src/Keyboard.cpp
+        src/Challenge.cpp
         src/Example.cpp
         src/internal/Detail.cpp
 )

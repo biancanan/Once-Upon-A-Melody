@@ -1,0 +1,23 @@
+#ifndef CHALLENGE_H
+#define CHALLENGE_H
+#include <cstddef>
+#include "Melody.h"
+#include "Keyboard.h"
+enum class PressResult {Correct, Wrong, Ignored};
+
+class Challenge {
+    private:
+        Melody melody_;
+        Keyboard keyboard_;
+        std::size_t position_;
+        int correct_;
+        int mistakes_;
+    public:
+        Challenge(const Melody& melody, const Keyboard& keyboard);
+        PressResult press(char key);
+        bool isFinished() const;
+        double accuracy() const;
+        int stars()const;
+
+};
+#endif

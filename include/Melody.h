@@ -11,6 +11,8 @@ class Melody {
         Melody(const std::string& title, int tempo, const std::vector<Note>& notes);
 
         double durationInSeconds() const;
+        std::size_t noteCount() const;
+        const Note& noteAt(std::size_t poz) const; 
 
         friend std::ostream& operator<<(std::ostream& os, const Melody& melody);
     

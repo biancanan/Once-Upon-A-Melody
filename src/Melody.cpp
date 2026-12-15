@@ -28,6 +28,14 @@ double Melody::durationInSeconds() const {
     return beats * (60.0 / tempo_);
 }
 
+std::size_t Melody::noteCount() const{
+    return notes_.size();
+}
+
+const Note& Melody::noteAt(std::size_t poz) const {
+    return notes_.at(poz);
+}
+
 std::ostream& operator<<(std::ostream& os, const Melody& melody){
     os << melody.title_ << " (" << melody.tempo_ << " bpm, " << melody.notes_.size() << " notes)\n";
     for(const auto& note: melody.notes_){
