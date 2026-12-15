@@ -1,6 +1,7 @@
 #ifndef CHALLENGE_H
 #define CHALLENGE_H
 #include <cstddef>
+#include <ostream>
 #include "Melody.h"
 #include "Keyboard.h"
 enum class PressResult {Correct, Wrong, Ignored};
@@ -21,6 +22,8 @@ class Challenge {
         bool isFinished() const;
         double accuracy() const;
         int stars()const;
+
+        friend std::ostream& operator<<(std::ostream& os, const Challenge& challenge);
 
 };
 #endif

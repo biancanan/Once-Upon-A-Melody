@@ -46,3 +46,8 @@ int Challenge::stars()const {
     if(accuracyPercentage > 50) return 1;
     return 0;
 }
+
+std::ostream& operator<<(std::ostream& os, const Challenge& challenge){
+   os << "Challenge: " << challenge.position_ << "/" << challenge.melody_.noteCount() << " notes | correct " << challenge.correct_ << " | mistakes " << challenge.mistakes_ << " | accuracy " <<challenge.accuracy()<< "% | stars " << challenge.stars();
+    return os;
+}
