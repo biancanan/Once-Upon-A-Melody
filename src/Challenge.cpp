@@ -48,6 +48,6 @@ int Challenge::stars()const {
 }
 
 std::ostream& operator<<(std::ostream& os, const Challenge& challenge){
-   os << "Challenge: " << challenge.position_ << "/" << challenge.melody_.noteCount() << " notes | correct " << challenge.correct_ << " | mistakes " << challenge.mistakes_ << " | accuracy " <<challenge.accuracy()<< "% | stars " << challenge.stars();
+   os << "Challenge: " << challenge.position_ << "/" << challenge.melody_.noteCount() << " notes | correct " << challenge.correct_ << " | mistakes " << challenge.mistakes_ << " | accuracy " <<challenge.accuracy()<< "% | stars " << challenge.stars() << "\n";
     return os;
 }

@@ -1,10 +1,14 @@
 #include <iostream>
 #include <array>
+#include <stdexcept>
+#include <exception>
+#include <string>
+#include <cctype>
 #include "Example.h"
 #include "Note.h"
-#include <stdexcept>
+#include "Challenge.h"
 #include "DataLoader.h"
-#include <exception>
+
 
 int main() {
        try {
@@ -15,10 +19,21 @@ int main() {
         std::cout << "Duration: " << melody.durationInSeconds() << " s\n";
 
         std::cout<< keyboard;
-        std::cout << "G -> " << keyboard.findKey('G') << "\n";
-        std::cout << "Y -> " << keyboard.findKey('Y') << "\n";
-        std::cout << "Z -> " << keyboard.findKey('Z') << "\n";
+        Challenge fresh(melody, keyboard);
+        Challenge attempt = fresh;
+        Challenge best = fresh;
 
+        std::string line;
+        while(std::getline(std::cin, line)){
+            for(char c : line){
+                char upper = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+                attempt.press(upper);
+            }
+            std::cout<<attempt;
+            if(attempt.isFinished() && attempt.accuracy() > best.accuracy()) best = attempt;
+            attempt = fresh;
+        }
+        std::cout<< "Best attempt: " << best;
     }
     catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";
