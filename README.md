@@ -283,8 +283,8 @@ This project is developed as part of the Object-Oriented Programming course at t
   - Store application data in separate files.
 - [ ] Reach the required 52–60% threshold for original C++ code, excluding tests and following the course-specific calculation method rather than GitHub language statistics.
 - [x] Properly configured `.gitattributes`.
-- [ ] Git version tag, such as `v0.1`.
-- [ ] Fully functional continuous integration checks.
+- [x] Git version tag, such as `v0.1`.
+- [x] Fully functional continuous integration checks.
 - [ ] Code review #1 for two projects.
 
 ## Assignment 2
