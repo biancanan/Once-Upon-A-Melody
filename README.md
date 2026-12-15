@@ -270,14 +270,14 @@ This project is developed as part of the Object-Oriented Programming course at t
 
 ### Requirements
 
-- [ ] Define at least 3–4 classes using composition with custom classes. Inheritance does not count towards this requirement.
-- [ ] Parameterized constructors for every class.
-- [ ] Implement a copy constructor, copy assignment operator (`operator=`), and destructor for the same class.
-- [ ] Implement `operator<<` for all classes using `std::ostream` and composition of stream insertion calls.
-- [ ] Use `const` and private member functions wherever appropriate.
-- [ ] Implement at least three meaningful, non-trivial public member functions specific to the project, including at least one or two more complex functions.
+- [x] Define at least 3–4 classes using composition with custom classes. Inheritance does not count towards this requirement.
+- [x] Parameterized constructors for every class.
+- [x] Implement a copy constructor, copy assignment operator (`operator=`), and destructor for the same class.
+- [x] Implement `operator<<` for all classes using `std::ostream` and composition of stream insertion calls.
+- [x] Use `const` and private member functions wherever appropriate.
+- [x] Implement at least three meaningful, non-trivial public member functions specific to the project, including at least one or two more complex functions.
   - Simple input/output operations or adding and removing elements from a container are not sufficient.
-- [ ] Provide meaningful usage scenarios for the implemented classes.
+- [x] Provide meaningful usage scenarios for the implemented classes.
   - Create objects and call all public member functions in `main`.
   - Include sufficient sample standard input data in `tastatura.txt`, where applicable.
   - Store application data in separate files.
