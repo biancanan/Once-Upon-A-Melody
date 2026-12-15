@@ -96,7 +96,6 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/Key.cpp
         src/Keyboard.cpp
         src/Challenge.cpp
-        src/internal/Detail.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
