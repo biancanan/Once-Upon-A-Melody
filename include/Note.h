@@ -15,11 +15,6 @@ class Note{
         Note(NoteName name, int octave,  
             Accidental accidental, Duration duration);
 
-        NoteName getName() const;
-        int getOctave() const;
-        Accidental getAccidental() const;
-        Duration getDuration() const;
-
         double getDurationInBeats() const;
         int getKeyNumber() const;
 

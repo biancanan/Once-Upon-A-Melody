@@ -9,21 +9,6 @@ Note::Note(Note::NoteName name, int octave, Note::Accidental accidental, Note::D
         checkOctave();
     }
 
-Note::NoteName Note::getName() const {
-    return name_;
-}
-
-int Note::getOctave() const {
-    return octave_;
-}
-
-Note::Accidental Note::getAccidental() const {
-    return accidental_;
-}
-
-Note::Duration Note::getDuration() const {
-    return duration_;
-}
 
 double Note::getDurationInBeats() const {
     static const std::array<double, 5 > beats = {4.0, 2.0, 1.0, 0.5, 0.25}; // look-up table folosit in loc de switch
