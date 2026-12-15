@@ -1,6 +1,18 @@
 #include "Challenge.h"
 
 Challenge::Challenge(const Melody& melody, const Keyboard& keyboard): melody_(melody), keyboard_(keyboard), position_(0), correct_(0), mistakes_(0){}
+Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), correct_(other.correct_), mistakes_(other.mistakes_){}
+Challenge& Challenge::operator=(const Challenge& other){
+    if(this != &other){
+        melody_= other.melody_;
+        keyboard_ = other.keyboard_;
+        position_ = other.position_;
+        correct_ = other.correct_;
+        mistakes_ = other.mistakes_;
+    }
+    return *this;
+ }
+ Challenge::~Challenge(){}
 bool Challenge::isFinished() const{
     return position_ >= melody_.noteCount();
 }

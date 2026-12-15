@@ -14,6 +14,9 @@ class Challenge {
         int mistakes_;
     public:
         Challenge(const Melody& melody, const Keyboard& keyboard);
+        Challenge(const Challenge& other);
+        Challenge& operator=(const Challenge& other);
+        ~Challenge();
         PressResult press(char key);
         bool isFinished() const;
         double accuracy() const;
