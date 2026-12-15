@@ -35,14 +35,22 @@ int main(){
     Challenge challenge(melody, keyboard);
     Challenge copy = challenge;
 
-    assert(challenge.press('Z') == PressResult::Ignored);
-    assert(challenge.press('W') == PressResult::Wrong);
-    assert(challenge.press('A') == PressResult::Correct);
-    assert(challenge.press('S') == PressResult::Correct);
+    PressResult result = challenge.press('Z');
+    assert(result == PressResult::Ignored);
 
+    result = challenge.press('W');
+    assert(result == PressResult::Wrong);
+
+    result = challenge.press('A');
+    assert(result == PressResult::Correct);
+
+    result = challenge.press('S');
+    assert(result == PressResult::Correct);
+    
     assert(challenge.isFinished());
 
-    assert(challenge.press('A') == PressResult::Ignored);
+     result = challenge.press('A');
+    assert(result == PressResult::Ignored);
 
     assert(challenge.stars() == 1);
 
