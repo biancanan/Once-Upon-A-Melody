@@ -8,12 +8,16 @@
 #include "Theme.h"
 #include "StaffView.h"
 #include "KeyboardView.h"
+#include "SoundBank.h"
+
 
 
 int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
         Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
+
+        SoundBank sounds(keyboard);
         Challenge challenge(melody, keyboard);
 
         Theme theme("assets/themes/default.json");
@@ -45,6 +49,7 @@ int main() {
                         c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
                         lastResult = challenge.press(c);
                         lastKey = keyboard.findKey(c);
+                        sounds.play(lastKey);
                         flashClock.restart();
                     }
                 }
