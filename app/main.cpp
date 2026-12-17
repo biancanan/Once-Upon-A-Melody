@@ -4,6 +4,7 @@
 #include <optional>
 #include <cctype>
 #include <cstddef>
+#include <string>
 #include "Challenge.h"
 #include "DataLoader.h"
 #include "Theme.h"
@@ -11,8 +12,6 @@
 #include "KeyboardView.h"
 #include "SoundBank.h"
 #include "MelodyPlayer.h"
-
-
 
 int main() {
        try {
@@ -38,6 +37,16 @@ int main() {
 
         int lastKey = -1;
 
+        nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
+
+        const std::string startText = textsObject.at("start").get<std::string>();
+        const std::string listeningText = textsObject.at("listening").get<std::string>();
+        const std::string yourTurnText = textsObject.at("yourTurn").get<std::string>();
+
+        sf::Text guide(theme.textFont(), "", 28);
+        bool hasListened = false;
+
+
         while (window.isOpen()) {
             while (const std::optional event = window.pollEvent()) {
                 if (event->is<sf::Event::Closed>()) {
@@ -49,6 +58,7 @@ int main() {
                     }
                     else if (keyPressed->code == sf::Keyboard::Key::Space) {
                         player.start();
+                        hasListened = true;
                     }
                 }
                 else if (const auto* textEntered = event->getIf<sf::Event::TextEntered>()) {
@@ -75,6 +85,24 @@ int main() {
             int flashKey = -1;
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
             piano.draw(window, keyboard, theme, flashKey, lastResult);
+
+            if (player.isPlaying()) {
+                guide.setString(listeningText);
+                guide.setFillColor(theme.color("gold"));
+            }
+            else if (!hasListened) {
+                guide.setString(startText);
+                guide.setFillColor(theme.color("parchment"));
+            }
+            else {
+                guide.setString(yourTurnText);
+                guide.setFillColor(theme.color("parchment"));
+            }
+
+            sf::FloatRect bounds = guide.getLocalBounds();
+            guide.setOrigin(bounds.position + bounds.size / 2.f);
+            guide.setPosition({640.f, 375.f});
+            window.draw(guide);
 
             window.draw(title);
             window.display();
