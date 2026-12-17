@@ -2,6 +2,7 @@
 
 namespace{
     constexpr int BOTTOM_LINE_STEP = 30; // Mi4, the bottom line of the treble staff
+    constexpr int MIDDLE_LINE_STEP = 34; // Si4, the middle line of the treble staff
 }
 
 StaffView::StaffView(float left, float bottom, float width, float spacing): left_(left), bottom_(bottom), width_(width), spacing_(spacing){}
@@ -41,6 +42,21 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         head.setPosition({x,y});
         head.setFillColor(theme.color("ink"));
         window.draw(head);
+        
+        sf::RectangleShape stem;
+        stem.setSize({1.5f, 3.5f * spacing_});
+        stem.setFillColor(theme.color("ink"));
 
-    }
+        if(note.staffStep() < MIDDLE_LINE_STEP) stem.setPosition({x + radius * 1.3f - 1.5f, y - 3.5f * spacing_});
+        else stem.setPosition({x - radius * 1.3f, y});
+
+        window.draw(stem);
+
+        if(note.getAccidental() == Note::Accidental::Sharp){
+            sf::Text sharp(theme.textFont(), "#", 28);
+            sharp.setPosition({x - 32.f, y - 20.f});
+            sharp.setFillColor(theme.color("ink"));
+            window.draw(sharp);
+        }
+        }
 }
