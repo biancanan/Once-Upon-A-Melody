@@ -25,4 +25,22 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         line.setFillColor(theme.color("ink"));
         window.draw(line);
     }
+
+    float noteGap = (width_ - 80.f) / static_cast<float>(melody.noteCount());
+    float radius = spacing_ * 0.5f;
+
+    for(std::size_t i = 0; i<melody.noteCount(); i++){
+        const Note& note = melody.noteAt(i);
+
+        float x = left_ + 40.f + static_cast<float>(i) * noteGap;
+        float y = noteY(note);
+
+        sf::CircleShape head(radius);
+        head.setOrigin({radius, radius});
+        head.setScale({1.3f, 1.f});
+        head.setPosition({x,y});
+        head.setFillColor(theme.color("ink"));
+        window.draw(head);
+
+    }
 }
