@@ -2,6 +2,7 @@
 #include <exception>
 #include <SFML/Graphics.hpp>
 #include <optional>
+#include <cctype>
 #include "Challenge.h"
 #include "DataLoader.h"
 #include "Theme.h"
@@ -13,6 +14,7 @@ int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
         Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
+        Challenge challenge(melody, keyboard);
 
         Theme theme("assets/themes/default.json");
 
@@ -26,13 +28,24 @@ int main() {
        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
 
+        PressResult lastResult = PressResult::Ignored;
+        int lastKey = -1;
+
         while(window.isOpen()) {
             while(const std::optional event = window.pollEvent()){
                 if(event->is<sf::Event::Closed>()){
                     window.close();
                 } else if(const auto* key = event->getIf<sf::Event::KeyPressed>()){
                     if(key->code == sf::Keyboard::Key::Escape) window.close();
+                } else if (const auto* text = event->getIf<sf::Event::TextEntered>()){
+                    if(text->unicode < 128){
+                       char c = static_cast<char>(text->unicode);
+                        c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+                        lastResult = challenge.press(c);
+                        lastKey = keyboard.findKey(c);
+                    }
                 }
+
             }
             window.clear(theme.color("night"));
             staff.draw(window, melody, theme);
