@@ -89,6 +89,7 @@ add_executable(${MAIN_EXECUTABLE_NAME}
     app/main.cpp
     app/Theme.cpp
     app/StaffView.cpp
+    app/KeyboardView.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
