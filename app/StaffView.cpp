@@ -11,7 +11,7 @@ float StaffView::noteY(const Note& note) const {
     return bottom_ - (note.staffStep() - BOTTOM_LINE_STEP) * spacing_ / 2.f;
 }
 
-void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme,std::size_t current) const {
+void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme,std::size_t current, bool listening) const {
     float yCoordinateTopLine = bottom_ - 4 * spacing_;
     sf::RectangleShape parchment;
     parchment.setSize({width_ + 80, 4 * spacing_ + 140});
@@ -35,7 +35,7 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
 
         sf::Color noteColor = theme.color("ink");
 
-        if(i < current) noteColor = theme.color("correct");
+        if(i < current && !listening) noteColor = theme.color("correct");
         else if (i == current) noteColor = theme.color("gold");
 
         float x = left_ + 40.f + static_cast<float>(i) * noteGap;

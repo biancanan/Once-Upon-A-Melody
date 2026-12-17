@@ -17,7 +17,7 @@ class StaffView {
 
     public:
         StaffView(float left, float bottom, float width, float spacing);
-        void draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme, std::size_t current) const;
+        void draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme, std::size_t current, bool listening) const;
 
 };
 #endif

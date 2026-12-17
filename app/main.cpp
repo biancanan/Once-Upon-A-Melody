@@ -70,7 +70,7 @@ int main() {
             if (player.isPlaying()) {
                 current = player.currentNote();
             }
-            staff.draw(window, melody, theme, current);
+            staff.draw(window, melody, theme, current, player.isPlaying());
 
             int flashKey = -1;
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
