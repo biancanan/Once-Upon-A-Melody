@@ -29,6 +29,8 @@ int main() {
         window.setFramerateLimit(60);
 
         PressResult lastResult = PressResult::Ignored;
+        sf::Clock flashClock;
+
         int lastKey = -1;
 
         while(window.isOpen()) {
@@ -43,13 +45,17 @@ int main() {
                         c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
                         lastResult = challenge.press(c);
                         lastKey = keyboard.findKey(c);
+                        flashClock.restart();
                     }
                 }
 
             }
             window.clear(theme.color("night"));
             staff.draw(window, melody, theme, challenge.position());
-            piano.draw(window, keyboard, theme);
+            int flashKey = -1;
+            if(flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
+
+            piano.draw(window, keyboard, theme, flashKey, lastResult);
             window.draw(title);
             window.display();
         }
