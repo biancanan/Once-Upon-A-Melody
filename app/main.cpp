@@ -1,7 +1,7 @@
 #include <iostream>
 #include <exception>
-#include <string>
-#include <cctype>
+#include <SFML/Graphics.hpp>
+#include <optional>
 #include "Challenge.h"
 #include "DataLoader.h"
 
@@ -11,27 +11,23 @@ int main() {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
         Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
 
-        std::cout << "Melody duration: " << melody.durationInSeconds() << " s\n";
+        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
+        window.setFramerateLimit(60);
 
-        std::cout<< keyboard;
-        Challenge fresh(melody, keyboard);
-        Challenge attempt = fresh;
-        Challenge best = fresh;
-
-        std::string line;
-        while(std::getline(std::cin, line)){
-            for(char c : line){
-                char upper = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-                attempt.press(upper);
+        while(window.isOpen()) {
+            while(const std::optional event = window.pollEvent()){
+                if(event->is<sf::Event::Closed>()){
+                    window.close();
+                } else if(const auto* key = event->getIf<sf::Event::KeyPressed>()){
+                    if(key->code == sf::Keyboard::Key::Escape) window.close();
+                }
             }
-            std::cout<<attempt;
-            if(attempt.isFinished() && attempt.accuracy() > best.accuracy()) best = attempt;
-            attempt = fresh;
+            window.clear(sf::Color(30, 42, 51));
+            window.display();
         }
-        std::cout<< "Best attempt: \n" << best;
     }
     catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";
     }
-    
+   return 0; 
 }

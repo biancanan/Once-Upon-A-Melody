@@ -1,0 +1,21 @@
+{
+  "colors": {
+    "night":       [30, 42, 51],
+    "walls":       [79, 124, 116],
+    "parchment":   [241, 230, 208],
+    "gold":        [201, 161, 91],
+    "ink":         [58, 42, 34],
+    "ebony":       [34, 37, 42],
+    "piano":       [47, 74, 107],
+    "violin":      [194, 122, 58],
+    "harp":        [122, 100, 168],
+    "flute":       [201, 138, 138],
+    "correct":     [127, 159, 122],
+    "wrong":       [160, 80, 74],
+    "forgotten":   [138, 127, 114]
+  },
+  "fonts": {
+    "title": "assets/fonts/IMFellEnglish-Regular.ttf",
+    "text":  "assets/fonts/EBGaramond-Regular.ttf"
+  }
+}
