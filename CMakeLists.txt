@@ -87,6 +87,7 @@ add_library(${MAIN_LIBRARY_NAME} STATIC)
 # NOTE: update EXECUTABLE_NAME in .github/workflows/cmake.yml when changing name here
 add_executable(${MAIN_EXECUTABLE_NAME}
     app/main.cpp
+    app/Theme.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
