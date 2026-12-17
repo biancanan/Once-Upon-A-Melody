@@ -40,6 +40,10 @@ const Note& Melody::noteAt(std::size_t poz) const {
     return notes_.at(poz);
 }
 
+double Melody::noteSeconds(std::size_t pos) const {
+    return noteAt(pos).getDurationInBeats() * (60.0 /tempo_);
+}
+
 std::ostream& operator<<(std::ostream& os, const Melody& melody){
     os << melody.title_ << " (" << melody.tempo_ << " bpm, " << melody.notes_.size() << " notes)\n";
     for(const auto& note: melody.notes_){

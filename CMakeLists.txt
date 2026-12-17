@@ -91,6 +91,7 @@ add_executable(${MAIN_EXECUTABLE_NAME}
     app/StaffView.cpp
     app/KeyboardView.cpp
     app/SoundBank.cpp
+    app/MelodyPlayer.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
