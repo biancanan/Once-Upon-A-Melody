@@ -88,6 +88,7 @@ add_library(${MAIN_LIBRARY_NAME} STATIC)
 add_executable(${MAIN_EXECUTABLE_NAME}
     app/main.cpp
     app/Theme.cpp
+    app/StaffView.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE

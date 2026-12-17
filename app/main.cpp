@@ -5,6 +5,7 @@
 #include "Challenge.h"
 #include "DataLoader.h"
 #include "Theme.h"
+#include "StaffView.h"
 
 
 int main() {
@@ -17,8 +18,9 @@ int main() {
         sf::Text title(theme.titleFont(), melody.getTitle(), 48);
         title.setFillColor(theme.color("gold"));
         title.setPosition({60.f, 30.f});
+        StaffView staff(100.f, 260.f, 1080.f, 20.f);
 
-        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
+       sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
 
         while(window.isOpen()) {
@@ -30,6 +32,7 @@ int main() {
                 }
             }
             window.clear(theme.color("night"));
+            staff.draw(window, melody, theme);
             window.draw(title);
             window.display();
         }
