@@ -6,6 +6,10 @@ Melody::Melody(const std::string& title, int tempo, const std::vector<Note>& not
     validate();
 }
 
+const std::string& Melody::getTitle() const {
+    return title_;
+}
+
 void Melody::validate() const {
     const int minTempo = 30;
     const int maxTempo = 240;

@@ -354,7 +354,7 @@ External libraries and musical assets are subject to their respective licenses.
 
 ### Fonts
 
-- [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) — Igino Marini
+- [IM Fell English SC](https://fonts.google.com/specimen/IM+Fell+English+SC) — Igino Marini
   - Licență: [SIL Open Font License 1.1](https://openfontlicense.org/) (`assets/fonts/IMFellEnglish-OFL.txt`)
 - [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) — The EB Garamond Project Authors
   - Licență: [SIL Open Font License 1.1](https://openfontlicense.org/) (`assets/fonts/EBGaramond-OFL.txt`)

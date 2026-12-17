@@ -15,7 +15,7 @@
     "forgotten":   [138, 127, 114]
   },
   "fonts": {
-    "title": "assets/fonts/IMFellEnglish-Regular.ttf",
+    "title": "assets/fonts/IMFellEnglishSC-Regular.ttf",
     "text":  "assets/fonts/EBGaramond-Regular.ttf"
   }
 }

@@ -12,7 +12,8 @@ class Melody {
 
         double durationInSeconds() const;
         std::size_t noteCount() const;
-        const Note& noteAt(std::size_t poz) const; 
+        const Note& noteAt(std::size_t poz) const;
+        const std::string& getTitle() const; 
 
         friend std::ostream& operator<<(std::ostream& os, const Melody& melody);
     
