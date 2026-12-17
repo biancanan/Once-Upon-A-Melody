@@ -22,6 +22,15 @@ int Note::getKeyNumber() const {
     return octave_ * 12 + distanceFromDo[static_cast<int>(name_)] + accidentalShift[static_cast<int>(accidental_)];
 }
 
+Note::Accidental Note::getAccidental() const {
+    return accidental_;
+}
+
+int Note::staffStep() const {
+    return octave_ * 7 + static_cast<int>(name_);
+}
+
+
 std::ostream& operator<<(std::ostream& os, const Note& note){
     static const std::array<std::string, 7> notes = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"};
     static const std::array<std::string, 3> accidentals = {"", "#", "b"};

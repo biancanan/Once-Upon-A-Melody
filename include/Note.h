@@ -17,6 +17,8 @@ class Note{
 
         double getDurationInBeats() const;
         int getKeyNumber() const;
+        int staffStep() const;
+        Accidental getAccidental() const;
 
     private:
         NoteName name_;
