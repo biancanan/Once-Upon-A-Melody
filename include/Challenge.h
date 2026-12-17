@@ -22,6 +22,7 @@ class Challenge {
         bool isFinished() const;
         double accuracy() const;
         int stars()const;
+        std::size_t position() const;
 
         friend std::ostream& operator<<(std::ostream& os, const Challenge& challenge);
 

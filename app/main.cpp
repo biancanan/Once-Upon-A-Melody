@@ -48,7 +48,7 @@ int main() {
 
             }
             window.clear(theme.color("night"));
-            staff.draw(window, melody, theme);
+            staff.draw(window, melody, theme, challenge.position());
             piano.draw(window, keyboard, theme);
             window.draw(title);
             window.display();

@@ -11,7 +11,7 @@ float StaffView::noteY(const Note& note) const {
     return bottom_ - (note.staffStep() - BOTTOM_LINE_STEP) * spacing_ / 2.f;
 }
 
-void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme) const {
+void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme,std::size_t current) const {
     float yCoordinateTopLine = bottom_ - 4 * spacing_;
     sf::RectangleShape parchment;
     parchment.setSize({width_ + 80, 4 * spacing_ + 140});
@@ -33,6 +33,11 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
     for(std::size_t i = 0; i<melody.noteCount(); i++){
         const Note& note = melody.noteAt(i);
 
+        sf::Color noteColor = theme.color("ink");
+
+        if(i < current) noteColor = theme.color("correct");
+        else if (i == current) noteColor = theme.color("gold");
+
         float x = left_ + 40.f + static_cast<float>(i) * noteGap;
         float y = noteY(note);
 
@@ -40,12 +45,12 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         head.setOrigin({radius, radius});
         head.setScale({1.3f, 1.f});
         head.setPosition({x,y});
-        head.setFillColor(theme.color("ink"));
+        head.setFillColor(noteColor);
         window.draw(head);
         
         sf::RectangleShape stem;
         stem.setSize({1.5f, 3.5f * spacing_});
-        stem.setFillColor(theme.color("ink"));
+        stem.setFillColor(noteColor);
 
         if(note.staffStep() < MIDDLE_LINE_STEP) stem.setPosition({x + radius * 1.3f - 1.5f, y - 3.5f * spacing_});
         else stem.setPosition({x - radius * 1.3f, y});
@@ -55,7 +60,7 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         if(note.getAccidental() == Note::Accidental::Sharp){
             sf::Text sharp(theme.textFont(), "#", 28);
             sharp.setPosition({x - 32.f, y - 20.f});
-            sharp.setFillColor(theme.color("ink"));
+            sharp.setFillColor(noteColor);
             window.draw(sharp);
         }
         }
