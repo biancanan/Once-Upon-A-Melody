@@ -63,6 +63,15 @@ int main() {
                         player.start();
                         hasListened = true;
                     }
+                    else if(keyPressed->code == sf::Keyboard::Key::R){
+                        if(challenge.isFinished()){
+                            challenge = Challenge(melody, keyboard);
+                            hasListened = false;
+                            lastKey = -1;
+                            lastResult = PressResult::Ignored;
+                        }
+                }
+
                 }
                 else if (const auto* textEntered = event->getIf<sf::Event::TextEntered>()) {
                     if (textEntered->unicode < 128 && !player.isPlaying()) {
@@ -89,6 +98,8 @@ int main() {
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
             piano.draw(window, keyboard, theme, flashKey, lastResult);
 
+            window.draw(title);
+            
             if(challenge.isFinished()) result.draw(window, theme, challenge);
             else {
                 if (player.isPlaying()) {
@@ -110,9 +121,6 @@ int main() {
             window.draw(guide);
             }
 
-            
-
-            window.draw(title);
             window.display();
         }
     }
