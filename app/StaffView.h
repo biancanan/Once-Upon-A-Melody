@@ -4,6 +4,7 @@
 #include "Note.h"
 #include "Melody.h"
 #include "Theme.h"
+#include "Challenge.h"
 #include <SFML/Graphics.hpp>
 
 class StaffView {
@@ -17,7 +18,7 @@ class StaffView {
 
     public:
         StaffView(float left, float bottom, float width, float spacing);
-        void draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme, std::size_t current, bool listening) const;
+        void draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme, std::size_t current, bool listening, const Challenge& challenge) const;
 
 };
 #endif
