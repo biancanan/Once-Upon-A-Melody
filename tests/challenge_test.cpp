@@ -56,6 +56,18 @@ int main(){
 
     assert(!copy.isFinished());
 
+    Challenge verdicts(melody, keyboard);
+
+    result = verdicts.press('W');
+    assert(result == PressResult::Wrong);
+
+    result = verdicts.press('A');
+    assert(result == PressResult::Correct);
+    assert(!verdicts.wasCorrect(0));
+
+    result = verdicts.press('S');
+    assert(result == PressResult::Correct);
+    assert(verdicts.wasCorrect(1));
     return 0;
 
 }

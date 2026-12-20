@@ -1,12 +1,13 @@
 #include "Challenge.h"
 
-Challenge::Challenge(const Melody& melody, const Keyboard& keyboard): melody_(melody), keyboard_(keyboard), position_(0), correct_(0), mistakes_(0){}
-Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), correct_(other.correct_), mistakes_(other.mistakes_){}
+Challenge::Challenge(const Melody& melody, const Keyboard& keyboard): melody_(melody), keyboard_(keyboard), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0){}
+Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_){}
 Challenge& Challenge::operator=(const Challenge& other){
     if(this != &other){
         melody_= other.melody_;
         keyboard_ = other.keyboard_;
         position_ = other.position_;
+        noteCorrect_ = other.noteCorrect_;
         correct_ = other.correct_;
         mistakes_ = other.mistakes_;
     }
@@ -28,8 +29,14 @@ PressResult Challenge::press(char key){
     }
     else {
         mistakes_++;
+        noteCorrect_.at(position_) = false;
         return PressResult::Wrong;
+        
     }
+}
+
+bool Challenge::wasCorrect(std::size_t i) const {
+    return noteCorrect_.at(i);
 }
 
 double Challenge::accuracy()const {
