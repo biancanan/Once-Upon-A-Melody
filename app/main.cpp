@@ -12,6 +12,7 @@
 #include "KeyboardView.h"
 #include "SoundBank.h"
 #include "MelodyPlayer.h"
+#include "ResultView.h"
 
 int main() {
        try {
@@ -45,6 +46,8 @@ int main() {
 
         sf::Text guide(theme.textFont(), "", 28);
         bool hasListened = false;
+
+        ResultView result(640.f, 360.f, textsObject);
 
 
         while (window.isOpen()) {
@@ -86,7 +89,9 @@ int main() {
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
             piano.draw(window, keyboard, theme, flashKey, lastResult);
 
-            if (player.isPlaying()) {
+            if(challenge.isFinished()) result.draw(window, theme, challenge);
+            else {
+                if (player.isPlaying()) {
                 guide.setString(listeningText);
                 guide.setFillColor(theme.color("gold"));
             }
@@ -103,6 +108,9 @@ int main() {
             guide.setOrigin(bounds.position + bounds.size / 2.f);
             guide.setPosition({640.f, 375.f});
             window.draw(guide);
+            }
+
+            
 
             window.draw(title);
             window.display();
