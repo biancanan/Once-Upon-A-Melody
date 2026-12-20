@@ -21,6 +21,14 @@ int Keyboard::findKey(char computerKey) const {
     return -1;
 }
 
+const Key& Keyboard::keyAt(std::size_t pos) const {
+    return keys_.at(pos);
+}
+
+std::size_t Keyboard::keyCount() const {
+    return keys_.size();
+}
+
 std::ostream& operator<<(std::ostream& os, const Keyboard& keyboard){
     os<< "Keyboard (" << keyboard.keys_.size() << " keys)\n";
     for (const auto& key: keyboard.keys_){

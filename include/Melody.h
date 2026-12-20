@@ -10,9 +10,10 @@ class Melody {
     public:
         Melody(const std::string& title, int tempo, const std::vector<Note>& notes);
 
-        double durationInSeconds() const;
         std::size_t noteCount() const;
-        const Note& noteAt(std::size_t poz) const; 
+        const Note& noteAt(std::size_t poz) const;
+        const std::string& getTitle() const;
+        double noteSeconds(std::size_t pos) const; 
 
         friend std::ostream& operator<<(std::ostream& os, const Melody& melody);
     

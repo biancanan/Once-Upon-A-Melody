@@ -1,37 +1,131 @@
 #include <iostream>
 #include <exception>
-#include <string>
+#include <SFML/Graphics.hpp>
+#include <optional>
 #include <cctype>
+#include <cstddef>
+#include <string>
 #include "Challenge.h"
 #include "DataLoader.h"
-
+#include "Theme.h"
+#include "StaffView.h"
+#include "KeyboardView.h"
+#include "SoundBank.h"
+#include "MelodyPlayer.h"
+#include "ResultView.h"
 
 int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
         Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
+        SoundBank sounds(keyboard);
+        Challenge challenge(melody, keyboard);
+        Theme theme("assets/themes/default.json");
 
-        std::cout << "Melody duration: " << melody.durationInSeconds() << " s\n";
+        sf::Text title(theme.titleFont(), melody.getTitle(), 48);
+        title.setFillColor(theme.color("gold"));
+        title.setPosition({60.f, 30.f});
 
-        std::cout<< keyboard;
-        Challenge fresh(melody, keyboard);
-        Challenge attempt = fresh;
-        Challenge best = fresh;
+        StaffView staff(100.f, 260.f, 1080.f, 20.f);
+        KeyboardView piano(240.f, 420.f, 80.f, 220.f);
 
-        std::string line;
-        while(std::getline(std::cin, line)){
-            for(char c : line){
-                char upper = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-                attempt.press(upper);
+       sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
+        window.setFramerateLimit(60);
+
+        PressResult lastResult = PressResult::Ignored;
+        sf::Clock flashClock;
+        MelodyPlayer player;
+
+        int lastKey = -1;
+
+        nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
+
+        const std::string startText = textsObject.at("start").get<std::string>();
+        const std::string listeningText = textsObject.at("listening").get<std::string>();
+        const std::string yourTurnText = textsObject.at("yourTurn").get<std::string>();
+
+        sf::Text guide(theme.textFont(), "", 28);
+        bool hasListened = false;
+
+        ResultView result(640.f, 360.f, textsObject);
+
+
+        while (window.isOpen()) {
+            while (const std::optional event = window.pollEvent()) {
+                if (event->is<sf::Event::Closed>()) {
+                    window.close();
+                }
+                else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+                    if (keyPressed->code == sf::Keyboard::Key::Escape) {
+                        window.close();
+                    }
+                    else if (keyPressed->code == sf::Keyboard::Key::Space) {
+                        player.start();
+                        hasListened = true;
+                    }
+                    else if(keyPressed->code == sf::Keyboard::Key::R){
+                        if(challenge.isFinished()){
+                            challenge = Challenge(melody, keyboard);
+                            hasListened = false;
+                            lastKey = -1;
+                            lastResult = PressResult::Ignored;
+                        }
+                }
+
+                }
+                else if (const auto* textEntered = event->getIf<sf::Event::TextEntered>()) {
+                    if (textEntered->unicode < 128 && !player.isPlaying()) {
+                        char c = static_cast<char>(std::toupper(static_cast<int>(textEntered->unicode)));
+                        lastResult = challenge.press(c);
+                        lastKey = keyboard.findKey(c);
+                        sounds.play(lastKey);
+                        flashClock.restart();
+                    }
+                }
             }
-            std::cout<<attempt;
-            if(attempt.isFinished() && attempt.accuracy() > best.accuracy()) best = attempt;
-            attempt = fresh;
+
+            player.update(melody, sounds);
+
+            window.clear(theme.color("night"));
+
+            std::size_t current = challenge.position();
+            if (player.isPlaying()) {
+                current = player.currentNote();
+            }
+            staff.draw(window, melody, theme, current, player.isPlaying(), challenge);
+
+            int flashKey = -1;
+            if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
+            piano.draw(window, keyboard, theme, flashKey, lastResult);
+
+            window.draw(title);
+            
+            if(challenge.isFinished()) result.draw(window, theme, challenge);
+            else {
+                if (player.isPlaying()) {
+                guide.setString(listeningText);
+                guide.setFillColor(theme.color("gold"));
+            }
+            else if (!hasListened) {
+                guide.setString(startText);
+                guide.setFillColor(theme.color("parchment"));
+            }
+            else {
+                guide.setString(yourTurnText);
+                guide.setFillColor(theme.color("parchment"));
+            }
+
+            sf::FloatRect bounds = guide.getLocalBounds();
+            guide.setOrigin(bounds.position + bounds.size / 2.f);
+            guide.setPosition({640.f, 375.f});
+            window.draw(guide);
+            }
+
+            window.display();
         }
-        std::cout<< "Best attempt: \n" << best;
     }
     catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";
     }
-    
+    return 0;
 }

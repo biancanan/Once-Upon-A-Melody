@@ -1,0 +1,8 @@
+{
+  "start": "Press Space to listen to the melody.",
+  "listening": "Listen carefully...",
+  "yourTurn": "Your turn: play the melody.",
+  "finished": "Melody complete",
+  "accuracy": "Accuracy: ",
+  "restart": "Press R to play again."
+}

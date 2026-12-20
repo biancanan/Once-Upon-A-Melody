@@ -1,6 +1,7 @@
 #ifndef CHALLENGE_H
 #define CHALLENGE_H
 #include <cstddef>
+#include <vector>
 #include <ostream>
 #include "Melody.h"
 #include "Keyboard.h"
@@ -11,6 +12,7 @@ class Challenge {
         Melody melody_;
         Keyboard keyboard_;
         std::size_t position_;
+        std::vector<bool> noteCorrect_;
         int correct_;
         int mistakes_;
     public:
@@ -19,9 +21,11 @@ class Challenge {
         Challenge& operator=(const Challenge& other);
         ~Challenge();
         PressResult press(char key);
+        bool wasCorrect(std::size_t i) const;
         bool isFinished() const;
         double accuracy() const;
         int stars()const;
+        std::size_t position() const;
 
         friend std::ostream& operator<<(std::ostream& os, const Challenge& challenge);
 

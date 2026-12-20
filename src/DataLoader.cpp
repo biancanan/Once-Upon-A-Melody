@@ -55,8 +55,9 @@ namespace {
 
         return iterator->second;
     }
-    
-    nlohmann::json readJsonFile(const std::string& path){
+}
+
+nlohmann::json readJsonFile(const std::string& path){
     std::ifstream file(path);
     if(!file){
         throw std::runtime_error("Cannot open data file: " + path);
@@ -64,8 +65,6 @@ namespace {
 
     return nlohmann::json::parse(file);
 }
-}
-
 
 Melody loadMelody(const std::string& path){
     
