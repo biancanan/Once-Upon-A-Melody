@@ -24,7 +24,7 @@ namespace {
 
 ResultView::ResultView(float centerX, float centerY, const nlohmann::json& texts):centerX_(centerX), centerY_(centerY), finished_(texts.at("finished").get<std::string>()), accuracy_(texts.at("accuracy").get<std::string>()), restart_(texts.at("restart").get<std::string>()) {}
 
-void ResultView::drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme) const {
+void ResultView::drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme) {
     sf::ConvexShape star(10);
     for (std::size_t i = 0; i < 10; i++) {
         float angle = (-90.f + 36.f * static_cast<float>(i)) * PI / 180.f;

@@ -14,7 +14,7 @@ class ResultView{
         std::string finished_;
         std::string accuracy_;
         std::string restart_;
-        void drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme) const;
+        static void drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme);
         void drawCentered(sf::RenderWindow& window, sf::Text& text, float y) const;
 
     public:

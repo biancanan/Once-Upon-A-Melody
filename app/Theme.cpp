@@ -12,9 +12,9 @@ Theme::Theme(const std::string& path){
         std::uint8_t g = rgb.at(1).get<std::uint8_t>();
         std::uint8_t b = rgb.at(2).get<std::uint8_t>();
 
-        sf::Color color(r, g, b);
+        sf::Color rgbColor(r, g, b);
 
-        colors_[item.key()] = color;
+        colors_[item.key()] = rgbColor;
     }
     
     const nlohmann::json fontObject = data.at("fonts");
