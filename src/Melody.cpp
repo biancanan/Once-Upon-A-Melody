@@ -24,14 +24,6 @@ void Melody::validate() const {
     }
 }
 
-double Melody::durationInSeconds() const {
-    double beats = 0.0;
-    for(const auto& note: notes_){
-        beats += note.getDurationInBeats();
-    }
-    return beats * (60.0 / tempo_);
-}
-
 std::size_t Melody::noteCount() const{
     return notes_.size();
 }
