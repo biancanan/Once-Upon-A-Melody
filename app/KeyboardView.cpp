@@ -1,6 +1,7 @@
 #include "KeyboardView.h"
 #include <vector>
 #include <string>
+#include "Note.h"
 
 KeyboardView::KeyboardView(float left, float top, float whiteWidth, float whiteHeight): left_(left), top_(top), whiteWidth_(whiteWidth), whiteHeight_(whiteHeight){}
 
@@ -22,6 +23,10 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
         sf::FloatRect bounds = label.getLocalBounds();
         label.setOrigin({bounds.position.x + bounds.size.x / 2.f, 0.f});
 
+        sf::Text noteName(theme.textFont(), Note::keyLabel(key.getKeyNumber()), 16);
+        sf::FloatRect nameBounds = noteName.getLocalBounds();
+        noteName.setOrigin({nameBounds.position.x + nameBounds.size.x / 2.f, nameBounds.position.y + nameBounds.size.y});
+
         if(!key.isBlack()){
             sf::RectangleShape whiteKey;
             whiteKey.setSize({whiteWidth_, whiteHeight_});
@@ -39,6 +44,10 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
             label.setFillColor(theme.color("ink"));
             window.draw(label);
 
+            noteName.setPosition({x + whiteWidth_ / 2.f, top_ + whiteHeight_ - 46.f});
+            noteName.setFillColor(theme.color("ink"));
+            window.draw(noteName);
+
             whiteCount++;
         } else {
             sf::RectangleShape blackKey;
@@ -54,6 +63,10 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
             label.setPosition({x, top_ + blackHeight - 36.f});
             label.setFillColor(theme.color("parchment"));
             blackLabels.push_back(label);
+
+            noteName.setPosition({x, top_ + blackHeight - 40.f});
+            noteName.setFillColor(theme.color("parchment"));
+            blackLabels.push_back(noteName);
         }
     }
     for(const sf::RectangleShape& blackKey : blackKeys){
