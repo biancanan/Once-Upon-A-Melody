@@ -104,3 +104,12 @@ Keyboard loadKeyboard(const std::string& path){
 
     return Keyboard(lowestNote, computerKeys);
 }
+
+Level loadLevel(const std::string& path, const std::string& levelName){
+    nlohmann::json data = readJsonFile(path);
+    const nlohmann::json& level = data.at(levelName);
+    double tempoTolerance = data.at("tempoTolerance").get<double>();
+    return Level(levelName, level.at("melody").get<std::string>(), level.at("layout").get<std::string>(), 
+                level.at("listens").get<int>(), level.at("hideNotes").get<bool>(), level.at("rhythmStar").get<bool>(), 
+                tempoTolerance);
+}

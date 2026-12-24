@@ -1,7 +1,8 @@
 #include "Challenge.h"
+#include <algorithm>
 
-Challenge::Challenge(const Melody& melody, const Keyboard& keyboard): melody_(melody), keyboard_(keyboard), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0){}
-Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_){}
+Challenge::Challenge(const Melody& melody, const Keyboard& keyboard, const Level& level): melody_(melody), keyboard_(keyboard), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0), level_(level), listensUsed_(0), lastCorrectTime_(0), inRhythm_(true){}
+Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_), level_(other.level_), listensUsed_(other.listensUsed_), lastCorrectTime_(other.lastCorrectTime_), inRhythm_(other.inRhythm_){}
 Challenge& Challenge::operator=(const Challenge& other){
     if(this != &other){
         melody_= other.melody_;
@@ -10,6 +11,10 @@ Challenge& Challenge::operator=(const Challenge& other){
         noteCorrect_ = other.noteCorrect_;
         correct_ = other.correct_;
         mistakes_ = other.mistakes_;
+        level_ = other.level_;
+        listensUsed_ = other.listensUsed_;
+        lastCorrectTime_ = other.lastCorrectTime_;
+        inRhythm_ = other.inRhythm_;
     }
     return *this;
  }
@@ -18,11 +23,16 @@ bool Challenge::isFinished() const{
     return position_ >= melody_.noteCount();
 }
 
-PressResult Challenge::press(char key){
+PressResult Challenge::press(char key, double seconds){
     if(this->isFinished()) return PressResult::Ignored;
     int currentKeyNumber = keyboard_.findKey(key);
     if(currentKeyNumber == -1) return PressResult::Ignored;
     if(currentKeyNumber == melody_.noteAt(position_).getKeyNumber()){
+        if(position_ > 0) {
+            double gap = seconds - lastCorrectTime_;
+            if(level_.isLate(gap, melody_.noteSeconds(position_ - 1))) inRhythm_ = false;
+        }
+        lastCorrectTime_ = seconds;
         correct_++;
         position_++;
         return PressResult::Correct;
@@ -39,6 +49,15 @@ bool Challenge::wasCorrect(std::size_t i) const {
     return noteCorrect_.at(i);
 }
 
+bool Challenge::startListening() {
+    if (position_ > 0) return false;
+    if (level_.canListen(listensUsed_)) {
+        listensUsed_++;
+        return true;
+    }
+    return false;
+}
+
 double Challenge::accuracy()const {
     int totalPressCount = correct_ + mistakes_;
     if(totalPressCount == 0) return 0.0;
@@ -47,19 +66,37 @@ double Challenge::accuracy()const {
 
 int Challenge::stars()const {
     if(!this->isFinished()) return 0;
-    if(mistakes_ == 0) return 3;
+    int earned = 0;
     double accuracyPercentage = this->accuracy();
-    if(accuracyPercentage > 80) return 2;
-    if(accuracyPercentage > 50) return 1;
-    return 0;
+    if(mistakes_ == 0) earned = 3;
+    else if(accuracyPercentage > 80) earned = 2;
+    else if(accuracyPercentage > 50) earned = 1;
+    return std::min(earned, level_.maxStars(inRhythm_));
+}
+
+bool Challenge::missedRhythm() const {
+    return level_.maxStars(inRhythm_) < 3;
+}
+
+const std::string& Challenge::levelName() const {
+    return level_.name();
+}
+
+bool Challenge::showNote(std::size_t i, bool listening) const {
+    return level_.showNote(i, position_, listening);
 }
 
 std::size_t Challenge::position() const {
     return position_;
 }
 
+int Challenge::listensLeft() const {
+    return level_.listensLeft(listensUsed_);
+}
+
 std::ostream& operator<<(std::ostream& os, const Challenge& challenge){
    os<< challenge.melody_;
-    os << "Challenge: " << challenge.position_ << "/" << challenge.melody_.noteCount() << " notes | correct " << challenge.correct_ << " | mistakes " << challenge.mistakes_ << " | accuracy " <<challenge.accuracy()<< "% | stars " << challenge.stars() << "\n";
+   os<< challenge.level_;
+    os<< "Challenge: " << challenge.position_ << "/" << challenge.melody_.noteCount() << " notes | correct " << challenge.correct_ << " | mistakes " << challenge.mistakes_ << " | accuracy " <<challenge.accuracy()<< "% | stars " << challenge.stars() << "\n";
     return os;
 }
