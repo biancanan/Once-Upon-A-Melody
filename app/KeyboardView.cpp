@@ -3,6 +3,14 @@
 #include <string>
 #include "Note.h"
 
+namespace {
+    sf::Color keyColor(const sf::Color& normal, bool flashing, PressResult result, const Theme& theme) {
+        if (flashing && result == PressResult::Correct) return theme.color("correct");
+        if (flashing && result == PressResult::Wrong) return theme.color("wrong");
+        return normal;
+    }
+}
+
 KeyboardView::KeyboardView(float left, float top, float whiteWidth, float whiteHeight): left_(left), top_(top), whiteWidth_(whiteWidth), whiteHeight_(whiteHeight){}
 
 void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, const Theme& theme, int flashKey, PressResult flashResult) const {
@@ -31,11 +39,7 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
             sf::RectangleShape whiteKey;
             whiteKey.setSize({whiteWidth_, whiteHeight_});
             whiteKey.setPosition({x, top_});
-            whiteKey.setFillColor(theme.color("parchment"));
-
-            if(flashing && flashResult == PressResult::Correct) whiteKey.setFillColor(theme.color("correct"));
-            else if(flashing && flashResult == PressResult::Wrong) whiteKey.setFillColor(theme.color("wrong"));
-
+            whiteKey.setFillColor(keyColor(theme.color("parchment"), flashing, flashResult, theme));
             whiteKey.setOutlineThickness(-1.f);
             whiteKey.setOutlineColor(theme.color("ink"));
             window.draw(whiteKey);
@@ -53,10 +57,7 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
             sf::RectangleShape blackKey;
             blackKey.setSize({blackWidth, blackHeight});
             blackKey.setPosition({x - blackWidth / 2.f, top_});
-            blackKey.setFillColor(theme.color("ebony"));
-
-            if(flashing && flashResult == PressResult::Correct) blackKey.setFillColor(theme.color("correct"));
-            else if(flashing && flashResult == PressResult::Wrong) blackKey.setFillColor(theme.color("wrong"));
+            blackKey.setFillColor(keyColor(theme.color("ebony"), flashing, flashResult, theme));
 
             blackKeys.push_back(blackKey);
 
