@@ -12,9 +12,9 @@ float StaffView::noteY(const Note& note) const {
 }
 
 void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme,std::size_t current, bool listening, const Challenge& challenge) const {
-    float yCoordinateTopLine = bottom_ - 4 * spacing_;
+    float yCoordinateTopLine = bottom_ - 4.f * spacing_;
     sf::RectangleShape parchment;
-    parchment.setSize({width_ + 80, 4 * spacing_ + 140});
+    parchment.setSize({width_ + 80.f, 4.f * spacing_ + 160});
     parchment.setPosition({left_ - 40.f, yCoordinateTopLine - 70.f});
     parchment.setFillColor(theme.color("parchment"));
     window.draw(parchment);
@@ -31,6 +31,8 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
     float radius = spacing_ * 0.5f;
 
     for(std::size_t i = 0; i<melody.noteCount(); i++){
+        if(!challenge.showNote(i, listening)) continue;
+
         const Note& note = melody.noteAt(i);
 
         sf::Color noteColor = theme.color("ink");
@@ -50,7 +52,7 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         head.setPosition({x,y});
         head.setFillColor(noteColor);
         window.draw(head);
-        
+
         sf::RectangleShape stem;
         stem.setSize({1.5f, 3.5f * spacing_});
         stem.setFillColor(noteColor);
@@ -60,11 +62,22 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
 
         window.draw(stem);
 
-        if(note.getAccidental() == Note::Accidental::Sharp){
-            sf::Text sharp(theme.textFont(), "#", 28);
-            sharp.setPosition({x - 32.f, y - 20.f});
-            sharp.setFillColor(noteColor);
-            window.draw(sharp);
+        std::string sign;
+        if (note.getAccidental() == Note::Accidental::Sharp) sign = "#";
+        else if (note.getAccidental() == Note::Accidental::Flat) sign = "b";
+
+        if (!sign.empty()) {
+            sf::Text accidental(theme.textFont(), sign, 28);
+            accidental.setPosition({x - 32.f, y - 20.f});
+            accidental.setFillColor(noteColor);
+            window.draw(accidental);
         }
-        }
+
+        sf::Text label(theme.textFont(), note.displayName(), 16);
+        sf::FloatRect labelBounds = label.getLocalBounds();
+        label.setOrigin(labelBounds.position + labelBounds.size / 2.f);
+        label.setPosition({x, bottom_ + 3.5f * spacing_});
+        label.setFillColor(noteColor);
+        window.draw(label);
+    }
 }

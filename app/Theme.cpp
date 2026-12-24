@@ -3,9 +3,17 @@
 #include <cstdint>
 #include <stdexcept>
 
+namespace {
+    void openFont(sf::Font& font, const std::string& path) {
+        if (!font.openFromFile(path)) {
+            throw std::runtime_error("Cannot open font: " + path);
+        }
+    }
+}
+
 Theme::Theme(const std::string& path){
     nlohmann::json data = readJsonFile(path);
-    const nlohmann::json colorsObject = data.at("colors");
+    const nlohmann::json& colorsObject = data.at("colors");
     for(const auto& item: colorsObject.items()){
         const nlohmann::json& rgb = item.value();
         std::uint8_t r = rgb.at(0).get<std::uint8_t>();
@@ -17,18 +25,9 @@ Theme::Theme(const std::string& path){
         colors_[item.key()] = rgbColor;
     }
     
-    const nlohmann::json fontObject = data.at("fonts");
-    std::string titlePath = fontObject.at("title").get<std::string>();
-    bool titleOpened = titleFont_.openFromFile(titlePath);
-    if (!titleOpened) {
-        throw std::runtime_error("Cannot open font: " + titlePath);
-    }
-
-    std::string textPath = fontObject.at("text").get<std::string>();
-    bool textOpened = textFont_.openFromFile(textPath);
-    if (!textOpened) {
-        throw std::runtime_error("Cannot open font: " + textPath);
-    }   
+    const nlohmann::json& fontObject = data.at("fonts");
+    openFont(titleFont_, fontObject.at("title").get<std::string>());
+    openFont(textFont_, fontObject.at("text").get<std::string>());
 }
 
 sf::Color Theme::color(const std::string& name) const {

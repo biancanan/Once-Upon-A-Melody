@@ -47,7 +47,7 @@ The musical challenges will be based on selected fragments of Franz Liszt's *Lie
 
 ## Development Status
 
-The project is currently in its initial development stage.
+The piano chapter is playable, with three difficulty levels.
 
 - [x] Game concept and storyline.
 - [x] Definition of the main gameplay mechanics.
@@ -57,11 +57,18 @@ The project is currently in its initial development stage.
 - [x] SFML 3.1.0 integration.
 - [x] Successful initial build on Windows.
 - [x] Successful execution of the initial template test.
-- [ ] Object-oriented game architecture.
-- [ ] Graphical user interface.
-- [ ] Audio playback system.
+- [x] Object-oriented game architecture.
+- [x] Graphical user interface: musical staff, playable keyboard, result screen.
+- [x] Audio playback system.
 - [ ] Instrument-specific gameplay.
+  - [x] Piano: Easy, Medium and Hard levels with fragments in the original key.
+  - [ ] Violin.
+  - [ ] Harp.
+  - [ ] Flute.
 - [ ] Level progression and scoring system.
+  - [x] Star rating based on accuracy and rhythm.
+  - [x] Note names on the staff and on the keys, for players who do not read music.
+  - [ ] Chapter unlocking.
 - [ ] Save and load functionality.
 - [ ] Final integration and testing.
 
@@ -235,7 +242,7 @@ The configured targets are:
 - Application executable: `melody_main`
 - Test executable: `melody_test`
 
-Cross-platform CI validation is pending.
+CI builds and tests the project on Windows, Ubuntu and macOS, and runs Cppcheck, Clang-Tidy, AddressSanitizer and Valgrind on every push.
 
 ---
 
@@ -347,7 +354,7 @@ External libraries and musical assets are subject to their respective licenses.
 - [SFML Official Website](https://www.sfml-dev.org/)
 - [SFML 3.1.0 Source Code](https://github.com/SFML/SFML/tree/3.1.0)
 - [nlohmann/json](https://github.com/nlohmann/json)
-  - Versiune: [v3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0) (MIT)
+  - Version: [v3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0) (MIT)
 - [CMake Documentation](https://cmake.org/documentation/)
 - [Git Documentation](https://git-scm.com/doc)
 - [Microsoft C++ Documentation](https://learn.microsoft.com/en-us/cpp/)
@@ -355,9 +362,9 @@ External libraries and musical assets are subject to their respective licenses.
 ### Fonts
 
 - [IM Fell English SC](https://fonts.google.com/specimen/IM+Fell+English+SC) — Igino Marini
-  - Licență: [SIL Open Font License 1.1](https://openfontlicense.org/) (`assets/fonts/IMFellEnglish-OFL.txt`)
+- License: [SIL Open Font License 1.1](https://openfontlicense.org/) ([`IMFellEnglish-OFL.txt`](assets/fonts/IMFellEnglish-OFL.txt))
 - [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) — The EB Garamond Project Authors
-  - Licență: [SIL Open Font License 1.1](https://openfontlicense.org/) (`assets/fonts/EBGaramond-OFL.txt`)
+  - License: [SIL Open Font License 1.1](https://openfontlicense.org/) ([`EBGaramond-OFL.txt`](assets/fonts/EBGaramond-OFL.txt))
 
 
 ### Musical Inspiration

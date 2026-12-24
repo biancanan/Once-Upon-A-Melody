@@ -125,5 +125,17 @@ int main(){
     bool afterStart = playing.startListening();
     assert(!afterStart);
 
+    Note eFlat(Note::NoteName::Mi, 4, Note::Accidental::Flat, Note::Duration::Eighth);
+    Note fSharp(Note::NoteName::Fa, 4, Note::Accidental::Sharp, Note::Duration::Eighth);
+    assert(doNote.displayName() == "Do");
+    assert(eFlat.displayName() == "Mib");
+    assert(fSharp.displayName() == "Fa#");
+
+    assert(Note::keyLabel(48) == "Do");
+    assert(Note::keyLabel(49) == "Do#\nReb");
+    assert(Note::keyLabel(60) == "Do");
+    assert(Note::keyLabel(43) == "Sol");
+    assert(Note::keyLabel(44) == "Sol#\nLab");
+    
     return 0;
 }

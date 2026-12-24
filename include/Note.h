@@ -19,6 +19,8 @@ class Note{
         int getKeyNumber() const;
         int staffStep() const;
         Accidental getAccidental() const;
+        std::string displayName() const;
+        static std::string keyLabel(int keyNumber);
 
     private:
         NoteName name_;

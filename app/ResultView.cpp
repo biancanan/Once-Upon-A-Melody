@@ -19,10 +19,13 @@ namespace {
     constexpr float TITLE_OFFSET = -110.f;
     constexpr float STARS_OFFSET = -20.f;
     constexpr float ACCURACY_OFFSET = 70.f;
-    constexpr float RESTART_OFFSET = 125.f;
+    constexpr float RESTART_OFFSET = 150.f;
+
+    constexpr unsigned HINT_SIZE = 22;
+    constexpr float HINT_OFFSET = 105.f;
 }
 
-ResultView::ResultView(float centerX, float centerY, const nlohmann::json& texts):centerX_(centerX), centerY_(centerY), finished_(texts.at("finished").get<std::string>()), accuracy_(texts.at("accuracy").get<std::string>()), restart_(texts.at("restart").get<std::string>()) {}
+ResultView::ResultView(float centerX, float centerY, const nlohmann::json& texts):centerX_(centerX), centerY_(centerY), finished_(texts.at("finished").get<std::string>()), accuracy_(texts.at("accuracy").get<std::string>()),rhythmHint_(texts.at("rhythmHint").get<std::string>()), restart_(texts.at("restart").get<std::string>()) {}
 
 void ResultView::drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme) {
     sf::ConvexShape star(10);
@@ -76,6 +79,12 @@ void ResultView::draw(sf::RenderWindow& window, const Theme& theme, const Challe
     sf::Text accuracy(theme.textFont(), accuracy_ + percent + "%", ACCURACY_SIZE);
     accuracy.setFillColor(theme.color("ink"));
     drawCentered(window, accuracy, centerY_ + ACCURACY_OFFSET);
+
+    if (challenge.missedRhythm()) {
+        sf::Text hint(theme.textFont(), rhythmHint_, HINT_SIZE);
+        hint.setFillColor(theme.color("wrong"));
+        drawCentered(window, hint, centerY_ + HINT_OFFSET);
+    }
 
     sf::Text restart(theme.textFont(), restart_, RESTART_SIZE);
     restart.setFillColor(theme.color("ink"));
