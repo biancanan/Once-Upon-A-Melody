@@ -4,5 +4,9 @@
   "yourTurn": "Your turn: play the melody.",
   "finished": "Melody complete",
   "accuracy": "Accuracy: ",
-  "restart": "Press R to play again."
+  "rhythmHint": "On Hard, three stars also need a steady rhythm",
+  "restart": "Press R to play again, or 1, 2, 3 to choose a level.",
+  "chooseLevel": "Choose a level:  1 Easy  |  2 Medium  |  3 Hard",
+  "listensLeft": "Listens left: ",
+  "noListens": "No listens left."
 }
