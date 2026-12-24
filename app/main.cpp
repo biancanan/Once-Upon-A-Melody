@@ -57,7 +57,7 @@ int main() {
 
         bool levelChosen = false;
 
-        auto startLevel = [&](const std::string name) {
+        auto startLevel = [&](const std::string& name) {
             level = loadLevel("assets/levels/piano.json", name);
             melody = loadMelody(level.melodyPath());
             keyboard = loadKeyboard(level.layoutPath());
