@@ -5,8 +5,10 @@
 #include <json/json.hpp>
 #include "Melody.h"
 #include "Keyboard.h"
+#include "Level.h"
 
 Melody loadMelody(const std::string& path);
 Keyboard loadKeyboard(const std::string& path);
 nlohmann::json readJsonFile(const std::string& path);
+Level loadLevel(const std::string& path, const std::string& levelName);
 #endif
