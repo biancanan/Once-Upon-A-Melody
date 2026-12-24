@@ -62,11 +62,15 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
 
         window.draw(stem);
 
-        if(note.getAccidental() == Note::Accidental::Sharp){
-            sf::Text sharp(theme.textFont(), "#", 28);
-            sharp.setPosition({x - 32.f, y - 20.f});
-            sharp.setFillColor(noteColor);
-            window.draw(sharp);
+        std::string sign;
+        if (note.getAccidental() == Note::Accidental::Sharp) sign = "#";
+        else if (note.getAccidental() == Note::Accidental::Flat) sign = "b";
+
+        if (!sign.empty()) {
+            sf::Text accidental(theme.textFont(), sign, 28);
+            accidental.setPosition({x - 32.f, y - 20.f});
+            accidental.setFillColor(noteColor);
+            window.draw(accidental);
         }
     }
 }

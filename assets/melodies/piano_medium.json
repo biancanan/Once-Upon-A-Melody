@@ -2,28 +2,28 @@
     "title": "Liebestraum No. 3",
     "tempo": 80,
     "notes": [
-        {"name": "Re",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-        {"name": "Sol", "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
+        {"name": "Mi",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
+        {"name": "La",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
         {"name": "Do",  "octave": 5, "accidental": "Natural", "duration": "Eighth"},
-        {"name": "Sol", "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-        {"name": "Re",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
+        {"name": "La",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
+        {"name": "Mi",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
 
-        {"name": "Re",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-        {"name": "Sol", "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
+        {"name": "Mi",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
+        {"name": "La",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
         {"name": "Do",  "octave": 5, "accidental": "Natural", "duration": "Eighth"},
-        {"name": "Sol", "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-        {"name": "Re",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-
-        {"name": "Mi",  "octave": 4, "accidental": "Natural", "duration": "Eighth"},
-        {"name": "La",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-        {"name": "Do",  "octave": 5, "accidental": "Natural", "duration": "Eighth"},
-        {"name": "La",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
-        {"name": "Mi",  "octave": 4, "accidental": "Natural", "duration": "Eighth"},
+        {"name": "La",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
+        {"name": "Mi",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
 
         {"name": "Mi",  "octave": 4, "accidental": "Natural", "duration": "Eighth"},
-        {"name": "La",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
+        {"name": "Si",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
         {"name": "Do",  "octave": 5, "accidental": "Natural", "duration": "Eighth"},
-        {"name": "La",  "octave": 4, "accidental": "Sharp",   "duration": "Eighth"},
+        {"name": "Si",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
+        {"name": "Mi",  "octave": 4, "accidental": "Natural", "duration": "Eighth"},
+
+        {"name": "Mi",  "octave": 4, "accidental": "Natural", "duration": "Eighth"},
+        {"name": "Si",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
+        {"name": "Do",  "octave": 5, "accidental": "Natural", "duration": "Eighth"},
+        {"name": "Si",  "octave": 4, "accidental": "Flat",    "duration": "Eighth"},
         {"name": "Mi",  "octave": 4, "accidental": "Natural", "duration": "Eighth"}
     ]
 }
