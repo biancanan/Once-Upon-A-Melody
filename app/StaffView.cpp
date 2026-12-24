@@ -14,7 +14,7 @@ float StaffView::noteY(const Note& note) const {
 void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme& theme,std::size_t current, bool listening, const Challenge& challenge) const {
     float yCoordinateTopLine = bottom_ - 4 * spacing_;
     sf::RectangleShape parchment;
-    parchment.setSize({width_ + 80, 4 * spacing_ + 140});
+    parchment.setSize({width_ + 80, 4 * spacing_ + 160});
     parchment.setPosition({left_ - 40.f, yCoordinateTopLine - 70.f});
     parchment.setFillColor(theme.color("parchment"));
     window.draw(parchment);
@@ -72,5 +72,12 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
             accidental.setFillColor(noteColor);
             window.draw(accidental);
         }
+
+        sf::Text label(theme.textFont(), note.displayName(), 16);
+        sf::FloatRect labelBounds = label.getLocalBounds();
+        label.setOrigin(labelBounds.position + labelBounds.size / 2.f);
+        label.setPosition({x, bottom_ + 3.5f * spacing_});
+        label.setFillColor(noteColor);
+        window.draw(label);
     }
 }
