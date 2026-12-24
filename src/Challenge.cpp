@@ -1,7 +1,7 @@
 #include "Challenge.h"
 
-Challenge::Challenge(const Melody& melody, const Keyboard& keyboard): melody_(melody), keyboard_(keyboard), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0){}
-Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_){}
+Challenge::Challenge(const Melody& melody, const Keyboard& keyboard, const Level& level): melody_(melody), keyboard_(keyboard), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0), level_(level), listensUsed_(0), lastCorrectTime_(0), inRhythm_(true){}
+Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_), level_(other.level_), listensUsed_(other.listensUsed_), lastCorrectTime_(other.lastCorrectTime_), inRhythm_(other.inRhythm_){}
 Challenge& Challenge::operator=(const Challenge& other){
     if(this != &other){
         melody_= other.melody_;
@@ -10,6 +10,10 @@ Challenge& Challenge::operator=(const Challenge& other){
         noteCorrect_ = other.noteCorrect_;
         correct_ = other.correct_;
         mistakes_ = other.mistakes_;
+        level_ = other.level_;
+        listensUsed_ = other.listensUsed_;
+        lastCorrectTime_ = other.lastCorrectTime_;
+        inRhythm_ = other.inRhythm_;
     }
     return *this;
  }
@@ -39,6 +43,14 @@ bool Challenge::wasCorrect(std::size_t i) const {
     return noteCorrect_.at(i);
 }
 
+bool Challenge::startListening() {
+    if (level_.canListen(listensUsed_)) {
+        listensUsed_++;
+        return true;
+    }
+    return false;
+}
+
 double Challenge::accuracy()const {
     int totalPressCount = correct_ + mistakes_;
     if(totalPressCount == 0) return 0.0;
@@ -56,6 +68,10 @@ int Challenge::stars()const {
 
 std::size_t Challenge::position() const {
     return position_;
+}
+
+int Challenge::listensLeft() const {
+    return level_.listensLeft(listensUsed_);
 }
 
 std::ostream& operator<<(std::ostream& os, const Challenge& challenge){

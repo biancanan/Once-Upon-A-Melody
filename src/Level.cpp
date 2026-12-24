@@ -20,6 +20,11 @@ int Level::maxStars(bool inRhythm) const {
     return 3;
 }
 
+int Level::listensLeft(int used) const {
+    if(listens_ == 0) return -1;
+    return listens_ - used;
+}
+
 const std::string& Level::name() const {
     return name_;
 }

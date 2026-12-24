@@ -5,6 +5,8 @@
 #include <ostream>
 #include "Melody.h"
 #include "Keyboard.h"
+#include "Level.h"
+
 enum class PressResult {Correct, Wrong, Ignored};
 
 class Challenge {
@@ -15,13 +17,20 @@ class Challenge {
         std::vector<bool> noteCorrect_;
         int correct_;
         int mistakes_;
+        Level level_;
+        int listensUsed_;
+        double lastCorrectTime_;
+        bool inRhythm_;
+
     public:
-        Challenge(const Melody& melody, const Keyboard& keyboard);
+        Challenge(const Melody& melody, const Keyboard& keyboard, const Level& level);
         Challenge(const Challenge& other);
         Challenge& operator=(const Challenge& other);
         ~Challenge();
         PressResult press(char key);
         bool wasCorrect(std::size_t i) const;
+        bool startListening();
+        int listensLeft() const;
         bool isFinished() const;
         double accuracy() const;
         int stars()const;

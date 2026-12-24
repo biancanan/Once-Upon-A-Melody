@@ -20,6 +20,7 @@ class Level{
         bool showNote(std::size_t i, std::size_t position, bool listening) const;
         bool isLate(double gap, double noteSeconds) const;
         int maxStars(bool inRhythm) const;
+        int listensLeft(int used) const;
         const std::string& name() const;
         const std::string& melodyPath() const;
         const std::string& layoutPath() const;

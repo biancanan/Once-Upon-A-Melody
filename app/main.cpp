@@ -18,8 +18,9 @@ int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
         Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
+        Level level = loadLevel("assets/levels/piano.json", "easy");
         SoundBank sounds(keyboard);
-        Challenge challenge(melody, keyboard);
+        Challenge challenge(melody, keyboard, level);
         Theme theme("assets/themes/default.json");
 
         sf::Text title(theme.titleFont(), melody.getTitle(), 48);
@@ -65,7 +66,7 @@ int main() {
                     }
                     else if(keyPressed->code == sf::Keyboard::Key::R){
                         if(challenge.isFinished()){
-                            challenge = Challenge(melody, keyboard);
+                            challenge = Challenge(melody, keyboard, level);
                             hasListened = false;
                             lastKey = -1;
                             lastResult = PressResult::Ignored;

@@ -17,6 +17,7 @@ int main(){
     Note reNote(Note::NoteName::Re, 4, Note::Accidental::Natural, Note::Duration::Quarter);
     Melody melody("Pas de deux", 60, {doNote, reNote});
     Keyboard keyboard(doNote, "AWS");
+    Level level("easy", "", "", 0, false, false, 2.0);
 
     assert(doNote.getKeyNumber() == 48);
 
@@ -32,7 +33,7 @@ int main(){
     }
     assert(threw);
 
-    Challenge challenge(melody, keyboard);
+    Challenge challenge(melody, keyboard, level);
     Challenge copy = challenge;
 
     PressResult result = challenge.press('Z');
@@ -56,7 +57,7 @@ int main(){
 
     assert(!copy.isFinished());
 
-    Challenge verdicts(melody, keyboard);
+    Challenge verdicts(melody, keyboard, level);
 
     result = verdicts.press('W');
     assert(result == PressResult::Wrong);
@@ -68,6 +69,22 @@ int main(){
     result = verdicts.press('S');
     assert(result == PressResult::Correct);
     assert(verdicts.wasCorrect(1));
-    return 0;
 
+    Level hard("hard", "", "", 5, true, true, 2.0);
+    assert(hard.canListen(4));
+    assert(!hard.canListen(5));
+    assert(hard.listensLeft(2) == 3);
+    assert(!hard.showNote(3, 2, false));
+    assert(hard.showNote(1, 2, false));
+    assert(hard.showNote(3, 2, true));
+    assert(!hard.isLate(1.5, 0.75));
+    assert(hard.isLate(2.0, 0.75));
+    assert(hard.maxStars(false) == 2);
+    assert(hard.maxStars(true) == 3);
+
+    assert(level.canListen(100));
+    assert(level.listensLeft(100) == -1);
+    assert(level.showNote(3, 0, false));
+
+    return 0;
 }
