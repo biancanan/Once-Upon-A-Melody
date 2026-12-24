@@ -27,8 +27,11 @@ class Challenge {
         Challenge(const Challenge& other);
         Challenge& operator=(const Challenge& other);
         ~Challenge();
-        PressResult press(char key);
+        PressResult press(char key, double seconds);
         bool wasCorrect(std::size_t i) const;
+        bool showNote(std::size_t i, bool listening) const;
+        bool missedRhythm() const;
+        const std::string& levelName() const;
         bool startListening();
         int listensLeft() const;
         bool isFinished() const;

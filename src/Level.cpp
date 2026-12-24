@@ -41,6 +41,6 @@ std::ostream& operator<<(std::ostream& os, const Level& level) {
     os <<level.name_<< ": ";
     if (level.listens_ == 0) os << "unlimited";
     else os<<level.listens_;
-    os<<" listens";
+    os<<" listens"<< "\n";
     return os;
 }

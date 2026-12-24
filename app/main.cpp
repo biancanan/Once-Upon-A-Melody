@@ -35,6 +35,7 @@ int main() {
 
         PressResult lastResult = PressResult::Ignored;
         sf::Clock flashClock;
+        sf::Clock attemptClock;
         MelodyPlayer player;
 
         int lastKey = -1;
@@ -67,6 +68,7 @@ int main() {
                     else if(keyPressed->code == sf::Keyboard::Key::R){
                         if(challenge.isFinished()){
                             challenge = Challenge(melody, keyboard, level);
+                            attemptClock.restart();
                             hasListened = false;
                             lastKey = -1;
                             lastResult = PressResult::Ignored;
@@ -77,7 +79,7 @@ int main() {
                 else if (const auto* textEntered = event->getIf<sf::Event::TextEntered>()) {
                     if (textEntered->unicode < 128 && !player.isPlaying()) {
                         char c = static_cast<char>(std::toupper(static_cast<int>(textEntered->unicode)));
-                        lastResult = challenge.press(c);
+                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds());
                         lastKey = keyboard.findKey(c);
                         sounds.play(lastKey);
                         flashClock.restart();

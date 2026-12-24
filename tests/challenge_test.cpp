@@ -36,21 +36,21 @@ int main(){
     Challenge challenge(melody, keyboard, level);
     Challenge copy = challenge;
 
-    PressResult result = challenge.press('Z');
+    PressResult result = challenge.press('Z', 0.0);
     assert(result == PressResult::Ignored);
 
-    result = challenge.press('W');
+    result = challenge.press('W', 0.5);
     assert(result == PressResult::Wrong);
 
-    result = challenge.press('A');
+    result = challenge.press('A', 1.0);
     assert(result == PressResult::Correct);
 
-    result = challenge.press('S');
+    result = challenge.press('S', 1.5);
     assert(result == PressResult::Correct);
-    
+
     assert(challenge.isFinished());
 
-     result = challenge.press('A');
+    result = challenge.press('A', 2.0);
     assert(result == PressResult::Ignored);
 
     assert(challenge.stars() == 1);
@@ -59,17 +59,18 @@ int main(){
 
     Challenge verdicts(melody, keyboard, level);
 
-    result = verdicts.press('W');
+    result = verdicts.press('W', 0.0);
     assert(result == PressResult::Wrong);
 
-    result = verdicts.press('A');
+    result = verdicts.press('A', 0.5);
     assert(result == PressResult::Correct);
     assert(!verdicts.wasCorrect(0));
 
-    result = verdicts.press('S');
+    result = verdicts.press('S', 1.0);
     assert(result == PressResult::Correct);
     assert(verdicts.wasCorrect(1));
 
+    // Level: listens, hidden notes, rhythm, star cap
     Level hard("hard", "", "", 5, true, true, 2.0);
     assert(hard.canListen(4));
     assert(!hard.canListen(5));
@@ -85,6 +86,44 @@ int main(){
     assert(level.canListen(100));
     assert(level.listensLeft(100) == -1);
     assert(level.showNote(3, 0, false));
+
+    Challenge late(melody, keyboard, hard);
+    late.press('A', 0.0);
+    late.press('S', 5.0);
+    assert(late.isFinished());
+    assert(late.stars() == 2);
+    assert(late.missedRhythm());
+    assert(late.levelName() == "hard");
+
+    Challenge steady(melody, keyboard, hard);
+    steady.press('A', 10.0);
+    steady.press('S', 11.0);
+    assert(steady.stars() == 3);
+    assert(!steady.missedRhythm());
+
+    Challenge slow(melody, keyboard, level);
+    slow.press('A', 0.0);
+    slow.press('S', 5.0);
+    assert(slow.stars() == 3);
+    assert(!slow.missedRhythm());
+
+    Challenge listener(melody, keyboard, hard);
+    for (int i = 0; i < 5; i++) {
+        bool allowed = listener.startListening();
+        assert(allowed);
+    }
+    bool extra = listener.startListening();
+    assert(!extra);
+    assert(listener.listensLeft() == 0);
+    assert(slow.listensLeft() == -1);
+
+    Challenge playing(melody, keyboard, hard);
+    playing.press('W', 0.0);
+    bool beforeStart = playing.startListening();
+    assert(beforeStart);
+    playing.press('A', 0.5);
+    bool afterStart = playing.startListening();
+    assert(!afterStart);
 
     return 0;
 }
