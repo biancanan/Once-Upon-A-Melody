@@ -31,6 +31,8 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
     float radius = spacing_ * 0.5f;
 
     for(std::size_t i = 0; i<melody.noteCount(); i++){
+        if(!challenge.showNote(i, listening)) continue;
+
         const Note& note = melody.noteAt(i);
 
         sf::Color noteColor = theme.color("ink");
@@ -50,7 +52,7 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         head.setPosition({x,y});
         head.setFillColor(noteColor);
         window.draw(head);
-        
+
         sf::RectangleShape stem;
         stem.setSize({1.5f, 3.5f * spacing_});
         stem.setFillColor(noteColor);
@@ -66,5 +68,5 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
             sharp.setFillColor(noteColor);
             window.draw(sharp);
         }
-        }
+    }
 }
