@@ -1,7 +1,7 @@
 #include "DataLoader.h"
+#include "MelodyError.h"
 #include <map>
 #include <fstream>
-#include <stdexcept>
 #include <json/json.hpp>
 
 namespace {
@@ -18,7 +18,7 @@ namespace {
 
         auto iterator = byName.find(text);
         if(iterator == byName.end()){
-            throw std::invalid_argument("Unknown note name: " + text);
+            throw UnknownNameError("note name", text);
         }
 
         return iterator->second;
@@ -33,7 +33,7 @@ namespace {
 
         auto iterator = byAccidental.find(text);
         if(iterator == byAccidental.end()){
-            throw std::invalid_argument("Unknown accidental type: " + text);
+            throw UnknownNameError("accidental", text);
         }
 
         return iterator->second;
@@ -50,7 +50,7 @@ namespace {
 
         auto iterator = byDuration.find(text);
         if(iterator == byDuration.end()){
-            throw std::invalid_argument("Unknown duration type: " + text);
+            throw UnknownNameError("duration", text);
         }
 
         return iterator->second;
@@ -60,7 +60,7 @@ namespace {
 nlohmann::json readJsonFile(const std::string& path){
     std::ifstream file(path);
     if(!file){
-        throw std::runtime_error("Cannot open data file: " + path);
+        throw DataFileError(path);
     }
 
     return nlohmann::json::parse(file);
@@ -107,6 +107,7 @@ Keyboard loadKeyboard(const std::string& path){
 
 Level loadLevel(const std::string& path, const std::string& levelName){
     nlohmann::json data = readJsonFile(path);
+    if (!data.contains(levelName)) throw UnknownNameError("level", levelName);
     const nlohmann::json& level = data.at(levelName);
     double tempoTolerance = data.at("tempoTolerance").get<double>();
     return Level(levelName, level.at("melody").get<std::string>(), level.at("layout").get<std::string>(), 

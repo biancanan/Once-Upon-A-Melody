@@ -1,6 +1,6 @@
 #include "Note.h"
+#include "MelodyError.h"
 #include <array>
-#include <stdexcept>
 #include <string>
 
 
@@ -62,11 +62,7 @@ void Note::checkOctave() const {
     const int minOctave = 3;
     const int maxOctave = 7;
     if(octave_ < minOctave || octave_ > maxOctave){
-            throw std::invalid_argument(
-        "Invalid octave: " + std::to_string(octave_)
-        + " (allowed range: " + std::to_string(minOctave)
-        + "-" + std::to_string(maxOctave) + ")"
-    );
+        throw NoteRangeError(octave_);
     }
 
 }

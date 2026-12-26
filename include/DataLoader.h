@@ -6,6 +6,7 @@
 #include "Melody.h"
 #include "Keyboard.h"
 #include "Level.h"
+#include "MelodyError.h"
 
 Melody loadMelody(const std::string& path);
 Keyboard loadKeyboard(const std::string& path);

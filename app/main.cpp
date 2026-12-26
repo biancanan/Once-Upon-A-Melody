@@ -14,6 +14,7 @@
 #include "SoundBank.h"
 #include "MelodyPlayer.h"
 #include "ResultView.h"
+#include "MelodyError.h"
 
 int main() {
        try {
@@ -165,6 +166,9 @@ int main() {
 
             window.display();
         }
+    }
+    catch (const MelodyError& e) {
+        std::cout << "Game data error: " << e.what() << "\n";
     }
     catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";

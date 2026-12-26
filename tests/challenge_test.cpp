@@ -12,6 +12,8 @@
 
 #include "Challenge.h"
 #include "Piano.h"
+#include "MelodyError.h"
+#include "DataLoader.h"
 
 int main(){
     Note doNote(Note::NoteName::Do, 4, Note::Accidental::Natural, Note::Duration::Quarter);
@@ -29,7 +31,7 @@ int main(){
     try{
         Note bad(Note::NoteName::Do, 9, Note::Accidental::Natural, Note::Duration::Quarter);
         (void) bad;
-    } catch (const std::invalid_argument&) {
+    } catch (const NoteRangeError&) {
         threw = true;
     }
     assert(threw);
@@ -146,5 +148,25 @@ int main(){
     // Upcast: a Piano can be used as an Instrument
     const Instrument& instrument = piano;
     assert(instrument.chapter() == "Echo of the Notes");
+
+    // DataFileError: a missing file
+    bool missingFile = false;
+    try {
+        Melody missing = loadMelody("assets/melodies/does_not_exist.json");
+        (void) missing;
+    } catch (const DataFileError&) {
+        missingFile = true;
+    }
+    assert(missingFile);
+
+    // Upcast in catch: MelodyError& catches every derived exception
+    bool caughtAsBase = false;
+    try {
+        Note bad(Note::NoteName::Do, 9, Note::Accidental::Natural, Note::Duration::Quarter);
+        (void) bad;
+    } catch (const MelodyError&) {
+        caughtAsBase = true;
+    }
+    assert(caughtAsBase);
     return 0;
 }

@@ -105,6 +105,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/Level.cpp
         src/Instrument.cpp
         src/Piano.cpp
+        src/MelodyError.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
