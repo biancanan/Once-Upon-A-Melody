@@ -103,6 +103,8 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/Keyboard.cpp
         src/Challenge.cpp
         src/Level.cpp
+        src/Instrument.cpp
+        src/Piano.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )

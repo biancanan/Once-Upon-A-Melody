@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Challenge.h"
+#include "Piano.h"
 
 int main(){
     Note doNote(Note::NoteName::Do, 4, Note::Accidental::Natural, Note::Duration::Quarter);
@@ -137,5 +138,13 @@ int main(){
     assert(Note::keyLabel(43) == "Sol");
     assert(Note::keyLabel(44) == "Sol#\nLab");
     
+    Piano piano("Echo of the Notes", keyboard);
+    assert(piano.chapter() == "Echo of the Notes");
+    assert(piano.keyFor('S') == 50);
+    assert(piano.keyFor('Z') == -1);
+
+    // Upcast: a Piano can be used as an Instrument
+    const Instrument& instrument = piano;
+    assert(instrument.chapter() == "Echo of the Notes");
     return 0;
 }

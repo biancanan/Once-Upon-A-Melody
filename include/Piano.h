@@ -1,0 +1,14 @@
+#ifndef PIANO_H
+#define PIANO_H
+#include "Instrument.h"
+#include "Keyboard.h"
+
+class Piano: public Instrument{
+    private:
+        Keyboard keyboard_;
+    public:
+        Piano(const std::string& chapter, const Keyboard& keyboard);
+        int keyFor(char key) const;
+
+};
+#endif
