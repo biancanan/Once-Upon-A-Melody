@@ -145,11 +145,9 @@ int main(){
     assert(piano.keyFor('S') == 50);
     assert(piano.keyFor('Z') == -1);
 
-    // Upcast: a Piano can be used as an Instrument
     const Instrument& instrument = piano;
     assert(instrument.chapter() == "Echo of the Notes");
 
-    // DataFileError: a missing file
     bool missingFile = false;
     try {
         Melody missing = loadMelody("assets/melodies/does_not_exist.json");
@@ -159,7 +157,6 @@ int main(){
     }
     assert(missingFile);
 
-    // Upcast in catch: MelodyError& catches every derived exception
     bool caughtAsBase = false;
     try {
         Note bad(Note::NoteName::Do, 9, Note::Accidental::Natural, Note::Duration::Quarter);
@@ -168,5 +165,26 @@ int main(){
         caughtAsBase = true;
     }
     assert(caughtAsBase);
+
+    std::vector<Note> laNotes = {
+        Note(Note::NoteName::La, 4, Note::Accidental::Natural, Note::Duration::Quarter),
+        Note(Note::NoteName::Si, 4, Note::Accidental::Natural, Note::Duration::Quarter),
+        Note(Note::NoteName::Do, 5, Note::Accidental::Natural, Note::Duration::Quarter),
+        Note(Note::NoteName::Re, 5, Note::Accidental::Natural, Note::Duration::Quarter)
+    };
+    ViolinString laString("QWER", laNotes);
+    assert(laString.keyFor('E') == laNotes[2].getKeyNumber());
+    assert(laString.keyFor('Z') == -1);
+
+    Violin violin = loadViolin("assets/instruments/violin.json");
+    assert(violin.chapter() == "Strings of Memory");
+    Note mi5(Note::NoteName::Mi, 5, Note::Accidental::Natural, Note::Duration::Quarter);
+    Note do4(Note::NoteName::Do, 4, Note::Accidental::Natural, Note::Duration::Quarter);
+    assert(violin.keyFor('1') == mi5.getKeyNumber());   // Mi string, open
+    assert(violin.keyFor('V') == do4.getKeyNumber());   // Sol string, finger 3
+    assert(violin.keyFor('B') == -1);                   // not a violin key
+
+    const Instrument& violinAsInstrument = violin;
+    assert(violinAsInstrument.chapter() == "Strings of Memory");
     return 0;
 }

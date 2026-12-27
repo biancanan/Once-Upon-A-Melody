@@ -114,3 +114,26 @@ Level loadLevel(const std::string& path, const std::string& levelName){
                 level.at("listens").get<int>(), level.at("hideNotes").get<bool>(), level.at("rhythmStar").get<bool>(), 
                 tempoTolerance);
 }
+
+Violin loadViolin(const std::string& path){
+    nlohmann::json data =readJsonFile(path);
+    std::string chapter = data.at("chapter").get<std::string>();
+    std::vector<ViolinString> strings;
+    for(const auto& string: data.at("strings")){
+        std::vector<Note> notes;
+        std::string keys = string.at("keys").get<std::string>();
+        for(const auto& note: string.at("notes")){
+            std::string nameString = note.at("name").get<std::string>();
+            int octave = note.at("octave").get<int>();
+            std::string accidentalString = note.at("accidental").get<std::string>();
+            Note::NoteName name = noteNameFrom(nameString);
+            Note::Accidental accidental = noteAccidentalFrom(accidentalString);
+            Note noteObject = Note(name, octave, accidental, Note::Duration::Quarter);
+            notes.push_back(noteObject);
+        }
+        ViolinString stringObject = ViolinString(keys, notes);
+        strings.push_back(stringObject);
+    }
+
+    return Violin(chapter, strings);
+}
