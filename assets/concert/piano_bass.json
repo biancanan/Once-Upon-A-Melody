@@ -1,0 +1,30 @@
+{
+    "title": "Liebestraum No. 3 - piano bass",
+    "tempo": 80,
+    "notes": [
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Sol", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Sol", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Fa", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Fa", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Si", "octave": 1, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Si", "octave": 1, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Mi", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Mi", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Si", "octave": 1, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Sol", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Sol", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Fa", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Fa", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Si", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Do", "octave": 2, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Mi", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "Mi", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"},
+        {"name": "La", "octave": 2, "accidental": "Flat", "duration": "DottedHalf"}
+    ]
+}

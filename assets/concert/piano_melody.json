@@ -1,0 +1,15 @@
+{
+    "title": "Liebestraum No. 3 - piano melody",
+    "tempo": 80,
+    "notes": [
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "DottedHalf"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "Half"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "Quarter"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "Half"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "Quarter"},
+        {"name": "Re", "octave": 4, "accidental": "Flat", "duration": "Half"},
+        {"name": "Do", "octave": 4, "accidental": "Natural", "duration": "Quarter"}
+    ]
+}
