@@ -26,9 +26,19 @@ int main() {
         Challenge challenge(melody, piano, level);
         Theme theme("assets/themes/default.json");
 
-        sf::Text title(theme.titleFont(), melody.getTitle(), 48);
-        title.setFillColor(theme.color("gold"));
-        title.setPosition({60.f, 30.f});
+        sf::Text title(theme.titleFont(), piano.chapter(), 40);
+        title.setFillColor(theme.color("parchment"));
+        title.setPosition({80.f, 36.f});
+
+        nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
+        const std::string pianoLabel = textsObject.at("pianoLabel").get<std::string>();
+
+        sf::Text eyebrow(theme.textFont(), "", 18);
+        eyebrow.setFillColor(theme.color("gold"));
+        eyebrow.setLetterSpacing(2.f);
+        eyebrow.setPosition({80.f, 12.f});
+
+
 
         StaffView staff(100.f, 260.f, 1080.f, 20.f);
         KeyboardView keyboardView(240.f, 420.f, 80.f, 220.f);
@@ -42,8 +52,6 @@ int main() {
         MelodyPlayer player;
 
         int lastKey = -1;
-
-        nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
 
         const std::string startText = textsObject.at("start").get<std::string>();
         const std::string listeningText = textsObject.at("listening").get<std::string>();
@@ -63,7 +71,14 @@ int main() {
             piano = Piano(piano.chapter(), keyboard);
             challenge = Challenge(melody, piano, level);
             sounds = std::make_unique<SoundBank>(keyboard);
-            title.setString(melody.getTitle() + " - " + challenge.levelName());
+            std::string levelUpper = challenge.levelName();
+
+            for(char& c : levelUpper) {
+                 c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+            }
+
+            std::string label = pianoLabel + levelUpper;
+            eyebrow.setString(sf::String::fromUtf8(label.begin(), label.end()));
             attemptClock.restart();
             hasListened = false;
             lastKey = -1;
@@ -124,6 +139,7 @@ int main() {
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
             keyboardView.draw(window, keyboard, theme, flashKey, lastResult);
 
+            window.draw(eyebrow);
             window.draw(title);
             
             if(challenge.isFinished()) result.draw(window, theme, challenge);

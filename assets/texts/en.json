@@ -8,5 +8,6 @@
   "restart": "Press R to try again",
   "nextLevel": "Press N for the next level",
   "listensLeft": "Listens left: ",
-  "noListens": "No listens left."
+  "noListens": "No listens left.",
+  "pianoLabel": "01 · PIANO · "
 }
