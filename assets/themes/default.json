@@ -1,6 +1,6 @@
 {
   "colors": {
-    "night":       [28, 21, 48],
+    "night":       [27, 32, 48],
     "walls":       [79, 124, 116],
     "parchment":   [242, 232, 208],
     "gold":        [224, 184, 90],
@@ -12,7 +12,8 @@
     "flute":       [201, 138, 138],
     "correct":     [108, 192, 139],
     "wrong":       [224, 122, 106],
-    "forgotten":   [143, 132, 171]
+    "forgotten":   [133, 140, 163],
+    "panel":       [39, 45, 64]
   },
   "fonts": {
     "title": "assets/fonts/IMFellEnglishSC-Regular.ttf",
