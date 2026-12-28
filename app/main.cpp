@@ -48,7 +48,6 @@ int main() {
         const std::string startText = textsObject.at("start").get<std::string>();
         const std::string listeningText = textsObject.at("listening").get<std::string>();
         const std::string yourTurnText = textsObject.at("yourTurn").get<std::string>();
-        const std::string chooseText = textsObject.at("chooseLevel").get<std::string>();
         const std::string listensLeftText = textsObject.at("listensLeft").get<std::string>();
         const std::string noListensText = textsObject.at("noListens").get<std::string>();
 
@@ -56,8 +55,6 @@ int main() {
         bool hasListened = false;
 
         ResultView result(640.f, 360.f, textsObject);
-
-        bool levelChosen = false;
 
         auto startLevel = [&](const std::string& name) {
             level = loadLevel("assets/levels/piano.json", name);
@@ -71,8 +68,9 @@ int main() {
             hasListened = false;
             lastKey = -1;
             lastResult = PressResult::Ignored;
-            levelChosen = true;
         };
+
+        startLevel("easy");
 
         while (window.isOpen()) {
             while (const std::optional event = window.pollEvent()) {
@@ -93,11 +91,11 @@ int main() {
                     else if(keyPressed->code == sf::Keyboard::Key::R){
                         if(challenge.isFinished()) startLevel(level.name());
                     }
-                    else if (!levelChosen || challenge.isFinished()) {
-                        if (keyPressed->code == sf::Keyboard::Key::Num1) startLevel("easy");
-                        else if (keyPressed->code == sf::Keyboard::Key::Num2) startLevel("medium");
-                        else if (keyPressed->code == sf::Keyboard::Key::Num3) startLevel("hard");
+                   else if(keyPressed->code == sf::Keyboard::Key::N){
+                    if(challenge.isFinished() && level.hasNext()){
+                        startLevel(level.nextName());
                     }
+                   }
 
                 }
                 else if (const auto* textEntered = event->getIf<sf::Event::TextEntered>()) {
@@ -115,16 +113,6 @@ int main() {
 
             window.clear(theme.color("night"));
 
-            if (!levelChosen) {
-                guide.setString(chooseText);
-                guide.setFillColor(theme.color("parchment"));
-                sf::FloatRect chooseBounds = guide.getLocalBounds();
-                guide.setOrigin(chooseBounds.position + chooseBounds.size / 2.f);
-                guide.setPosition({640.f, 360.f});
-                window.draw(guide);
-                window.display();
-                continue;
-            }
 
             std::size_t current = challenge.position();
             if (player.isPlaying()) {

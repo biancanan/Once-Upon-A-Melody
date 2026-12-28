@@ -5,8 +5,8 @@
   "finished": "Melody complete",
   "accuracy": "Accuracy: ",
   "rhythmHint": "On Hard, three stars also need a steady rhythm",
-  "restart": "Press R to play again, or 1, 2, 3 to choose a level.",
-  "chooseLevel": "Choose a level:  1 Easy  |  2 Medium  |  3 Hard",
+  "restart": "Press R to try again",
+  "nextLevel": "Press N for the next level",
   "listensLeft": "Listens left: ",
   "noListens": "No listens left."
 }

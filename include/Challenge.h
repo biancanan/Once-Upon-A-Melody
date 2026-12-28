@@ -39,6 +39,7 @@ class Challenge {
         double accuracy() const;
         int stars()const;
         std::size_t position() const;
+        bool hasNextLevel() const;
 
         friend std::ostream& operator<<(std::ostream& os, const Challenge& challenge);
 

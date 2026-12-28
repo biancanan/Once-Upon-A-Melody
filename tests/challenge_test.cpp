@@ -22,7 +22,7 @@ int main(){
     Melody melody("Pas de deux", 60, {doNote, reNote});
     Keyboard keyboard(doNote, "AWS");
     Piano piano("Echo of the Notes", keyboard);
-    Level level("easy", "", "", 0, false, false, 2.0);
+    Level level("easy", "", "", 0, false, false, 2.0, "medium");
 
     assert(doNote.getKeyNumber() == 48);
 
@@ -76,7 +76,7 @@ int main(){
     assert(verdicts.wasCorrect(1));
 
     // Level: listens, hidden notes, rhythm, star cap
-    Level hard("hard", "", "", 5, true, true, 2.0);
+    Level hard("hard", "", "", 5, true, true, 2.0, "");
     assert(hard.canListen(4));
     assert(!hard.canListen(5));
     assert(hard.listensLeft(2) == 3);
@@ -217,6 +217,10 @@ int main(){
     result = violinChallenge.press('Q', 0.5, true);
     assert(result == PressResult::Correct);
     assert(violinChallenge.isFinished());
+
+    assert(level.hasNext());
+    assert(level.nextName() == "medium");
+    assert(!hard.hasNext());
 
     return 0;
 }

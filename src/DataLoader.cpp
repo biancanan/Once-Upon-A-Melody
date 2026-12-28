@@ -112,7 +112,7 @@ Level loadLevel(const std::string& path, const std::string& levelName){
     double tempoTolerance = data.at("tempoTolerance").get<double>();
     return Level(levelName, level.at("melody").get<std::string>(), level.at("layout").get<std::string>(), 
                 level.at("listens").get<int>(), level.at("hideNotes").get<bool>(), level.at("rhythmStar").get<bool>(), 
-                tempoTolerance);
+                tempoTolerance, level.at("next").get<std::string>());
 }
 
 Violin loadViolin(const std::string& path){
