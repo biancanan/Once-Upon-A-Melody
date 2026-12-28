@@ -3,8 +3,9 @@
 #include <cstddef>
 #include <vector>
 #include <ostream>
+#include <memory>
 #include "Melody.h"
-#include "Keyboard.h"
+#include "Instrument.h"
 #include "Level.h"
 
 enum class PressResult {Correct, Wrong, Ignored};
@@ -12,7 +13,7 @@ enum class PressResult {Correct, Wrong, Ignored};
 class Challenge {
     private:
         Melody melody_;
-        Keyboard keyboard_;
+        std::unique_ptr<Instrument> instrument_;
         std::size_t position_;
         std::vector<bool> noteCorrect_;
         int correct_;
@@ -23,11 +24,11 @@ class Challenge {
         bool inRhythm_;
 
     public:
-        Challenge(const Melody& melody, const Keyboard& keyboard, const Level& level);
+        Challenge(const Melody& melody, const Instrument& instrument, const Level& level);
         Challenge(const Challenge& other);
         Challenge& operator=(const Challenge& other);
         ~Challenge();
-        PressResult press(char key, double seconds);
+        PressResult press(char key, double seconds, bool flat = false);
         bool wasCorrect(std::size_t i) const;
         bool showNote(std::size_t i, bool listening) const;
         bool missedRhythm() const;

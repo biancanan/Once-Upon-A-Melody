@@ -15,14 +15,15 @@
 #include "MelodyPlayer.h"
 #include "ResultView.h"
 #include "MelodyError.h"
-
+#include "Piano.h"
 int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
         Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
+        Piano piano("Echo of the Notes", keyboard);
         Level level = loadLevel("assets/levels/piano.json", "easy");
         std::unique_ptr<SoundBank> sounds = std::make_unique<SoundBank>(keyboard);
-        Challenge challenge(melody, keyboard, level);
+        Challenge challenge(melody, piano, level);
         Theme theme("assets/themes/default.json");
 
         sf::Text title(theme.titleFont(), melody.getTitle(), 48);
@@ -30,7 +31,7 @@ int main() {
         title.setPosition({60.f, 30.f});
 
         StaffView staff(100.f, 260.f, 1080.f, 20.f);
-        KeyboardView piano(240.f, 420.f, 80.f, 220.f);
+        KeyboardView keyboardView(240.f, 420.f, 80.f, 220.f);
 
        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
@@ -62,7 +63,8 @@ int main() {
             level = loadLevel("assets/levels/piano.json", name);
             melody = loadMelody(level.melodyPath());
             keyboard = loadKeyboard(level.layoutPath());
-            challenge = Challenge(melody, keyboard, level);
+            piano = Piano(piano.chapter(), keyboard);
+            challenge = Challenge(melody, piano, level);
             sounds = std::make_unique<SoundBank>(keyboard);
             title.setString(melody.getTitle() + " - " + challenge.levelName());
             attemptClock.restart();
@@ -132,7 +134,7 @@ int main() {
 
             int flashKey = -1;
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
-            piano.draw(window, keyboard, theme, flashKey, lastResult);
+            keyboardView.draw(window, keyboard, theme, flashKey, lastResult);
 
             window.draw(title);
             

@@ -9,3 +9,7 @@ int Violin::keyFor(char key) const {
     }
     return -1;
 }
+
+Instrument* Violin::clone() const {
+    return new Violin(*this);
+}

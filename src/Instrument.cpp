@@ -4,3 +4,10 @@ Instrument::Instrument(const std::string& chapter):chapter_(chapter){}
 const std::string& Instrument::chapter() const {
     return chapter_;
 }
+
+int Instrument::noteFor(char key, bool flat) const {
+    int keyNumber = keyFor(key);
+    if(keyNumber == -1) return -1;
+    if(flat) return keyNumber - 1;
+    return keyNumber;
+}

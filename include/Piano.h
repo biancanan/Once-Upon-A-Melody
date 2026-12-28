@@ -9,6 +9,7 @@ class Piano: public Instrument{
     public:
         Piano(const std::string& chapter, const Keyboard& keyboard);
         int keyFor(char key) const;
+        Instrument* clone() const;
 
 };
 #endif

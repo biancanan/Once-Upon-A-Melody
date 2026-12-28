@@ -12,8 +12,8 @@ class Violin: public Instrument {
 
     public:
         Violin(const std::string& chapter, const std::vector<ViolinString>& strings);
-
         int keyFor(char key) const;
+        Instrument* clone() const;
 };
 
 #endif

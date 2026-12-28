@@ -9,9 +9,10 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-
+#include <memory>
 #include "Challenge.h"
 #include "Piano.h"
+#include "Violin.h"
 #include "MelodyError.h"
 #include "DataLoader.h"
 
@@ -20,6 +21,7 @@ int main(){
     Note reNote(Note::NoteName::Re, 4, Note::Accidental::Natural, Note::Duration::Quarter);
     Melody melody("Pas de deux", 60, {doNote, reNote});
     Keyboard keyboard(doNote, "AWS");
+    Piano piano("Echo of the Notes", keyboard);
     Level level("easy", "", "", 0, false, false, 2.0);
 
     assert(doNote.getKeyNumber() == 48);
@@ -36,7 +38,7 @@ int main(){
     }
     assert(threw);
 
-    Challenge challenge(melody, keyboard, level);
+    Challenge challenge(melody, piano, level);
     Challenge copy = challenge;
 
     PressResult result = challenge.press('Z', 0.0);
@@ -60,7 +62,7 @@ int main(){
 
     assert(!copy.isFinished());
 
-    Challenge verdicts(melody, keyboard, level);
+    Challenge verdicts(melody, piano, level);
 
     result = verdicts.press('W', 0.0);
     assert(result == PressResult::Wrong);
@@ -90,7 +92,7 @@ int main(){
     assert(level.listensLeft(100) == -1);
     assert(level.showNote(3, 0, false));
 
-    Challenge late(melody, keyboard, hard);
+    Challenge late(melody, piano, hard);
     late.press('A', 0.0);
     late.press('S', 5.0);
     assert(late.isFinished());
@@ -98,19 +100,19 @@ int main(){
     assert(late.missedRhythm());
     assert(late.levelName() == "hard");
 
-    Challenge steady(melody, keyboard, hard);
+    Challenge steady(melody, piano, hard);
     steady.press('A', 10.0);
     steady.press('S', 11.0);
     assert(steady.stars() == 3);
     assert(!steady.missedRhythm());
 
-    Challenge slow(melody, keyboard, level);
+    Challenge slow(melody, piano, level);
     slow.press('A', 0.0);
     slow.press('S', 5.0);
     assert(slow.stars() == 3);
     assert(!slow.missedRhythm());
 
-    Challenge listener(melody, keyboard, hard);
+    Challenge listener(melody, piano, hard);
     for (int i = 0; i < 5; i++) {
         bool allowed = listener.startListening();
         assert(allowed);
@@ -120,7 +122,7 @@ int main(){
     assert(listener.listensLeft() == 0);
     assert(slow.listensLeft() == -1);
 
-    Challenge playing(melody, keyboard, hard);
+    Challenge playing(melody, piano, hard);
     playing.press('W', 0.0);
     bool beforeStart = playing.startListening();
     assert(beforeStart);
@@ -140,7 +142,7 @@ int main(){
     assert(Note::keyLabel(43) == "Sol");
     assert(Note::keyLabel(44) == "Sol#\nLab");
     
-    Piano piano("Echo of the Notes", keyboard);
+    
     assert(piano.chapter() == "Echo of the Notes");
     assert(piano.keyFor('S') == 50);
     assert(piano.keyFor('Z') == -1);
@@ -186,5 +188,35 @@ int main(){
 
     const Instrument& violinAsInstrument = violin;
     assert(violinAsInstrument.chapter() == "Strings of Memory");
+
+    std::vector<std::unique_ptr<Instrument>> instruments;
+    instruments.push_back(std::make_unique<Piano>(piano));
+    instruments.push_back(std::make_unique<Violin>(violin));
+
+    assert(instruments[0]->keyFor('S') == 50);
+    assert(instruments[1]->keyFor('1') == mi5.getKeyNumber());
+    assert(instruments[0]->keyFor('1') == -1);
+
+    assert(violin.noteFor('Q', false) == laNotes[0].getKeyNumber());
+    assert(violin.noteFor('Q', true) == laNotes[0].getKeyNumber() - 1);
+    assert(violin.noteFor('B', true) == -1);
+
+    std::unique_ptr<Instrument> violinClone(violin.clone());
+
+    assert(violinClone.get() != &violin);
+    assert(violinClone->chapter() == "Strings of Memory");
+    assert(violinClone->keyFor('1') == violin.keyFor('1'));
+
+    Note laFlat(Note::NoteName::La, 4, Note::Accidental::Flat, Note::Duration::Quarter);
+    Melody flatMelody("Flat test", 60, {laFlat});
+    Challenge violinChallenge(flatMelody, violin, level);
+
+    result = violinChallenge.press('Q', 0.0);
+    assert(result == PressResult::Wrong);
+
+    result = violinChallenge.press('Q', 0.5, true);
+    assert(result == PressResult::Correct);
+    assert(violinChallenge.isFinished());
+
     return 0;
 }
