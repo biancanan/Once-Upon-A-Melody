@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <string>
 #include <memory>
+#include <vector>
 #include "Challenge.h"
 #include "DataLoader.h"
 #include "Theme.h"
@@ -19,22 +20,32 @@
 #include "ButtonColumn.h"
 #include "ViolinView.h"
 
+namespace {
+    constexpr int LOWEST_KEY = 42;
+    constexpr int HIGHEST_KEY = 72;
+    char digitOf(sf::Keyboard::Key code) {
+        if (code < sf::Keyboard::Key::Num1 || code > sf::Keyboard::Key::Num4) return '\0';
+        return static_cast<char>('1' + static_cast<int>(code) - static_cast<int>(sf::Keyboard::Key::Num1));
+    }
+}
+
 int main() {
        try {
-        Melody melody = loadMelody("assets/melodies/piano_easy.json");
-        Keyboard keyboard = loadKeyboard("assets/keyboards/piano_easy.json");
-        Piano piano("Echo of the Notes", keyboard);
+        nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
+        nlohmann::json soundsObject = readJsonFile("assets/instruments/sounds.json");
+        const std::string pianoChapter = textsObject.at("pianoChapter").get<std::string>();
+
+        std::string instrumentName = "piano";
         Level level = loadLevel("assets/levels/piano.json", "easy");
-        std::unique_ptr<SoundBank> sounds = std::make_unique<SoundBank>(keyboard);
-        Challenge challenge(melody, piano, level);
+        Melody melody = loadMelody(level.melodyPath());
+        std::unique_ptr<Instrument> instrument = std::make_unique<Piano>(pianoChapter, loadKeyboard(level.layoutPath()));
+        std::unique_ptr<SoundBank> sounds;
+        Challenge challenge(melody, *instrument, level);
         Theme theme("assets/themes/default.json");
 
-        sf::Text title(theme.titleFont(), piano.chapter(), 40);
+        sf::Text title(theme.titleFont(), instrument->chapter(), 40);
         title.setFillColor(theme.color("parchment"));
         title.setPosition({80.f, 36.f});
-
-        nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
-        const std::string pianoLabel = textsObject.at("pianoLabel").get<std::string>();
 
         sf::Text eyebrow(theme.textFont(), "", 18);
         eyebrow.setFillColor(theme.color("gold"));
@@ -54,6 +65,9 @@ int main() {
         MelodyPlayer player;
 
         int lastKey = -1;
+        bool skipText = false;
+        bool shiftHeld = false;
+        char typedDigit = '\0';
 
         const std::string startText = textsObject.at("start").get<std::string>();
         const std::string listeningText = textsObject.at("listening").get<std::string>();
@@ -62,32 +76,39 @@ int main() {
         const std::string noListensText = textsObject.at("noListens").get<std::string>();
 
         sf::Text guide(theme.textFont(), "", 28);
-        const std::string hintText = textsObject.at("hints").at("piano").get<std::string>();
-        sf::Text hint(theme.textFont(), hintText, 18);
+
+        sf::Text hint(theme.textFont(), "", 18);
         hint.setFillColor(theme.color("forgotten"));
-        const sf::FloatRect hintBounds = hint.getLocalBounds();
-        hint.setOrigin(hintBounds.position + hintBounds.size / 2.f);
-        hint.setPosition({640.f, 680.f});
         bool showHint = true;
         bool hasListened = false;
 
         ResultView result(640.f, 360.f, textsObject);
 
         auto startLevel = [&](const std::string& name) {
-            level = loadLevel("assets/levels/piano.json", name);
+            level = loadLevel("assets/levels/" + instrumentName + ".json", name);
             melody = loadMelody(level.melodyPath());
-            keyboard = loadKeyboard(level.layoutPath());
-            piano = Piano(piano.chapter(), keyboard);
-            instrumentView = std::make_unique<KeyboardView>(240.f, 420.f, 80.f, 220.f, keyboard);
-            challenge = Challenge(melody, piano, level);
-            sounds = std::make_unique<SoundBank>(keyboard);
+
+            if (instrumentName == "violin") {
+                const Violin violin = loadViolin(level.layoutPath());
+                instrumentView = std::make_unique<ViolinView>(240.f, 420.f, 800.f, 220.f, violin);
+                instrument = std::make_unique<Violin>(violin);
+            }
+            else {
+                const Keyboard keyboard = loadKeyboard(level.layoutPath());
+                instrumentView = std::make_unique<KeyboardView>(240.f, 420.f, 80.f, 220.f, keyboard);
+                instrument = std::make_unique<Piano>(pianoChapter, keyboard);
+            }
+
+            challenge = Challenge(melody, *instrument, level);
+            title.setString(instrument->chapter());
+
             std::string levelUpper = challenge.levelName();
 
             for(char& c : levelUpper) {
                  c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
             }
 
-            std::string label = pianoLabel + levelUpper;
+            std::string label = textsObject.at("labels").at(instrumentName).get<std::string>() + levelUpper;
             eyebrow.setString(sf::String::fromUtf8(label.begin(), label.end()));
             attemptClock.restart();
             hasListened = false;
@@ -113,7 +134,24 @@ int main() {
             }
         };
 
-        startLevel("easy");
+        auto startInstrument = [&](const std::string& name) {
+            instrumentName = name;
+
+            const nlohmann::json& sound = soundsObject.at(name);
+            sounds = std::make_unique<SoundBank>(LOWEST_KEY, HIGHEST_KEY,
+                sound.at("harmonics").get<std::vector<double>>(),
+                sound.at("decay").get<double>(),
+                sound.at("seconds").get<double>());
+
+            hint.setString(textsObject.at("hints").at(name).get<std::string>());
+            const sf::FloatRect hintBounds = hint.getLocalBounds();
+            hint.setOrigin(hintBounds.position + hintBounds.size / 2.f);
+            hint.setPosition({640.f, 680.f});
+
+            startLevel("easy");
+        };
+
+        startInstrument("piano");
 
         while (window.isOpen()) {
             while (const std::optional event = window.pollEvent()) {
@@ -121,6 +159,8 @@ int main() {
                     window.close();
                 }
                 else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+                    shiftHeld = keyPressed->shift;
+                    typedDigit = digitOf(keyPressed->code);
                     if (keyPressed->code == sf::Keyboard::Key::Escape) {
                         doAction(ButtonAction::Back);
                     }
@@ -128,9 +168,13 @@ int main() {
                         doAction(ButtonAction::Listen);
                     }
                     else if(keyPressed->code == sf::Keyboard::Key::R){
-                        if(challenge.isFinished()) doAction(ButtonAction::Restart);
+                        if(challenge.isFinished()) {
+                            doAction(ButtonAction::Restart);
+                            skipText = true;
+                        }
                     }
-                   else if(keyPressed->code == sf::Keyboard::Key::N){
+                    else if (keyPressed->code == sf::Keyboard::Key::Tab) startInstrument(instrumentName == "piano" ? "violin" : "piano");
+                    else if(keyPressed->code == sf::Keyboard::Key::N){
                     if(challenge.isFinished() && level.hasNext()){
                         startLevel(level.nextName());
                     }
@@ -138,14 +182,17 @@ int main() {
 
                 }
                 else if (const auto* textEntered = event->getIf<sf::Event::TextEntered>()) {
-                    if (textEntered->unicode < 128 && !player.isPlaying()) {
+                    if (skipText) skipText = false;
+                    else if (textEntered->unicode < 128 && !player.isPlaying()) {
                         char c = static_cast<char>(std::toupper(static_cast<int>(textEntered->unicode)));
-                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds());
-                        lastKey = keyboard.findKey(c);
-                        sounds->play(lastKey);
+                        if (typedDigit != '\0') c = typedDigit;
+                        const bool flat = shiftHeld && instrumentName == "violin";
+                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds(), flat);
+                        lastKey = instrument->keyFor(c);
+                        sounds->play(instrument->noteFor(c, flat));
                         flashClock.restart();
+                        }
                     }
-                }
                 else if(const auto* mousePressed = event->getIf<sf::Event::MouseButtonPressed>()) {
                     if (mousePressed->button == sf::Mouse::Button::Left) {
                         const sf::Vector2f point = window.mapPixelToCoords(mousePressed->position);
@@ -177,17 +224,17 @@ int main() {
             if(challenge.isFinished()) result.draw(window, theme, challenge);
             else {
                 if (player.isPlaying()) {
-                guide.setString(listeningText);
-                guide.setFillColor(theme.color("gold"));
-            }
+                    guide.setString(listeningText);
+                    guide.setFillColor(theme.color("gold"));
+                }
             else if (!hasListened) {
-                guide.setString(startText);
-                guide.setFillColor(theme.color("parchment"));
-            }
+                    guide.setString(startText);
+                    guide.setFillColor(theme.color("parchment"));
+                }
             else {
-                guide.setString(yourTurnText);
-                guide.setFillColor(theme.color("parchment"));
-            }
+                    guide.setString(yourTurnText);
+                    guide.setFillColor(theme.color("parchment"));
+                }
 
             int listens = challenge.listensLeft();
             if (!player.isPlaying() && challenge.position() == 0 && listens >= 0) {

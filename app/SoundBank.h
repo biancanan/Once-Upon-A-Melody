@@ -2,8 +2,8 @@
 #define SOUNDBANK_H
 
 #include <SFML/Audio.hpp>
-#include "Keyboard.h"
 #include <map>
+#include <vector>
 
 class SoundBank{
     private:
@@ -11,7 +11,7 @@ class SoundBank{
         std::map<int, sf::Sound> sounds_;
 
     public:
-        explicit SoundBank(const Keyboard& keyboard);
+        SoundBank(int lowestKey, int highestKey, const std::vector<double>& harmonics, double decay, double seconds);
         SoundBank(const SoundBank&) = delete;
         SoundBank& operator=(const SoundBank&) = delete;
         

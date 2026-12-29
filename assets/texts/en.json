@@ -9,9 +9,13 @@
   "nextLevel": "Press N for the next level",
   "listensLeft": "Listens left: ",
   "noListens": "No listens left.",
-  "pianoLabel": "01 · PIANO · ",
+  "pianoChapter": "Echo of the Notes",
+  "labels": {
+    "piano": "01 · PIANO · ",
+    "violin": "02 · VIOLIN · "
+  },
   "hints": {
     "piano": "Press the letter written on a piano key to play its note",
     "violin": "Each row of keys is a string: the first key is the open string, the next ones are fingers 1, 2, 3. Shift = flat"
-}
+  }
 }

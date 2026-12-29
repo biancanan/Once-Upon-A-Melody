@@ -222,5 +222,36 @@ int main(){
     assert(level.nextName() == "medium");
     assert(!hard.hasNext());
 
+        // DottedHalf: three beats, hollow head, stem and dot
+    Note dottedHalf(Note::NoteName::Mi, 5, Note::Accidental::Natural, Note::Duration::DottedHalf);
+    assert(dottedHalf.getDurationInBeats() == 3.0);
+    assert(dottedHalf.isDotted());
+    assert(dottedHalf.hasStem());
+    assert(!dottedHalf.hasFilledHead());
+
+    Note whole(Note::NoteName::Do, 5, Note::Accidental::Natural, Note::Duration::Whole);
+    assert(whole.getDurationInBeats() == 4.0);
+    assert(!whole.hasStem());
+    assert(doNote.getDurationInBeats() == 1.0);
+    assert(doNote.hasFilledHead());
+
+    // Violin layout, as drawn on the screen
+    assert(violin.stringCount() == 4);
+    assert(violin.stringAt(1).positionCount() == 4);
+    assert(violin.stringAt(1).computerKeyAt(0) == 'Q');
+    assert(violin.stringAt(1).noteAt(0).getKeyNumber() == laNotes[0].getKeyNumber());
+
+    // Violin levels: the whole Medium melody, flats included
+    Level violinMedium = loadLevel("assets/levels/violin.json", "medium");
+    assert(violinMedium.nextName() == "hard");
+    Challenge mediumChallenge(loadMelody(violinMedium.melodyPath()), violin, violinMedium);
+    const std::string mediumKeys = "EDDDFQEWQS";
+    const std::string mediumShift = "0000010111";
+    for (std::size_t i = 0; i < mediumKeys.size(); i++) {
+        result = mediumChallenge.press(mediumKeys[i], 0.0, mediumShift[i] == '1');
+        assert(result == PressResult::Correct);
+    }
+    assert(mediumChallenge.isFinished());
+
     return 0;
 }
