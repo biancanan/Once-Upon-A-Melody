@@ -16,6 +16,7 @@
 #include "ResultView.h"
 #include "MelodyError.h"
 #include "Piano.h"
+#include "ButtonColumn.h"
 int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");
@@ -40,8 +41,10 @@ int main() {
 
 
 
-        StaffView staff(100.f, 260.f, 1080.f, 20.f);
+        StaffView staff(100.f, 260.f, 980.f, 20.f);
         KeyboardView keyboardView(240.f, 420.f, 80.f, 220.f);
+        ButtonColumn buttons(1200.f, 52.f);
+
 
        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
@@ -81,8 +84,23 @@ int main() {
             eyebrow.setString(sf::String::fromUtf8(label.begin(), label.end()));
             attemptClock.restart();
             hasListened = false;
+            player = MelodyPlayer();
             lastKey = -1;
             lastResult = PressResult::Ignored;
+        };
+        auto doAction = [&](ButtonAction action){
+            if(action == ButtonAction::Listen) {
+                if(!player.isPlaying() && challenge.startListening()){
+                    player.start();
+                    hasListened = true;
+                }
+            }
+            else if (action == ButtonAction::Restart){
+                startLevel(level.name());
+            }
+            else if (action == ButtonAction::Back){
+                window.close();
+            }
         };
 
         startLevel("easy");
@@ -94,17 +112,13 @@ int main() {
                 }
                 else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
                     if (keyPressed->code == sf::Keyboard::Key::Escape) {
-                        window.close();
+                        doAction(ButtonAction::Back);
                     }
                     else if (keyPressed->code == sf::Keyboard::Key::Space) {
-                        if(challenge.startListening()){
-                           player.start();
-                           hasListened = true; 
-                        }
-                        
+                        doAction(ButtonAction::Listen);
                     }
                     else if(keyPressed->code == sf::Keyboard::Key::R){
-                        if(challenge.isFinished()) startLevel(level.name());
+                        if(challenge.isFinished()) doAction(ButtonAction::Restart);
                     }
                    else if(keyPressed->code == sf::Keyboard::Key::N){
                     if(challenge.isFinished() && level.hasNext()){
@@ -120,6 +134,12 @@ int main() {
                         lastKey = keyboard.findKey(c);
                         sounds->play(lastKey);
                         flashClock.restart();
+                    }
+                }
+                else if(const auto* mousePressed = event->getIf<sf::Event::MouseButtonPressed>()) {
+                    if (mousePressed->button == sf::Mouse::Button::Left) {
+                        const sf::Vector2f point = window.mapPixelToCoords(mousePressed->position);
+                        doAction(buttons.actionAt(point));
                     }
                 }
             }
@@ -141,6 +161,7 @@ int main() {
 
             window.draw(eyebrow);
             window.draw(title);
+            buttons.draw(window, theme);
             
             if(challenge.isFinished()) result.draw(window, theme, challenge);
             else {

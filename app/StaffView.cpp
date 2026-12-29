@@ -3,6 +3,10 @@
 namespace{
     constexpr int BOTTOM_LINE_STEP = 30; // Mi4, the bottom line of the treble staff
     constexpr int MIDDLE_LINE_STEP = 34; // Si4, the middle line of the treble staff
+    constexpr char32_t TREBLE_CLEF = U'\U0001D11E';
+    constexpr float CLEF_OFFSET = 8.f;
+    constexpr float NOTES_START = 110.f;   // room for the clef before the first note
+    constexpr float NOTES_END = 40.f;
 }
 
 StaffView::StaffView(float left, float bottom, float width, float spacing): left_(left), bottom_(bottom), width_(width), spacing_(spacing){}
@@ -26,8 +30,13 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         line.setFillColor(theme.color("ink"));
         window.draw(line);
     }
+    const float staffHeight = 4.f * spacing_;
+    sf::Text clef(theme.musicFont(), sf::String(TREBLE_CLEF), static_cast<unsigned>(staffHeight));
+    clef.setPosition({left_ + CLEF_OFFSET, yCoordinateTopLine});
+    clef.setFillColor(theme.color("ink"));
+    window.draw(clef);
 
-    float noteGap = (width_ - 80.f) / static_cast<float>(melody.noteCount());
+    float noteGap = (width_ - NOTES_START - NOTES_END) / static_cast<float>(melody.noteCount());
     float radius = spacing_ * 0.5f;
 
     for(std::size_t i = 0; i<melody.noteCount(); i++){
@@ -43,7 +52,7 @@ void StaffView::draw(sf::RenderWindow& window, const Melody& melody, const Theme
         }
         else if (i == current) noteColor = theme.color("gold");
 
-        float x = left_ + 40.f + static_cast<float>(i) * noteGap;
+        float x = left_ + NOTES_START + static_cast<float>(i) * noteGap;
         float y = noteY(note);
 
         sf::CircleShape head(radius);

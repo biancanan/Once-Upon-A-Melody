@@ -93,6 +93,7 @@ add_executable(${MAIN_EXECUTABLE_NAME}
     app/SoundBank.cpp
     app/MelodyPlayer.cpp
     app/ResultView.cpp
+    app/ButtonColumn.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE

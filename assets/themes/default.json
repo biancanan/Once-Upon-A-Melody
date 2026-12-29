@@ -17,6 +17,7 @@
   },
   "fonts": {
     "title": "assets/fonts/IMFellEnglishSC-Regular.ttf",
-    "text":  "assets/fonts/EBGaramond-Regular.ttf"
+    "text":  "assets/fonts/EBGaramond-Regular.ttf",
+    "music": "assets/fonts/NotoMusic-Regular.ttf"
   }
 }

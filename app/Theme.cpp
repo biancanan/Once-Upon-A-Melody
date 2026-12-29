@@ -28,6 +28,7 @@ Theme::Theme(const std::string& path){
     const nlohmann::json& fontObject = data.at("fonts");
     openFont(titleFont_, fontObject.at("title").get<std::string>());
     openFont(textFont_, fontObject.at("text").get<std::string>());
+    openFont(musicFont_, fontObject.at("music"). get<std::string>());
 }
 
 sf::Color Theme::color(const std::string& name) const {
@@ -44,4 +45,8 @@ const sf::Font& Theme::titleFont() const {
 
 const sf::Font& Theme::textFont() const {
     return textFont_;
+}
+
+const sf::Font& Theme::musicFont() const {
+    return musicFont_;
 }
