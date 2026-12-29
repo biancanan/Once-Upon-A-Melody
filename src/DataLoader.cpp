@@ -42,6 +42,7 @@ namespace {
     Note::Duration noteDurationFrom(const std::string& text){
         static const std::map<std::string, Note::Duration> byDuration = {
             {"Whole", Note::Duration::Whole},
+            {"DottedHalf", Note::Duration::DottedHalf},
             {"Half", Note::Duration::Half},
             {"Quarter", Note::Duration::Quarter},
             {"Eighth", Note::Duration::Eighth},

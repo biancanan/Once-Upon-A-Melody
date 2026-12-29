@@ -11,7 +11,7 @@ Note::Note(Note::NoteName name, int octave, Note::Accidental accidental, Note::D
 
 
 double Note::getDurationInBeats() const {
-    static const std::array<double, 5 > beats = {4.0, 2.0, 1.0, 0.5, 0.25}; // look-up table folosit in loc de switch
+    static const std::array<double, 6 > beats = {4.0, 3.0, 2.0, 1.0, 0.5, 0.25}; // look-up table folosit in loc de switch
     return beats[static_cast<int>(duration_)];                              // look-up table: indicele din enum alege durata in batai
 }
 
@@ -48,7 +48,7 @@ std::string Note::keyLabel(int keyNumber) {
 std::ostream& operator<<(std::ostream& os, const Note& note){
     static const std::array<std::string, 7> notes = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"};
     static const std::array<std::string, 3> accidentals = {"", "#", "b"};
-    static const std::array<std::string, 5> durationNames = {"Whole", "Half", "Quarter", "Eighth", "Sixteenth"};
+    static const std::array<std::string, 6> durationNames = {"Whole", "Dotted Half", "Half", "Quarter", "Eighth", "Sixteenth"};
 
     os << notes[static_cast<int>(note.name_)] << accidentals[static_cast<int>(note.accidental_)] 
         << note.octave_<< " - "<< durationNames[static_cast<int>(note.duration_)];
@@ -65,4 +65,16 @@ void Note::checkOctave() const {
         throw NoteRangeError(octave_);
     }
 
+}
+
+bool Note::hasFilledHead() const {
+    return (duration_ != Note::Duration::Whole && duration_ != Note::Duration::Half && duration_ != Note::Duration::DottedHalf);
+}
+
+bool Note::hasStem() const {
+    return duration_ != Note::Duration::Whole;
+}
+
+bool Note::isDotted() const {
+    return duration_ == Note::Duration::DottedHalf;
 }

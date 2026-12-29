@@ -42,7 +42,7 @@ int main() {
 
 
         StaffView staff(100.f, 260.f, 980.f, 20.f);
-        KeyboardView keyboardView(240.f, 420.f, 80.f, 220.f);
+        std::unique_ptr<InstrumentView> instrumentView;
         ButtonColumn buttons(1200.f, 52.f);
 
 
@@ -72,6 +72,7 @@ int main() {
             melody = loadMelody(level.melodyPath());
             keyboard = loadKeyboard(level.layoutPath());
             piano = Piano(piano.chapter(), keyboard);
+            instrumentView = std::make_unique<KeyboardView>(240.f, 420.f, 80.f, 220.f, keyboard);
             challenge = Challenge(melody, piano, level);
             sounds = std::make_unique<SoundBank>(keyboard);
             std::string levelUpper = challenge.levelName();
@@ -157,7 +158,7 @@ int main() {
 
             int flashKey = -1;
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
-            keyboardView.draw(window, keyboard, theme, flashKey, lastResult);
+            instrumentView->draw(window, theme, flashKey, lastResult);
 
             window.draw(eyebrow);
             window.draw(title);
