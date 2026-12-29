@@ -39,12 +39,9 @@ int main() {
         eyebrow.setLetterSpacing(2.f);
         eyebrow.setPosition({80.f, 12.f});
 
-
-
         StaffView staff(100.f, 260.f, 980.f, 20.f);
         std::unique_ptr<InstrumentView> instrumentView;
         ButtonColumn buttons(1200.f, 52.f);
-
 
        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
@@ -63,6 +60,13 @@ int main() {
         const std::string noListensText = textsObject.at("noListens").get<std::string>();
 
         sf::Text guide(theme.textFont(), "", 28);
+        const std::string hintText = textsObject.at("hints").at("piano").get<std::string>();
+        sf::Text hint(theme.textFont(), hintText, 18);
+        hint.setFillColor(theme.color("forgotten"));
+        const sf::FloatRect hintBounds = hint.getLocalBounds();
+        hint.setOrigin(hintBounds.position + hintBounds.size / 2.f);
+        hint.setPosition({640.f, 680.f});
+        bool showHint = true;
         bool hasListened = false;
 
         ResultView result(640.f, 360.f, textsObject);
@@ -101,6 +105,9 @@ int main() {
             }
             else if (action == ButtonAction::Back){
                 window.close();
+            }
+            else if (action == ButtonAction::Help){
+                showHint = !showHint;
             }
         };
 
@@ -162,6 +169,7 @@ int main() {
 
             window.draw(eyebrow);
             window.draw(title);
+            if(showHint) window.draw(hint);
             buttons.draw(window, theme);
             
             if(challenge.isFinished()) result.draw(window, theme, challenge);
