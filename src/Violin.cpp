@@ -10,6 +10,13 @@ int Violin::keyFor(char key) const {
     return -1;
 }
 
+std::size_t Violin::stringCount() const {
+    return strings_.size();
+}
+const ViolinString& Violin::stringAt(std::size_t index) const {
+    return strings_.at(index);
+}
+
 Instrument* Violin::clone() const {
     return new Violin(*this);
 }

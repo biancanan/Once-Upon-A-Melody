@@ -9,3 +9,13 @@ int ViolinString::keyFor(char key) const {
     
     return notes_[keyPosition].getKeyNumber();
 }
+
+std::size_t ViolinString::positionCount() const {
+    return notes_.size();
+}
+const Note& ViolinString::noteAt(std::size_t position) const {
+    return notes_.at(position);
+}
+char ViolinString::computerKeyAt(std::size_t position) const {
+    return keys_.at(position);
+}

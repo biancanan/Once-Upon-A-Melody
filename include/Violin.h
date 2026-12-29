@@ -13,6 +13,8 @@ class Violin: public Instrument {
     public:
         Violin(const std::string& chapter, const std::vector<ViolinString>& strings);
         int keyFor(char key) const;
+        std::size_t stringCount() const;
+        const ViolinString& stringAt(std::size_t index) const;
         Instrument* clone() const;
 };
 

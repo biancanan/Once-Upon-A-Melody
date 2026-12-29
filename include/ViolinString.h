@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <cstddef>
 #include "Note.h"
 
 class ViolinString{
@@ -13,6 +14,9 @@ class ViolinString{
     public:
         ViolinString(const std::string& keys,const std::vector<Note>& notes);
         int keyFor(char key) const;
+        std::size_t positionCount() const;
+        const Note& noteAt(std::size_t position) const;
+        char computerKeyAt(std::size_t position) const;
 };
 
 #endif

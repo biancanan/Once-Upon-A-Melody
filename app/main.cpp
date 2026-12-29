@@ -17,6 +17,8 @@
 #include "MelodyError.h"
 #include "Piano.h"
 #include "ButtonColumn.h"
+#include "ViolinView.h"
+
 int main() {
        try {
         Melody melody = loadMelody("assets/melodies/piano_easy.json");

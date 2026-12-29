@@ -95,6 +95,7 @@ add_executable(${MAIN_EXECUTABLE_NAME}
     app/ResultView.cpp
     app/ButtonColumn.cpp
     app/InstrumentView.cpp
+    app/ViolinView.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
