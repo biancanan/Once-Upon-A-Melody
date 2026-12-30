@@ -111,6 +111,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/MelodyError.cpp
         src/ViolinString.cpp
         src/Violin.cpp
+        src/Harp.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )

@@ -15,7 +15,9 @@ class Violin: public Instrument {
         int keyFor(char key) const override;
         std::size_t stringCount() const;
         const ViolinString& stringAt(std::size_t index) const;
-        Instrument* clone() const override;
+        Violin(const Violin& other);
+        Violin& operator=(const Violin& other);
+        Violin* clone() const override;
 };
 
 #endif

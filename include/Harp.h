@@ -1,0 +1,31 @@
+#ifndef HARP_H
+#define HARP_H
+
+#include <string>
+#include <vector>
+#include <array>
+#include <cstddef>
+#include "Note.h"
+#include "Instrument.h"
+
+class Harp: public Instrument {
+
+    private:
+        std::string keys_;
+        std::vector<Note> strings_;
+        std::array<int, 7> pedals_;
+
+    public:
+        Harp(const std::string& chapter, const std::string& keys, const std::vector<Note>& strings);
+        Harp(const Harp& other);
+        Harp& operator=(const Harp& other);
+        void movePedal(std::size_t pedal);
+        int pedalAt(std::size_t pedal) const;
+        int keyFor(char key) const override;
+        Harp* clone() const override;
+
+
+
+};
+
+#endif

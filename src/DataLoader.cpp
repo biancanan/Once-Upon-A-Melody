@@ -138,3 +138,19 @@ Violin loadViolin(const std::string& path){
 
     return Violin(chapter, strings);
 }
+
+Harp loadHarp(const std::string& path){
+    nlohmann::json data = readJsonFile(path);
+    std::string chapter = data.at("chapter").get<std::string>();
+    std::string keys = data.at("keys").get<std::string>();
+    std::vector<Note> strings;
+
+    for(const auto& string: data.at("strings")){
+        Note::NoteName name = noteNameFrom(string.at("name").get<std::string>());
+        int octave = string.at("octave").get<int>();
+        Note::Accidental accidental = noteAccidentalFrom(string.at("accidental").get<std::string>());
+
+        strings.push_back(Note(name, octave, accidental, Note::Duration::Quarter));
+    }
+    return Harp(chapter, keys, strings);
+}

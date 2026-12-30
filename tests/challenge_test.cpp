@@ -253,5 +253,66 @@ int main(){
     }
     assert(mediumChallenge.isFinished());
 
+    Harp harp = loadHarp("assets/instruments/harp.json");
+    const std::size_t miPedal = 2;
+    const std::size_t laPedal = 5;
+    const std::size_t siPedal = 6;
+
+    assert(harp.chapter() == "Threads of Harmony");
+    assert(harp.keyFor('N') == 52);
+    assert(harp.keyFor('H') == 64);
+    assert(harp.keyFor('P') == -1);
+    assert(harp.pedalAt(miPedal) == 0);
+
+    harp.movePedal(miPedal);
+    assert(harp.pedalAt(miPedal) == 1);
+    assert(harp.keyFor('N') == 53);
+
+    harp.movePedal(miPedal);
+    assert(harp.pedalAt(miPedal) == -1);
+    assert(harp.keyFor('N') == 51);
+    assert(harp.keyFor('H') == 63);
+    assert(harp.keyFor('V') == 48);
+
+     Harp harpCopy(harp);
+    assert(harpCopy.chapter() == "Threads of Harmony");
+    assert(harpCopy.pedalAt(miPedal) == -1);
+
+    harpCopy.movePedal(miPedal);
+    assert(harpCopy.pedalAt(miPedal) == 0);
+    assert(harp.pedalAt(miPedal) == -1);
+
+    Harp otherHarp("Another chapter", "", {});
+    otherHarp = harp;
+    assert(otherHarp.chapter() == "Threads of Harmony");
+    assert(otherHarp.keyFor('N') == 51);
+
+    std::unique_ptr<Harp> harpClone(harp.clone());
+    harpClone->movePedal(miPedal);
+    assert(harpClone->keyFor('N') == 52);
+    assert(harp.keyFor('N') == 51);
+
+    Harp mediumHarp = loadHarp("assets/instruments/harp.json");
+    mediumHarp.movePedal(siPedal);
+    mediumHarp.movePedal(siPedal);
+    assert(mediumHarp.pedalAt(siPedal) == -1);
+    assert(mediumHarp.pedalAt(laPedal) == 0);
+
+    Challenge harpChallenge(loadMelody("assets/melodies/harp_medium.json"), mediumHarp, level);
+    for (char key : std::string("NDFDNNDFDN")) {
+        result = harpChallenge.press(key, 0.0);
+        assert(result == PressResult::Correct);
+    }
+    assert(harpChallenge.isFinished());
+
+   Violin otherViolin("Another chapter", {});
+    otherViolin = violin;
+    assert(otherViolin.chapter() == "Strings of Memory");
+    assert(otherViolin.keyFor('1') == violin.keyFor('1'));
+
+    Piano otherPiano("Another chapter", keyboard);
+    otherPiano = piano;
+    assert(otherPiano.chapter() == "Echo of the Notes");
+    assert(otherPiano.keyFor('S') == piano.keyFor('S'));
     return 0;
 }
