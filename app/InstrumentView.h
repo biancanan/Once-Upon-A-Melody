@@ -8,10 +8,10 @@
 class InstrumentView {
     public:
         virtual ~InstrumentView() {};
-        virtual void draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult) const = 0;
+        virtual void draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult, int targetKey) const = 0;
 
     protected:
-        static sf::Color flashColor(const sf::Color& normal, bool flashing, PressResult result, const Theme& theme);
+        static sf::Color flashColor(const sf::Color& normal, bool flashing, bool target, PressResult result, const Theme& theme);
 
 };
 

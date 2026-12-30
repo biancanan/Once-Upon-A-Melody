@@ -17,7 +17,7 @@ class KeyboardView: public InstrumentView {
 
     public:
         KeyboardView(float left, float top, float whiteWidth, float whiteHeight, const Keyboard& keyboard);
-        void draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult) const;
+        void draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult, int targetKey) const override;
 
 
 };

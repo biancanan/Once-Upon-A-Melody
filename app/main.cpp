@@ -90,7 +90,7 @@ int main() {
 
             if (instrumentName == "violin") {
                 const Violin violin = loadViolin(level.layoutPath());
-                instrumentView = std::make_unique<ViolinView>(240.f, 420.f, 800.f, 220.f, violin);
+                instrumentView = std::make_unique<ViolinView>(240.f, 420.f, 800.f, 220.f, violin, textsObject.at("fingers").get<std::vector<std::string>>());
                 instrument = std::make_unique<Violin>(violin);
             }
             else {
@@ -214,7 +214,11 @@ int main() {
 
             int flashKey = -1;
             if (flashClock.getElapsedTime() < sf::seconds(0.25f)) flashKey = lastKey;
-            instrumentView->draw(window, theme, flashKey, lastResult);
+            
+            int targetKey = -1;
+            if(level.name() == "easy" && current < melody.noteCount()) targetKey = melody.noteAt(current).getKeyNumber();
+
+            instrumentView->draw(window, theme, flashKey, lastResult, targetKey);
 
             window.draw(eyebrow);
             window.draw(title);

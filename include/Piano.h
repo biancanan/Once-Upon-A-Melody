@@ -8,8 +8,8 @@ class Piano: public Instrument{
         Keyboard keyboard_;
     public:
         Piano(const std::string& chapter, const Keyboard& keyboard);
-        int keyFor(char key) const;
-        Instrument* clone() const;
+        int keyFor(char key) const override;
+        Instrument* clone() const override;
 
 };
 #endif
