@@ -19,6 +19,7 @@
 #include "Piano.h"
 #include "ButtonColumn.h"
 #include "ViolinView.h"
+#include "HarpView.h"
 
 namespace {
     constexpr int LOWEST_KEY = 42;
@@ -92,6 +93,11 @@ int main() {
                 const Violin violin = loadViolin(level.layoutPath());
                 instrumentView = std::make_unique<ViolinView>(240.f, 420.f, 800.f, 220.f, violin, textsObject.at("fingers").get<std::vector<std::string>>());
                 instrument = std::make_unique<Violin>(violin);
+            }
+            else if(instrumentName == "harp") {
+                const Harp harp = loadHarp(level.layoutPath());
+                instrumentView = std::make_unique<HarpView>(240.f, 420.f, 800.f, 220.f, harp);
+                instrument = std::make_unique<Harp>(harp);
             }
             else {
                 const Keyboard keyboard = loadKeyboard(level.layoutPath());
@@ -173,7 +179,11 @@ int main() {
                             skipText = true;
                         }
                     }
-                    else if (keyPressed->code == sf::Keyboard::Key::Tab) startInstrument(instrumentName == "piano" ? "violin" : "piano");
+                    else if (keyPressed->code == sf::Keyboard::Key::Tab) {
+                        if (instrumentName == "piano") startInstrument("violin");
+                        else if (instrumentName == "violin") startInstrument("harp");
+                        else startInstrument("piano");
+                    }
                     else if(keyPressed->code == sf::Keyboard::Key::N){
                     if(challenge.isFinished() && level.hasNext()){
                         startLevel(level.nextName());
