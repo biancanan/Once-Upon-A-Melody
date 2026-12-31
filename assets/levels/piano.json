@@ -1,6 +1,29 @@
 {
-  "easy":   { "melody": "assets/melodies/piano_easy.json", "layout": "assets/keyboards/piano_easy.json", "listens": 3, "hideNotes": false, "rhythmStar": false },
-  "medium": { "melody": "assets/melodies/piano_medium.json", "layout": "assets/keyboards/piano_easy.json", "listens": 3, "hideNotes": false, "rhythmStar": false },
-  "hard":   { "melody": "assets/melodies/piano_hard.json", "layout": "assets/keyboards/piano_hard.json", "listens": 5, "hideNotes": true,  "rhythmStar": true },
+  "easy":   { 
+    "melody": "assets/melodies/piano_easy.json", 
+    "layout": "assets/keyboards/piano_easy.json", 
+    "listens": 3, 
+    "hideNotes": false, 
+    "rhythmStar": false,
+    "next": "medium" 
+  },
+
+  "medium": { 
+    "melody": "assets/melodies/piano_medium.json", 
+    "layout": "assets/keyboards/piano_easy.json", 
+    "listens": 3, 
+    "hideNotes": false, 
+    "rhythmStar": false,
+    "next": "hard" 
+  },
+
+  "hard":   { 
+    "melody": "assets/melodies/piano_hard.json", 
+    "layout": "assets/keyboards/piano_hard.json", 
+    "listens": 5, 
+    "hideNotes": true,  
+    "rhythmStar": true,
+    "next": "" 
+  },
   "tempoTolerance": 2.0
 }

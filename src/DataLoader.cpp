@@ -1,7 +1,7 @@
 #include "DataLoader.h"
+#include "MelodyError.h"
 #include <map>
 #include <fstream>
-#include <stdexcept>
 #include <json/json.hpp>
 
 namespace {
@@ -18,7 +18,7 @@ namespace {
 
         auto iterator = byName.find(text);
         if(iterator == byName.end()){
-            throw std::invalid_argument("Unknown note name: " + text);
+            throw UnknownNameError("note name", text);
         }
 
         return iterator->second;
@@ -33,7 +33,7 @@ namespace {
 
         auto iterator = byAccidental.find(text);
         if(iterator == byAccidental.end()){
-            throw std::invalid_argument("Unknown accidental type: " + text);
+            throw UnknownNameError("accidental", text);
         }
 
         return iterator->second;
@@ -42,6 +42,7 @@ namespace {
     Note::Duration noteDurationFrom(const std::string& text){
         static const std::map<std::string, Note::Duration> byDuration = {
             {"Whole", Note::Duration::Whole},
+            {"DottedHalf", Note::Duration::DottedHalf},
             {"Half", Note::Duration::Half},
             {"Quarter", Note::Duration::Quarter},
             {"Eighth", Note::Duration::Eighth},
@@ -50,7 +51,7 @@ namespace {
 
         auto iterator = byDuration.find(text);
         if(iterator == byDuration.end()){
-            throw std::invalid_argument("Unknown duration type: " + text);
+            throw UnknownNameError("duration", text);
         }
 
         return iterator->second;
@@ -60,7 +61,7 @@ namespace {
 nlohmann::json readJsonFile(const std::string& path){
     std::ifstream file(path);
     if(!file){
-        throw std::runtime_error("Cannot open data file: " + path);
+        throw DataFileError(path);
     }
 
     return nlohmann::json::parse(file);
@@ -107,9 +108,49 @@ Keyboard loadKeyboard(const std::string& path){
 
 Level loadLevel(const std::string& path, const std::string& levelName){
     nlohmann::json data = readJsonFile(path);
+    if (!data.contains(levelName)) throw UnknownNameError("level", levelName);
     const nlohmann::json& level = data.at(levelName);
     double tempoTolerance = data.at("tempoTolerance").get<double>();
     return Level(levelName, level.at("melody").get<std::string>(), level.at("layout").get<std::string>(), 
                 level.at("listens").get<int>(), level.at("hideNotes").get<bool>(), level.at("rhythmStar").get<bool>(), 
-                tempoTolerance);
+                tempoTolerance, level.at("next").get<std::string>());
+}
+
+Violin loadViolin(const std::string& path){
+    nlohmann::json data =readJsonFile(path);
+    std::string chapter = data.at("chapter").get<std::string>();
+    std::vector<ViolinString> strings;
+    for(const auto& string: data.at("strings")){
+        std::vector<Note> notes;
+        std::string keys = string.at("keys").get<std::string>();
+        for(const auto& note: string.at("notes")){
+            std::string nameString = note.at("name").get<std::string>();
+            int octave = note.at("octave").get<int>();
+            std::string accidentalString = note.at("accidental").get<std::string>();
+            Note::NoteName name = noteNameFrom(nameString);
+            Note::Accidental accidental = noteAccidentalFrom(accidentalString);
+            Note noteObject = Note(name, octave, accidental, Note::Duration::Quarter);
+            notes.push_back(noteObject);
+        }
+        ViolinString stringObject = ViolinString(keys, notes);
+        strings.push_back(stringObject);
+    }
+
+    return Violin(chapter, strings);
+}
+
+Harp loadHarp(const std::string& path){
+    nlohmann::json data = readJsonFile(path);
+    std::string chapter = data.at("chapter").get<std::string>();
+    std::string keys = data.at("keys").get<std::string>();
+    std::vector<Note> strings;
+
+    for(const auto& string: data.at("strings")){
+        Note::NoteName name = noteNameFrom(string.at("name").get<std::string>());
+        int octave = string.at("octave").get<int>();
+        Note::Accidental accidental = noteAccidentalFrom(string.at("accidental").get<std::string>());
+
+        strings.push_back(Note(name, octave, accidental, Note::Duration::Quarter));
+    }
+    return Harp(chapter, keys, strings);
 }

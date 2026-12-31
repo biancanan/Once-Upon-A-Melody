@@ -1,0 +1,19 @@
+{
+    "title": "Liebestraum No. 3 - Concert",
+    "tempo": 80,
+    "tracks": [
+        {"instrument": "piano", "melody": "assets/concert/arpeggio_m1_m7.json", "startEighth": 1, "volume": 1.0},
+        {"instrument": "piano", "melody": "assets/melodies/piano_medium.json", "startEighth": 13, "volume": 1.0},
+        {"instrument": "piano", "melody": "assets/melodies/piano_hard.json", "startEighth": 25, "volume": 1.0},
+        {"instrument": "piano", "melody": "assets/concert/piano_melody.json", "startEighth": 0, "volume": 1.0},
+        {"instrument": "piano", "melody": "assets/concert/piano_bass.json", "startEighth": 0, "volume": 0.8},
+        {"instrument": "piano", "melody": "assets/concert/piano_accompaniment_4_6.json", "startEighth": 37, "volume": 0.55},
+        {"instrument": "violin", "melody": "assets/melodies/violin_hard.json", "startEighth": 36, "volume": 1.0},
+        {"instrument": "harp", "melody": "assets/concert/arpeggio_m1_m7.json", "startEighth": 73, "volume": 1.0},
+        {"instrument": "harp", "melody": "assets/melodies/harp_medium.json", "startEighth": 85, "volume": 1.0},
+        {"instrument": "harp", "melody": "assets/melodies/harp_hard.json", "startEighth": 97, "volume": 1.0},
+        {"instrument": "piano", "melody": "assets/concert/piano_melody.json", "startEighth": 72, "volume": 0.7},
+        {"instrument": "piano", "melody": "assets/concert/piano_accompaniment_10_12.json", "startEighth": 109, "volume": 0.55},
+        {"instrument": "flute", "melody": "assets/melodies/flute_hard.json", "startEighth": 108, "volume": 1.0}
+    ]
+}

@@ -15,6 +15,7 @@ class ResultView{
         std::string accuracy_;
         std::string rhythmHint_;
         std::string restart_;
+        std::string nextLevel_;
         static void drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme);
         void drawCentered(sf::RenderWindow& window, sf::Text& text, float y) const;
 

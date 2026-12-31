@@ -25,7 +25,7 @@ namespace {
     constexpr float HINT_OFFSET = 105.f;
 }
 
-ResultView::ResultView(float centerX, float centerY, const nlohmann::json& texts):centerX_(centerX), centerY_(centerY), finished_(texts.at("finished").get<std::string>()), accuracy_(texts.at("accuracy").get<std::string>()),rhythmHint_(texts.at("rhythmHint").get<std::string>()), restart_(texts.at("restart").get<std::string>()) {}
+ResultView::ResultView(float centerX, float centerY, const nlohmann::json& texts):centerX_(centerX), centerY_(centerY), finished_(texts.at("finished").get<std::string>()), accuracy_(texts.at("accuracy").get<std::string>()),rhythmHint_(texts.at("rhythmHint").get<std::string>()), restart_(texts.at("restart").get<std::string>()), nextLevel_(texts.at("nextLevel").get<std::string>()){}
 
 void ResultView::drawStar(sf::RenderWindow& window, float x, float y, bool filled, const Theme& theme) {
     sf::ConvexShape star(10);
@@ -86,7 +86,13 @@ void ResultView::draw(sf::RenderWindow& window, const Theme& theme, const Challe
         drawCentered(window, hint, centerY_ + HINT_OFFSET);
     }
 
-    sf::Text restart(theme.textFont(), restart_, RESTART_SIZE);
+    std::string options = restart_;
+
+    if (challenge.hasNextLevel()) {
+    options = nextLevel_ + "     " + restart_;
+    }
+
+    sf::Text restart(theme.textFont(), options, RESTART_SIZE);
     restart.setFillColor(theme.color("ink"));
     drawCentered(window, restart, centerY_ + RESTART_OFFSET);
 }

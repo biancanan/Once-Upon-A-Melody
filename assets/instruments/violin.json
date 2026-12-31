@@ -1,0 +1,25 @@
+{
+  "chapter": "Strings of Memory",
+  "strings": [
+    { "keys": "1234", "notes": [
+      { "name": "Mi",  "octave": 5, "accidental": "Natural" },
+      { "name": "Fa",  "octave": 5, "accidental": "Natural" },
+      { "name": "Sol", "octave": 5, "accidental": "Natural" },
+      { "name": "La",  "octave": 5, "accidental": "Natural" } ] },
+    { "keys": "QWER", "notes": [
+      { "name": "La",  "octave": 4, "accidental": "Natural" },
+      { "name": "Si",  "octave": 4, "accidental": "Natural" },
+      { "name": "Do",  "octave": 5, "accidental": "Natural" },
+      { "name": "Re",  "octave": 5, "accidental": "Natural" } ] },
+    { "keys": "ASDF", "notes": [
+      { "name": "Re",  "octave": 4, "accidental": "Natural" },
+      { "name": "Mi",  "octave": 4, "accidental": "Natural" },
+      { "name": "Fa",  "octave": 4, "accidental": "Natural" },
+      { "name": "Sol", "octave": 4, "accidental": "Natural" } ] },
+    { "keys": "ZXCV", "notes": [
+      { "name": "Sol", "octave": 3, "accidental": "Natural" },
+      { "name": "La",  "octave": 3, "accidental": "Natural" },
+      { "name": "Si",  "octave": 3, "accidental": "Natural" },
+      { "name": "Do",  "octave": 4, "accidental": "Natural" } ] }
+  ]
+}

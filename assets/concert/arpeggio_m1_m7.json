@@ -1,0 +1,16 @@
+{
+    "title": "Liebestraum No. 3 - arpeggio m1 = m7",
+    "tempo": 80,
+    "notes": [
+        {"name": "Mi", "octave": 4, "accidental": "Flat", "duration": "Eighth"},
+        {"name": "La", "octave": 4, "accidental": "Flat", "duration": "Eighth"},
+        {"name": "Do", "octave": 5, "accidental": "Natural", "duration": "Eighth"},
+        {"name": "La", "octave": 4, "accidental": "Flat", "duration": "Eighth"},
+        {"name": "Mi", "octave": 4, "accidental": "Flat", "duration": "Quarter"},
+        {"name": "Mi", "octave": 4, "accidental": "Flat", "duration": "Eighth"},
+        {"name": "La", "octave": 4, "accidental": "Flat", "duration": "Eighth"},
+        {"name": "Do", "octave": 5, "accidental": "Natural", "duration": "Eighth"},
+        {"name": "La", "octave": 4, "accidental": "Flat", "duration": "Eighth"},
+        {"name": "Mi", "octave": 4, "accidental": "Flat", "duration": "Quarter"}
+    ]
+}

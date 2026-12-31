@@ -1,12 +1,12 @@
 #include "Challenge.h"
 #include <algorithm>
 
-Challenge::Challenge(const Melody& melody, const Keyboard& keyboard, const Level& level): melody_(melody), keyboard_(keyboard), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0), level_(level), listensUsed_(0), lastCorrectTime_(0), inRhythm_(true){}
-Challenge::Challenge(const Challenge& other):melody_(other.melody_), keyboard_(other.keyboard_), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_), level_(other.level_), listensUsed_(other.listensUsed_), lastCorrectTime_(other.lastCorrectTime_), inRhythm_(other.inRhythm_){}
+Challenge::Challenge(const Melody& melody, const Instrument& instrument, const Level& level): melody_(melody), instrument_(instrument.clone()), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0), level_(level), listensUsed_(0), lastCorrectTime_(0), inRhythm_(true){}
+Challenge::Challenge(const Challenge& other):melody_(other.melody_), instrument_(other.instrument_->clone()), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_), level_(other.level_), listensUsed_(other.listensUsed_), lastCorrectTime_(other.lastCorrectTime_), inRhythm_(other.inRhythm_){}
 Challenge& Challenge::operator=(const Challenge& other){
     if(this != &other){
         melody_= other.melody_;
-        keyboard_ = other.keyboard_;
+        instrument_.reset(other.instrument_->clone());
         position_ = other.position_;
         noteCorrect_ = other.noteCorrect_;
         correct_ = other.correct_;
@@ -18,14 +18,20 @@ Challenge& Challenge::operator=(const Challenge& other){
     }
     return *this;
  }
- Challenge::~Challenge(){}
+
+Challenge::~Challenge(){}
+
 bool Challenge::isFinished() const{
     return position_ >= melody_.noteCount();
 }
 
-PressResult Challenge::press(char key, double seconds){
+bool Challenge::hasNextLevel() const {
+    return level_.hasNext();
+}
+
+PressResult Challenge::press(char key, double seconds, bool flat){
     if(this->isFinished()) return PressResult::Ignored;
-    int currentKeyNumber = keyboard_.findKey(key);
+    int currentKeyNumber = instrument_->noteFor(key,flat);
     if(currentKeyNumber == -1) return PressResult::Ignored;
     if(currentKeyNumber == melody_.noteAt(position_).getKeyNumber()){
         if(position_ > 0) {

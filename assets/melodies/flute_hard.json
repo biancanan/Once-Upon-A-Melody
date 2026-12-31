@@ -1,0 +1,14 @@
+{
+    "title": "Liebestraum No. 3",
+    "tempo": 80,
+    "notes": [
+        {"name": "Fa", "octave": 5, "accidental": "Natural", "duration": "Whole"},
+        {"name": "Fa", "octave": 4, "accidental": "Natural", "duration": "Half"},
+        {"name": "Fa", "octave": 4, "accidental": "Natural", "duration": "Quarter"},
+        {"name": "Sol", "octave": 4, "accidental": "Natural", "duration": "Quarter"},
+        {"name": "La", "octave": 4, "accidental": "Flat", "duration": "Quarter"},
+        {"name": "Do", "octave": 5, "accidental": "Natural", "duration": "Half"},
+        {"name": "Si", "octave": 4, "accidental": "Flat", "duration": "Quarter"},
+        {"name": "La", "octave": 4, "accidental": "Flat", "duration": "Whole"}
+    ]
+}

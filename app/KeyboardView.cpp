@@ -3,17 +3,9 @@
 #include <string>
 #include "Note.h"
 
-namespace {
-    sf::Color keyColor(const sf::Color& normal, bool flashing, PressResult result, const Theme& theme) {
-        if (flashing && result == PressResult::Correct) return theme.color("correct");
-        if (flashing && result == PressResult::Wrong) return theme.color("wrong");
-        return normal;
-    }
-}
+KeyboardView::KeyboardView(float left, float top, float whiteWidth, float whiteHeight, const Keyboard& keyboard): left_(left), top_(top), whiteWidth_(whiteWidth), whiteHeight_(whiteHeight), keyboard_(keyboard){}
 
-KeyboardView::KeyboardView(float left, float top, float whiteWidth, float whiteHeight): left_(left), top_(top), whiteWidth_(whiteWidth), whiteHeight_(whiteHeight){}
-
-void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, const Theme& theme, int flashKey, PressResult flashResult) const {
+void KeyboardView::draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult, int targetKey) const {
     float blackWidth = whiteWidth_ * 0.6f;
     float blackHeight = whiteHeight_ * 0.62f;
 
@@ -22,9 +14,10 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
     std::vector<sf::RectangleShape> blackKeys;
     std::vector<sf::Text> blackLabels;
 
-    for(std::size_t i = 0; i < keyboard.keyCount(); i++){
-        const Key& key = keyboard.keyAt(i);
+    for(std::size_t i = 0; i < keyboard_.keyCount(); i++){
+        const Key& key = keyboard_.keyAt(i);
         bool flashing = key.getKeyNumber() == flashKey;
+        bool target = key.getKeyNumber() == targetKey;
         float x = left_ + static_cast<float>(whiteCount) * whiteWidth_;
 
         sf::Text label(theme.textFont(), std::string(1, key.getComputerKey()), 22);
@@ -39,7 +32,7 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
             sf::RectangleShape whiteKey;
             whiteKey.setSize({whiteWidth_, whiteHeight_});
             whiteKey.setPosition({x, top_});
-            whiteKey.setFillColor(keyColor(theme.color("parchment"), flashing, flashResult, theme));
+            whiteKey.setFillColor(flashColor(theme.color("parchment"), flashing, target, flashResult, theme));
             whiteKey.setOutlineThickness(-1.f);
             whiteKey.setOutlineColor(theme.color("ink"));
             window.draw(whiteKey);
@@ -57,7 +50,7 @@ void KeyboardView::draw(sf::RenderWindow& window, const Keyboard& keyboard, cons
             sf::RectangleShape blackKey;
             blackKey.setSize({blackWidth, blackHeight});
             blackKey.setPosition({x - blackWidth / 2.f, top_});
-            blackKey.setFillColor(keyColor(theme.color("ebony"), flashing, flashResult, theme));
+            blackKey.setFillColor(flashColor(theme.color("ebony"), flashing, target, flashResult, theme));
 
             blackKeys.push_back(blackKey);
 

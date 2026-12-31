@@ -9,15 +9,20 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-
+#include <memory>
 #include "Challenge.h"
+#include "Piano.h"
+#include "Violin.h"
+#include "MelodyError.h"
+#include "DataLoader.h"
 
 int main(){
     Note doNote(Note::NoteName::Do, 4, Note::Accidental::Natural, Note::Duration::Quarter);
     Note reNote(Note::NoteName::Re, 4, Note::Accidental::Natural, Note::Duration::Quarter);
     Melody melody("Pas de deux", 60, {doNote, reNote});
     Keyboard keyboard(doNote, "AWS");
-    Level level("easy", "", "", 0, false, false, 2.0);
+    Piano piano("Echo of the Notes", keyboard);
+    Level level("easy", "", "", 0, false, false, 2.0, "medium");
 
     assert(doNote.getKeyNumber() == 48);
 
@@ -28,12 +33,12 @@ int main(){
     try{
         Note bad(Note::NoteName::Do, 9, Note::Accidental::Natural, Note::Duration::Quarter);
         (void) bad;
-    } catch (const std::invalid_argument&) {
+    } catch (const NoteRangeError&) {
         threw = true;
     }
     assert(threw);
 
-    Challenge challenge(melody, keyboard, level);
+    Challenge challenge(melody, piano, level);
     Challenge copy = challenge;
 
     PressResult result = challenge.press('Z', 0.0);
@@ -57,7 +62,7 @@ int main(){
 
     assert(!copy.isFinished());
 
-    Challenge verdicts(melody, keyboard, level);
+    Challenge verdicts(melody, piano, level);
 
     result = verdicts.press('W', 0.0);
     assert(result == PressResult::Wrong);
@@ -71,7 +76,7 @@ int main(){
     assert(verdicts.wasCorrect(1));
 
     // Level: listens, hidden notes, rhythm, star cap
-    Level hard("hard", "", "", 5, true, true, 2.0);
+    Level hard("hard", "", "", 5, true, true, 2.0, "");
     assert(hard.canListen(4));
     assert(!hard.canListen(5));
     assert(hard.listensLeft(2) == 3);
@@ -87,7 +92,7 @@ int main(){
     assert(level.listensLeft(100) == -1);
     assert(level.showNote(3, 0, false));
 
-    Challenge late(melody, keyboard, hard);
+    Challenge late(melody, piano, hard);
     late.press('A', 0.0);
     late.press('S', 5.0);
     assert(late.isFinished());
@@ -95,19 +100,19 @@ int main(){
     assert(late.missedRhythm());
     assert(late.levelName() == "hard");
 
-    Challenge steady(melody, keyboard, hard);
+    Challenge steady(melody, piano, hard);
     steady.press('A', 10.0);
     steady.press('S', 11.0);
     assert(steady.stars() == 3);
     assert(!steady.missedRhythm());
 
-    Challenge slow(melody, keyboard, level);
+    Challenge slow(melody, piano, level);
     slow.press('A', 0.0);
     slow.press('S', 5.0);
     assert(slow.stars() == 3);
     assert(!slow.missedRhythm());
 
-    Challenge listener(melody, keyboard, hard);
+    Challenge listener(melody, piano, hard);
     for (int i = 0; i < 5; i++) {
         bool allowed = listener.startListening();
         assert(allowed);
@@ -117,7 +122,7 @@ int main(){
     assert(listener.listensLeft() == 0);
     assert(slow.listensLeft() == -1);
 
-    Challenge playing(melody, keyboard, hard);
+    Challenge playing(melody, piano, hard);
     playing.press('W', 0.0);
     bool beforeStart = playing.startListening();
     assert(beforeStart);
@@ -137,5 +142,177 @@ int main(){
     assert(Note::keyLabel(43) == "Sol");
     assert(Note::keyLabel(44) == "Sol#\nLab");
     
+    
+    assert(piano.chapter() == "Echo of the Notes");
+    assert(piano.keyFor('S') == 50);
+    assert(piano.keyFor('Z') == -1);
+
+    const Instrument& instrument = piano;
+    assert(instrument.chapter() == "Echo of the Notes");
+
+    bool missingFile = false;
+    try {
+        Melody missing = loadMelody("assets/melodies/does_not_exist.json");
+        (void) missing;
+    } catch (const DataFileError&) {
+        missingFile = true;
+    }
+    assert(missingFile);
+
+    bool caughtAsBase = false;
+    try {
+        Note bad(Note::NoteName::Do, 9, Note::Accidental::Natural, Note::Duration::Quarter);
+        (void) bad;
+    } catch (const MelodyError&) {
+        caughtAsBase = true;
+    }
+    assert(caughtAsBase);
+
+    std::vector<Note> laNotes = {
+        Note(Note::NoteName::La, 4, Note::Accidental::Natural, Note::Duration::Quarter),
+        Note(Note::NoteName::Si, 4, Note::Accidental::Natural, Note::Duration::Quarter),
+        Note(Note::NoteName::Do, 5, Note::Accidental::Natural, Note::Duration::Quarter),
+        Note(Note::NoteName::Re, 5, Note::Accidental::Natural, Note::Duration::Quarter)
+    };
+    ViolinString laString("QWER", laNotes);
+    assert(laString.keyFor('E') == laNotes[2].getKeyNumber());
+    assert(laString.keyFor('Z') == -1);
+
+    Violin violin = loadViolin("assets/instruments/violin.json");
+    assert(violin.chapter() == "Strings of Memory");
+    Note mi5(Note::NoteName::Mi, 5, Note::Accidental::Natural, Note::Duration::Quarter);
+    Note do4(Note::NoteName::Do, 4, Note::Accidental::Natural, Note::Duration::Quarter);
+    assert(violin.keyFor('1') == mi5.getKeyNumber());   // Mi string, open
+    assert(violin.keyFor('V') == do4.getKeyNumber());   // Sol string, finger 3
+    assert(violin.keyFor('B') == -1);                   // not a violin key
+
+    const Instrument& violinAsInstrument = violin;
+    assert(violinAsInstrument.chapter() == "Strings of Memory");
+
+    std::vector<std::unique_ptr<Instrument>> instruments;
+    instruments.push_back(std::make_unique<Piano>(piano));
+    instruments.push_back(std::make_unique<Violin>(violin));
+
+    assert(instruments[0]->keyFor('S') == 50);
+    assert(instruments[1]->keyFor('1') == mi5.getKeyNumber());
+    assert(instruments[0]->keyFor('1') == -1);
+
+    assert(violin.noteFor('Q', false) == laNotes[0].getKeyNumber());
+    assert(violin.noteFor('Q', true) == laNotes[0].getKeyNumber() - 1);
+    assert(violin.noteFor('B', true) == -1);
+
+    std::unique_ptr<Instrument> violinClone(violin.clone());
+
+    assert(violinClone.get() != &violin);
+    assert(violinClone->chapter() == "Strings of Memory");
+    assert(violinClone->keyFor('1') == violin.keyFor('1'));
+
+    Note laFlat(Note::NoteName::La, 4, Note::Accidental::Flat, Note::Duration::Quarter);
+    Melody flatMelody("Flat test", 60, {laFlat});
+    Challenge violinChallenge(flatMelody, violin, level);
+
+    result = violinChallenge.press('Q', 0.0);
+    assert(result == PressResult::Wrong);
+
+    result = violinChallenge.press('Q', 0.5, true);
+    assert(result == PressResult::Correct);
+    assert(violinChallenge.isFinished());
+
+    assert(level.hasNext());
+    assert(level.nextName() == "medium");
+    assert(!hard.hasNext());
+
+        // DottedHalf: three beats, hollow head, stem and dot
+    Note dottedHalf(Note::NoteName::Mi, 5, Note::Accidental::Natural, Note::Duration::DottedHalf);
+    assert(dottedHalf.getDurationInBeats() == 3.0);
+    assert(dottedHalf.isDotted());
+    assert(dottedHalf.hasStem());
+    assert(!dottedHalf.hasFilledHead());
+
+    Note whole(Note::NoteName::Do, 5, Note::Accidental::Natural, Note::Duration::Whole);
+    assert(whole.getDurationInBeats() == 4.0);
+    assert(!whole.hasStem());
+    assert(doNote.getDurationInBeats() == 1.0);
+    assert(doNote.hasFilledHead());
+
+    // Violin layout, as drawn on the screen
+    assert(violin.stringCount() == 4);
+    assert(violin.stringAt(1).positionCount() == 4);
+    assert(violin.stringAt(1).computerKeyAt(0) == 'Q');
+    assert(violin.stringAt(1).noteAt(0).getKeyNumber() == laNotes[0].getKeyNumber());
+
+    // Violin levels: the whole Medium melody, flats included
+    Level violinMedium = loadLevel("assets/levels/violin.json", "medium");
+    assert(violinMedium.nextName() == "hard");
+    Challenge mediumChallenge(loadMelody(violinMedium.melodyPath()), violin, violinMedium);
+    const std::string mediumKeys = "EDDDFQEWQS";
+    const std::string mediumShift = "0000010111";
+    for (std::size_t i = 0; i < mediumKeys.size(); i++) {
+        result = mediumChallenge.press(mediumKeys[i], 0.0, mediumShift[i] == '1');
+        assert(result == PressResult::Correct);
+    }
+    assert(mediumChallenge.isFinished());
+
+    Harp harp = loadHarp("assets/instruments/harp.json");
+    const std::size_t miPedal = 2;
+    const std::size_t laPedal = 5;
+    const std::size_t siPedal = 6;
+
+    assert(harp.chapter() == "Threads of Harmony");
+    assert(harp.keyFor('N') == 52);
+    assert(harp.keyFor('H') == 64);
+    assert(harp.keyFor('P') == -1);
+    assert(harp.pedalAt(miPedal) == 0);
+
+    harp.movePedal(miPedal);
+    assert(harp.pedalAt(miPedal) == 1);
+    assert(harp.keyFor('N') == 53);
+
+    harp.movePedal(miPedal);
+    assert(harp.pedalAt(miPedal) == -1);
+    assert(harp.keyFor('N') == 51);
+    assert(harp.keyFor('H') == 63);
+    assert(harp.keyFor('V') == 48);
+
+     Harp harpCopy(harp);
+    assert(harpCopy.chapter() == "Threads of Harmony");
+    assert(harpCopy.pedalAt(miPedal) == -1);
+
+    harpCopy.movePedal(miPedal);
+    assert(harpCopy.pedalAt(miPedal) == 0);
+    assert(harp.pedalAt(miPedal) == -1);
+
+    Harp otherHarp("Another chapter", "", {});
+    otherHarp = harp;
+    assert(otherHarp.chapter() == "Threads of Harmony");
+    assert(otherHarp.keyFor('N') == 51);
+
+    std::unique_ptr<Harp> harpClone(harp.clone());
+    harpClone->movePedal(miPedal);
+    assert(harpClone->keyFor('N') == 52);
+    assert(harp.keyFor('N') == 51);
+
+    Harp mediumHarp = loadHarp("assets/instruments/harp.json");
+    mediumHarp.movePedal(siPedal);
+    mediumHarp.movePedal(siPedal);
+    assert(mediumHarp.pedalAt(siPedal) == -1);
+    assert(mediumHarp.pedalAt(laPedal) == 0);
+
+    Challenge harpChallenge(loadMelody("assets/melodies/harp_medium.json"), mediumHarp, level);
+    for (char key : std::string("NDFDNNDFDN")) {
+        result = harpChallenge.press(key, 0.0);
+        assert(result == PressResult::Correct);
+    }
+    assert(harpChallenge.isFinished());
+
+   Violin otherViolin("Another chapter", {});
+    otherViolin = violin;
+    assert(otherViolin.chapter() == "Strings of Memory");
+    assert(otherViolin.keyFor('1') == violin.keyFor('1'));
+
+    Piano otherPiano("Another chapter", keyboard);
+    otherPiano = piano;
+    assert(otherPiano.chapter() == "Echo of the Notes");
+    assert(otherPiano.keyFor('S') == piano.keyFor('S'));
     return 0;
 }

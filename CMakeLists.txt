@@ -93,6 +93,9 @@ add_executable(${MAIN_EXECUTABLE_NAME}
     app/SoundBank.cpp
     app/MelodyPlayer.cpp
     app/ResultView.cpp
+    app/ButtonColumn.cpp
+    app/InstrumentView.cpp
+    app/ViolinView.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
@@ -103,6 +106,12 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/Keyboard.cpp
         src/Challenge.cpp
         src/Level.cpp
+        src/Instrument.cpp
+        src/Piano.cpp
+        src/MelodyError.cpp
+        src/ViolinString.cpp
+        src/Violin.cpp
+        src/Harp.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )

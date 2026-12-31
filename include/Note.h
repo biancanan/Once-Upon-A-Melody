@@ -3,12 +3,13 @@
 
 #include <string>
 #include <ostream>
+#include "MelodyError.h"
 
 class Note{
     
     public:
         enum class NoteName {Do, Re, Mi, Fa, Sol, La, Si};
-        enum class Duration {Whole, Half, Quarter, Eighth, Sixteenth};
+        enum class Duration {Whole,DottedHalf, Half, Quarter, Eighth, Sixteenth};
         enum class Accidental {Natural, Sharp, Flat};
         friend std::ostream& operator<<(std::ostream& os, const Note& note);
 
@@ -21,6 +22,9 @@ class Note{
         Accidental getAccidental() const;
         std::string displayName() const;
         static std::string keyLabel(int keyNumber);
+        bool hasFilledHead() const;
+        bool hasStem() const;
+        bool isDotted() const;
 
     private:
         NoteName name_;

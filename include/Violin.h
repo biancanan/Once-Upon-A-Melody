@@ -1,0 +1,23 @@
+#ifndef VIOLIN_H
+#define VIOLIN_H
+
+#include <string>
+#include <vector>
+#include "Instrument.h"
+#include "ViolinString.h"
+
+class Violin: public Instrument {
+    private:
+        std::vector<ViolinString> strings_;
+
+    public:
+        Violin(const std::string& chapter, const std::vector<ViolinString>& strings);
+        int keyFor(char key) const override;
+        std::size_t stringCount() const;
+        const ViolinString& stringAt(std::size_t index) const;
+        Violin(const Violin& other);
+        Violin& operator=(const Violin& other);
+        Violin* clone() const override;
+};
+
+#endif
