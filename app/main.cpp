@@ -186,10 +186,9 @@ int main() {
                     else if (textEntered->unicode < 128 && !player.isPlaying()) {
                         char c = static_cast<char>(std::toupper(static_cast<int>(textEntered->unicode)));
                         if (typedDigit != '\0') c = typedDigit;
-                        const bool flat = shiftHeld && instrumentName == "violin";
-                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds(), flat);
+                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds(), shiftHeld);
                         lastKey = instrument->keyFor(c);
-                        sounds->play(instrument->noteFor(c, flat));
+                        sounds->play(instrument->noteFor(c, shiftHeld));
                         flashClock.restart();
                         }
                     }

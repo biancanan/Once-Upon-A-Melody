@@ -22,6 +22,9 @@ class Harp: public Instrument {
         void movePedal(std::size_t pedal);
         int pedalAt(std::size_t pedal) const;
         int keyFor(char key) const override;
+        std::size_t stringCount() const;
+        const Note& noteAt(std::size_t index) const;
+        char computerKeyAt(std::size_t index) const;
         Harp* clone() const override;
 
 
