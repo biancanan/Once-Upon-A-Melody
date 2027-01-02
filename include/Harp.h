@@ -14,6 +14,7 @@ class Harp: public Instrument {
         std::string keys_;
         std::vector<Note> strings_;
         std::array<int, 7> pedals_;
+        void printDetails(std::ostream& os) const override;
 
     public:
         Harp(const std::string& chapter, const std::string& keys, const std::vector<Note>& strings);

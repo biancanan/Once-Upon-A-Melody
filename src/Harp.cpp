@@ -51,3 +51,8 @@ char Harp::computerKeyAt(std::size_t index) const {
 Harp* Harp::clone() const {
     return new Harp(*this);
 }
+
+void Harp::printDetails(std::ostream& os) const {
+    os << "harp with " << strings_.size() << " strings, pedals";
+    for (const int pedal : pedals_) os << " " << pedal;
+}

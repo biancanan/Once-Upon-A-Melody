@@ -18,9 +18,13 @@ int Flute::keyFor(char key) const {
 }
 
 int Flute::shiftOffset() const {
-    return 12;
+    return Note::SEMITONES_IN_OCTAVE;
 }
 
 Flute* Flute::clone() const {
     return new Flute(*this);
+}
+
+void Flute::printDetails(std::ostream& os) const {
+    os << "flute with " << fingerings_.size() << " fingerings";
 }

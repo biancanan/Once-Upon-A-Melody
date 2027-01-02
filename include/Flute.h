@@ -10,6 +10,7 @@
 class Flute: public Instrument {
     private:
         std::vector<Fingering> fingerings_;
+        void printDetails(std::ostream& os) const override;
 
     public:
         Flute(const std::string& chapter, const std::vector<Fingering>& fingerings);

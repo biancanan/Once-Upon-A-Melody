@@ -195,6 +195,7 @@ int main() {
                         char c = static_cast<char>(std::toupper(static_cast<int>(textEntered->unicode)));
                         if (typedDigit != '\0') c = typedDigit;
                         lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds(), shiftHeld);
+                        if (lastResult == PressResult::Correct && challenge.isFinished()) std::cout << challenge;
                         lastKey = instrument->keyFor(c);
                         sounds->play(instrument->noteFor(c, shiftHeld));
                         flashClock.restart();

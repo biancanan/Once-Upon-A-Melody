@@ -1,23 +1,26 @@
 #include "Challenge.h"
 #include <algorithm>
+#include <utility>
 
 Challenge::Challenge(const Melody& melody, const Instrument& instrument, const Level& level): melody_(melody), instrument_(instrument.clone()), position_(0), noteCorrect_(melody.noteCount(), true), correct_(0), mistakes_(0), level_(level), listensUsed_(0), lastCorrectTime_(0), inRhythm_(true){}
 Challenge::Challenge(const Challenge& other):melody_(other.melody_), instrument_(other.instrument_->clone()), position_(other.position_), noteCorrect_(other.noteCorrect_), correct_(other.correct_), mistakes_(other.mistakes_), level_(other.level_), listensUsed_(other.listensUsed_), lastCorrectTime_(other.lastCorrectTime_), inRhythm_(other.inRhythm_){}
-Challenge& Challenge::operator=(const Challenge& other){
-    if(this != &other){
-        melody_= other.melody_;
-        instrument_.reset(other.instrument_->clone());
-        position_ = other.position_;
-        noteCorrect_ = other.noteCorrect_;
-        correct_ = other.correct_;
-        mistakes_ = other.mistakes_;
-        level_ = other.level_;
-        listensUsed_ = other.listensUsed_;
-        lastCorrectTime_ = other.lastCorrectTime_;
-        inRhythm_ = other.inRhythm_;
-    }
+void Challenge::swap(Challenge& other) noexcept {
+    std::swap(melody_, other.melody_);
+    std::swap(instrument_, other.instrument_);
+    std::swap(position_, other.position_);
+    std::swap(noteCorrect_, other.noteCorrect_);
+    std::swap(correct_, other.correct_);
+    std::swap(mistakes_, other.mistakes_);
+    std::swap(level_, other.level_);
+    std::swap(listensUsed_, other.listensUsed_);
+    std::swap(lastCorrectTime_, other.lastCorrectTime_);
+    std::swap(inRhythm_, other.inRhythm_);
+}
+
+Challenge& Challenge::operator=(Challenge other) {
+    swap(other);
     return *this;
- }
+}
 
 Challenge::~Challenge(){}
 
@@ -105,8 +108,9 @@ int Challenge::listensLeft() const {
 }
 
 std::ostream& operator<<(std::ostream& os, const Challenge& challenge){
-   os<< challenge.melody_;
-   os<< challenge.level_;
+    os<< challenge.melody_;
+    os<< challenge.level_;
+    os<< *challenge.instrument_;
     os<< "Challenge: " << challenge.position_ << "/" << challenge.melody_.noteCount() << " notes | correct " << challenge.correct_ << " | mistakes " << challenge.mistakes_ << " | accuracy " <<challenge.accuracy()<< "% | stars " << challenge.stars() << "\n";
     return os;
 }

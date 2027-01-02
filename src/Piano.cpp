@@ -10,3 +10,7 @@ Piano::Piano(const Piano& other): Instrument(other), keyboard_(other.keyboard_) 
 Piano* Piano::clone() const {
     return new Piano(*this);
 }
+
+void Piano::printDetails(std::ostream& os) const {
+    os << "piano with " << keyboard_.keyCount() << " keys";
+}
