@@ -97,6 +97,9 @@ add_executable(${MAIN_EXECUTABLE_NAME}
     app/InstrumentView.cpp
     app/ViolinView.cpp
     app/HarpView.cpp
+    app/HarpFactory.cpp
+    app/ViolinFactory.cpp
+    app/PianoFactory.cpp
 )
 target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE

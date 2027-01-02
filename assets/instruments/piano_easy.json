@@ -1,4 +1,5 @@
 {
+    "chapter": "Echo of the Notes",
     "lowestNote" : {"name": "Do", "octave": 4, "accidental": "Natural"},
     "computerKeys": "AWSEDFTGYHUJKOLP;"
 }
