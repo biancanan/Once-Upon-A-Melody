@@ -13,11 +13,13 @@
   "labels": {
     "piano": "01 · PIANO · ",
     "violin": "02 · VIOLIN · ",
-    "harp": "03 · HARP · "
+    "harp": "03 · HARP · ",
+    "flute": "04 · FLUTE · "
   },
   "hints": {
     "piano": "Press the letter written on a piano key to play its note",
     "violin": "Each row of keys is a string: the first key is the open string, the next ones are fingers 1, 2, 3. Shift = flat",
-    "harp": "Press a letter to pluck its string. Click a pedal to make that note flat, natural or sharp on every string"
+    "harp": "Press a letter to pluck its string. Click a pedal to make that note flat, natural or sharp on every string",
+    "flute": "Each key covers the holes up to its own. W and E are flats, Shift plays an octave higher. A real flute has many more keys"
   }
 }

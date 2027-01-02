@@ -1,10 +1,14 @@
 #include <algorithm>
 #include "Fingering.h"
 
-Fingering::Fingering(char key, double closedHoles, const Note& note): key_(key), closedHoles_(closedHoles), note_(note) {}
+Fingering::Fingering(char computerKey, double closedHoles, const Note& note): computerKey_(computerKey), closedHoles_(closedHoles), note_(note) {}
 
-bool Fingering::usesKey(char key) const {
-    return key == key_;
+char Fingering::computerKey() const {
+    return computerKey_;
+}
+
+bool Fingering::usesComputerKey(char computerKey) const {
+    return computerKey == computerKey_;
 }
 
 const Note& Fingering::note() const {

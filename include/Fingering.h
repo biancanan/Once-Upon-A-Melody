@@ -6,13 +6,14 @@
 
 class Fingering {
     private:
-        char key_;
+        char computerKey_;
         double closedHoles_;
         Note note_;
 
     public:
-        Fingering(char key, double closedHoles, const Note& note);
-        bool usesKey(char key) const;
+        Fingering(char computerKey, double closedHoles, const Note& note);
+        char computerKey() const;
+        bool usesComputerKey(char computerKey) const;
         double coverage(std::size_t hole) const;
         const Note& note() const;
 };
