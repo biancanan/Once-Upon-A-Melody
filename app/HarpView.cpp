@@ -4,8 +4,6 @@
 #include <array>
 
 namespace {
-    constexpr float SPOT_RADIUS = 19.f;
-    constexpr float STRING_WIDTH = 3.f;
     constexpr unsigned TEXT_SIZE = 16;
     constexpr float WOOD = 14.f;
     constexpr int CURVE_PARTS = 40;
