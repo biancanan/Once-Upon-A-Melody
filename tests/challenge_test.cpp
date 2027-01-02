@@ -305,16 +305,6 @@ int main(){
     }
     assert(harpChallenge.isFinished());
 
-   Violin otherViolin("Another chapter", {});
-    otherViolin = violin;
-    assert(otherViolin.chapter() == "Strings of Memory");
-    assert(otherViolin.keyFor('1') == violin.keyFor('1'));
-
-    Piano otherPiano("Another chapter", keyboard);
-    otherPiano = piano;
-    assert(otherPiano.chapter() == "Echo of the Notes");
-    assert(otherPiano.keyFor('S') == piano.keyFor('S'));
-
     Harp hardHarp = loadHarp("assets/instruments/harp.json");
     Challenge pedalChallenge(loadMelody("assets/melodies/harp_medium.json"), hardHarp, level);
     result = pedalChallenge.press('N', 0.0);

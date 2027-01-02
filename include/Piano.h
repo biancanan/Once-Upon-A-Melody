@@ -10,7 +10,6 @@ class Piano: public Instrument{
         Piano(const std::string& chapter, const Keyboard& keyboard);
         int keyFor(char key) const override;
         Piano(const Piano& other);
-        Piano& operator=(const Piano& other);
         Piano* clone() const override;
 
 };
