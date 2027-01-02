@@ -22,11 +22,12 @@ class Challenge {
         int listensUsed_;
         double lastCorrectTime_;
         bool inRhythm_;
+        void swap(Challenge& other) noexcept;
 
     public:
         Challenge(const Melody& melody, const Instrument& instrument, const Level& level);
         Challenge(const Challenge& other);
-        Challenge& operator=(const Challenge& other);
+        Challenge& operator=(const Challenge other);
         ~Challenge();
         PressResult press(char key, double seconds, bool flat = false);
         bool wasCorrect(std::size_t i) const;

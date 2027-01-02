@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <sstream>
 #include "Challenge.h"
 #include "Piano.h"
 #include "Violin.h"
@@ -348,5 +349,8 @@ int main(){
     playOnFlute("assets/melodies/flute_medium.json", "JJJFEAWE", "10000000");
     playOnFlute("assets/melodies/flute_hard.json",   "JJJFEAWE", "10000000");
 
+    std::ostringstream printed;
+    printed << *fluteClone << hardHarp;
+    assert(printed.str() == "A Breath of Dreams: flute with 9 fingerings\n" "Threads of Harmony: harp with 14 strings, pedals 0 0 0 0 0 0 -1\n");
     return 0;
 }

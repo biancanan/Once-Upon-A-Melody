@@ -15,3 +15,14 @@ int Instrument::noteFor(char key, bool flat) const {
 int Instrument::shiftOffset() const {
     return 0;
 }
+
+void Instrument::print(std::ostream& os) const {
+    os << chapter_ << ": ";
+    printDetails(os);
+    os << "\n";
+}
+
+std::ostream& operator<<(std::ostream& os, const Instrument& instrument) {
+    instrument.print(os);
+    return os;
+}

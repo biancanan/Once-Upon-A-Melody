@@ -27,3 +27,7 @@ Violin::Violin(const Violin& other): Instrument(other), strings_(other.strings_)
 Violin* Violin::clone() const {
     return new Violin(*this);
 }
+
+void Violin::printDetails(std::ostream& os) const {
+    os << "violin with " << strings_.size() << " strings";
+}

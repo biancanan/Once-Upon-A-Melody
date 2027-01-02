@@ -19,7 +19,7 @@ int Note::getKeyNumber() const {
     static const std::array<int, 7> distanceFromDo = {0, 2, 4, 5, 7, 9, 11};
     static const std::array<int, 3> accidentalShift = {0, 1, -1};
 
-    return octave_ * 12 + distanceFromDo[static_cast<int>(name_)] + accidentalShift[static_cast<int>(accidental_)];
+    return octave_ * SEMITONES_IN_OCTAVE + distanceFromDo[static_cast<int>(name_)] + accidentalShift[static_cast<int>(accidental_)];
 }
 
 Note::Accidental Note::getAccidental() const {
@@ -42,7 +42,7 @@ std::string Note::keyLabel(int keyNumber) {
         "Do", "Do#\nReb", "Re", "Re#\nMib", "Mi", "Fa",
         "Fa#\nSolb", "Sol", "Sol#\nLab", "La", "La#\nSib", "Si"
     };
-    return labels[keyNumber % 12];    
+    return labels[keyNumber % SEMITONES_IN_OCTAVE];    
 }
 
 std::ostream& operator<<(std::ostream& os, const Note& note){

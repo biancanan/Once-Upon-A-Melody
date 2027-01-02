@@ -47,7 +47,7 @@ The musical challenges will be based on selected fragments of Franz Liszt's *Lie
 
 ## Development Status
 
-The piano chapter is playable, with three difficulty levels.
+All four instruments are playable, each with three difficulty levels.
 
 - [x] Game concept and storyline.
 - [x] Definition of the main gameplay mechanics.
@@ -60,11 +60,11 @@ The piano chapter is playable, with three difficulty levels.
 - [x] Object-oriented game architecture.
 - [x] Graphical user interface: musical staff, playable keyboard, result screen.
 - [x] Audio playback system.
-- [ ] Instrument-specific gameplay.
-  - [x] Piano: Easy, Medium and Hard levels with fragments in the original key.
-  - [ ] Violin.
-  - [ ] Harp.
-  - [ ] Flute.
+- [x] Instrument-specific gameplay.
+  - [x] Piano: Easy transposed to C major, Medium and Hard in the original key.
+  - [x] Violin: four strings with three finger positions each, Shift lowers a note to its flat.
+  - [x] Harp: fourteen strings and seven pedals that change a note on every string at once.
+  - [x] Flute: fingerings with six holes, half-closed holes for the flats, Shift plays an octave higher.
 - [ ] Level progression and scoring system.
   - [x] Star rating based on accuracy and rhythm.
   - [x] Note names on the staff and on the keys, for players who do not read music.
@@ -250,9 +250,9 @@ CI builds and tests the project on Windows, Ubuntu and macOS, and runs Cppcheck,
 
 This project is developed as part of the Object-Oriented Programming course at the Faculty of Mathematics and Computer Science, University of Bucharest.
 
-**Laboratory instructor:** Marius MC
+**Laboratory requirements:** [Ionnier/poo](https://github.com/Ionnier/poo)
 
-**Base template:** [mcmarius/oop-template](https://github.com/mcmarius/oop-template)
+**Base template and assignments:** [mcmarius/oop-template](https://github.com/mcmarius/oop-template) by Marius MC
 
 ### General Requirements
 
@@ -298,30 +298,43 @@ This project is developed as part of the Object-Oriented Programming course at t
 
 ### Requirements
 
-- [ ] Separate class declarations and implementations into `.h`/`.hpp` and `.cpp` files.
-- [ ] Implement a custom inheritance hierarchy containing at least one base class and three derived classes sharing the same base class.
-  - [ ] Virtual or pure virtual functions invoked through base-class pointers from a class containing a base-class pointer member.
-  - [ ] At least one meaningful virtual function specific to the application, excluding basic input/output and library rendering functions.
-  - [ ] Virtual constructors through the `clone()` mechanism.
-  - [ ] Virtual printing with a non-virtual interface.
-  - [ ] Invoke base-class constructors from derived-class constructors.
-- [ ] Implement a class containing a pointer to the base class.
-  - [ ] Correct copy construction and copy assignment using the copy-and-swap idiom.
-  - [ ] Meaningful downcasting using `dynamic_cast` or `std::dynamic_pointer_cast`.
-  - [ ] Smart pointers, where appropriate (recommended, optional).
-- [ ] Implement a custom exception hierarchy derived from `std::exception` or one of its derived classes.
-  - [ ] At least three exception classes representing distinct error categories.
-  - [ ] Meaningful use of `throw`, `try`, and `catch`.
-  - [ ] The exception hierarchy must be independent of the main inheritance hierarchy.
-- [ ] Static member functions and data members.
-- [ ] Standard Template Library (STL).
-- [ ] Appropriate use of `const`.
-- [ ] High-level member functions, minimizing unnecessary getters and setters.
+- [x] Separate class declarations and implementations into `.h`/`.hpp` and `.cpp` files.
+- [x] Implement a custom inheritance hierarchy containing at least one base class and three derived classes sharing the same base class.
+  - `Instrument` is the abstract base of `Piano`, `Violin`, `Harp` and `Flute`. In `app/`, `InstrumentView` and `InstrumentFactory` are the bases of the matching views and factories.
+  - [x] Virtual or pure virtual functions invoked through base-class pointers from a class containing a base-class pointer member.
+    - `Challenge::press` reaches `keyFor` and `shiftOffset` through `std::unique_ptr<Instrument>`.
+  - [x] At least one meaningful virtual function specific to the application, excluding basic input/output and library rendering functions.
+    - `Instrument::keyFor` turns a computer key into the note this instrument plays; `Instrument::shiftOffset` decides what Shift means on it.
+  - [x] Virtual constructors through the `clone()` mechanism.
+    - `Instrument::clone`, used when a `Challenge` is created or copied.
+  - [x] Virtual printing with a non-virtual interface.
+    - `operator<<` calls `Instrument::print`, which calls the private virtual `printDetails`. The game prints this report when a level is finished.
+  - [x] Invoke base-class constructors from derived-class constructors.
+- [x] Implement a class containing a pointer to the base class.
+  - `Challenge` owns the instrument being played.
+  - [x] Correct copy construction and copy assignment using the copy-and-swap idiom.
+    - `Challenge::operator=` and `Challenge::swap`.
+  - [x] Meaningful downcasting using `dynamic_cast` or `std::dynamic_pointer_cast`.
+    - In `app/main.cpp`: only the harp has pedals, so a click moves one only if the current instrument is a `Harp`.
+  - [x] Smart pointers, where appropriate (recommended, optional).
+- [x] Implement a custom exception hierarchy derived from `std::exception` or one of its derived classes.
+  - `MelodyError` derives from `std::runtime_error`.
+  - [x] At least three exception classes representing distinct error categories.
+    - `DataFileError`, `NoteRangeError` and `UnknownNameError`.
+  - [x] Meaningful use of `throw`, `try`, and `catch`.
+    - Thrown in `src/DataLoader.cpp` and `src/Note.cpp`, caught in `app/main.cpp`.
+  - [x] The exception hierarchy must be independent of the main inheritance hierarchy.
+- [x] Static member functions and data members.
+  - `Note::keyLabel`, `InstrumentView::flashColor` and `Note::SEMITONES_IN_OCTAVE`.
+- [x] Standard Template Library (STL).
+- [x] Appropriate use of `const`.
+- [x] High-level member functions, minimizing unnecessary getters and setters.
 - [ ] Reach the required 75–78% threshold for original C++ code, excluding tests and following the course-specific calculation method.
-- [ ] Create a separate commit introducing a new fourth derived class, in addition to the three existing derived classes, without modifying the remaining code.
+- [x] Create a separate commit introducing a new fourth derived class, in addition to the three existing derived classes, without modifying the remaining code.
+  - `Flute`, added in commit `0e02e1a`.
   - The new derived class must not be a previously deleted class.
   - The new class must be meaningfully integrated into the application.
-- [ ] Git version tag on the commit satisfying all requirements, such as `v0.2`.
+- [x] Git version tag on the commit satisfying all requirements, such as `v0.2`.
 - [ ] Code review #2 for two projects.
 
 ## Assignment 3
@@ -362,9 +375,11 @@ External libraries and musical assets are subject to their respective licenses.
 ### Fonts
 
 - [IM Fell English SC](https://fonts.google.com/specimen/IM+Fell+English+SC) — Igino Marini
-- License: [SIL Open Font License 1.1](https://openfontlicense.org/) ([`IMFellEnglish-OFL.txt`](assets/fonts/IMFellEnglish-OFL.txt))
+  - License: [SIL Open Font License 1.1](https://openfontlicense.org/) ([`IMFellEnglish-OFL.txt`](assets/fonts/IMFellEnglish-OFL.txt))
 - [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) — The EB Garamond Project Authors
   - License: [SIL Open Font License 1.1](https://openfontlicense.org/) ([`EBGaramond-OFL.txt`](assets/fonts/EBGaramond-OFL.txt))
+- [Noto Music](https://fonts.google.com/noto/specimen/Noto+Music) — The Noto Project Authors
+  - License: [SIL Open Font License 1.1](https://openfontlicense.org/) ([`NotoMusic-OFL.txt`](assets/fonts/NotoMusic-OFL.txt))
 
 
 ### Musical Inspiration

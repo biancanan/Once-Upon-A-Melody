@@ -6,6 +6,7 @@
 class Piano: public Instrument{
     private:
         Keyboard keyboard_;
+        void printDetails(std::ostream& os) const override;
     public:
         Piano(const std::string& chapter, const Keyboard& keyboard);
         int keyFor(char key) const override;

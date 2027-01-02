@@ -8,6 +8,7 @@
 class Note{
     
     public:
+        static constexpr int SEMITONES_IN_OCTAVE = 12;
         enum class NoteName {Do, Re, Mi, Fa, Sol, La, Si};
         enum class Duration {Whole,DottedHalf, Half, Quarter, Eighth, Sixteenth};
         enum class Accidental {Natural, Sharp, Flat};

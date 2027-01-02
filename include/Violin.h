@@ -9,6 +9,7 @@
 class Violin: public Instrument {
     private:
         std::vector<ViolinString> strings_;
+        void printDetails(std::ostream& os) const override;
 
     public:
         Violin(const std::string& chapter, const std::vector<ViolinString>& strings);
