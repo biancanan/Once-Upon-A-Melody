@@ -1,6 +1,7 @@
 #include "HarpView.h"
 #include <string>
 #include <vector>
+#include <array>
 
 namespace {
     constexpr float SPOT_RADIUS = 19.f;
@@ -8,6 +9,8 @@ namespace {
     constexpr unsigned TEXT_SIZE = 16;
     constexpr float WOOD = 14.f;
     constexpr int CURVE_PARTS = 40;
+    constexpr float PEDAL_HEIGHT = 22.f;
+    constexpr std::array<std::size_t, 7> PEDAL_ORDER = {1, 0, 6, 2, 3, 4, 5};
 }
 
 HarpView::HarpView(float left, float top, float width, float height, const Harp& harp): left_(left), top_(top), width_(width), height_(height), harp_(harp) {}
@@ -92,7 +95,43 @@ void HarpView::drawStrings(sf::RenderWindow& window, const Theme& theme, int fla
     }
 }
 
+sf::FloatRect HarpView::pedalArea(std::size_t slot) const {
+    const float columnWidth = width_ / static_cast<float>(PEDAL_ORDER.size());
+    const float x = left_ + static_cast<float>(slot) * columnWidth + 16.f;
+    return sf::FloatRect({x, baseY() + 54.f}, {columnWidth - 32.f, PEDAL_HEIGHT});
+}
+
+void HarpView::drawPedals(sf::RenderWindow& window, const Theme& theme) const {
+    static const std::array<std::string, 7> names = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"};
+    static const std::array<char32_t, 3> signs = {U'\u266D', U'\u266E', U'\u266F'};
+
+    for (std::size_t slot = 0; slot < PEDAL_ORDER.size(); slot++) {
+        const std::size_t pedal = PEDAL_ORDER.at(slot);
+        const sf::FloatRect area = pedalArea(slot);
+        const float partWidth = area.size.x / 3.f;
+
+        for (std::size_t p = 0; p < signs.size(); p++) {
+            const bool active = harp_.pedalAt(pedal) == static_cast<int>(p) - 1;
+            const sf::Vector2f corner(area.position.x + static_cast<float>(p) * partWidth, area.position.y);
+
+            sf::RectangleShape part({partWidth, PEDAL_HEIGHT});
+            part.setPosition(corner);
+            part.setFillColor(theme.color(active ? "gold" : "panel"));
+            window.draw(part);
+
+            sf::Text sign(theme.musicFont(), sf::String(signs.at(p)), TEXT_SIZE);
+            sign.setFillColor(theme.color(active ? "ink" : "forgotten"));
+            drawCentered(window, sign, corner + part.getSize() / 2.f);
+        }
+
+        sf::Text name(theme.textFont(), names.at(pedal), TEXT_SIZE);
+        name.setFillColor(theme.color("parchment"));
+        drawCentered(window, name, {area.position.x + area.size.x / 2.f, area.position.y + PEDAL_HEIGHT + 11.f});
+    }
+}
+
 void HarpView::draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult, int targetKey) const {
     drawFrame(window, theme);
     drawStrings(window, theme, flashKey, flashResult, targetKey);
+    drawPedals(window, theme);
 }

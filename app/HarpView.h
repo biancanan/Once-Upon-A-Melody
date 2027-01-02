@@ -18,7 +18,8 @@ class HarpView: public InstrumentView {
         float baseY() const;
         void drawFrame(sf::RenderWindow& window, const Theme& theme) const;
         void drawStrings(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult, int targetKey) const;
-        
+        sf::FloatRect pedalArea(std::size_t slot) const;
+        void drawPedals(sf::RenderWindow& window, const Theme& theme) const;
 
     public:
         HarpView(float left, float top, float width, float height, const Harp& harp);
