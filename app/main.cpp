@@ -7,19 +7,20 @@
 #include <string>
 #include <memory>
 #include <vector>
+#include <map>
 #include "Challenge.h"
 #include "DataLoader.h"
 #include "Theme.h"
 #include "StaffView.h"
-#include "KeyboardView.h"
 #include "SoundBank.h"
 #include "MelodyPlayer.h"
 #include "ResultView.h"
 #include "MelodyError.h"
-#include "Piano.h"
 #include "ButtonColumn.h"
-#include "ViolinView.h"
 #include "HarpView.h"
+#include "PianoFactory.h"
+#include "ViolinFactory.h"
+#include "HarpFactory.h"
 
 namespace {
     constexpr int LOWEST_KEY = 42;
@@ -34,12 +35,16 @@ int main() {
        try {
         nlohmann::json textsObject = readJsonFile("assets/texts/en.json");
         nlohmann::json soundsObject = readJsonFile("assets/instruments/sounds.json");
-        const std::string pianoChapter = textsObject.at("pianoChapter").get<std::string>();
+        
+        std::map<std::string, std::unique_ptr<InstrumentFactory>> factories;
+        factories["piano"] = std::make_unique<PianoFactory>();
+        factories["violin"] = std::make_unique<ViolinFactory>(textsObject.at("fingers").get<std::vector<std::string>>());
+        factories["harp"] = std::make_unique<HarpFactory>();
 
         std::string instrumentName = "piano";
         Level level = loadLevel("assets/levels/piano.json", "easy");
         Melody melody = loadMelody(level.melodyPath());
-        std::unique_ptr<Instrument> instrument = std::make_unique<Piano>(pianoChapter, loadKeyboard(level.layoutPath()));
+        std::unique_ptr<Instrument> instrument = factories.at(instrumentName)->createInstrument(level.layoutPath());
         std::unique_ptr<SoundBank> sounds;
         Challenge challenge(melody, *instrument, level);
         Theme theme("assets/themes/default.json");
@@ -89,22 +94,10 @@ int main() {
         auto startLevel = [&](const std::string& name) {
             level = loadLevel("assets/levels/" + instrumentName + ".json", name);
             melody = loadMelody(level.melodyPath());
-
-            if (instrumentName == "violin") {
-                const Violin violin = loadViolin(level.layoutPath());
-                instrumentView = std::make_unique<ViolinView>(240.f, 420.f, 800.f, 220.f, violin, textsObject.at("fingers").get<std::vector<std::string>>());
-                instrument = std::make_unique<Violin>(violin);
-            }
-            else if(instrumentName == "harp") {
-                const Harp harp = loadHarp(level.layoutPath());
-                instrumentView = std::make_unique<HarpView>(240.f, 420.f, 800.f, 220.f, harp);
-                instrument = std::make_unique<Harp>(harp);
-            }
-            else {
-                const Keyboard keyboard = loadKeyboard(level.layoutPath());
-                instrumentView = std::make_unique<KeyboardView>(240.f, 420.f, 80.f, 220.f, keyboard);
-                instrument = std::make_unique<Piano>(pianoChapter, keyboard);
-            }
+            
+            const InstrumentFactory& factory = *factories.at(instrumentName);
+            instrument = factory.createInstrument(level.layoutPath());
+            instrumentView = factory.createView(level.layoutPath());
 
             challenge = Challenge(melody, *instrument, level);
             title.setString(instrument->chapter());
@@ -181,9 +174,10 @@ int main() {
                         }
                     }
                     else if (keyPressed->code == sf::Keyboard::Key::Tab) {
-                        if (instrumentName == "piano") startInstrument("violin");
-                        else if (instrumentName == "violin") startInstrument("harp");
-                        else startInstrument("piano");
+                        auto next = factories.find(instrumentName);
+                        ++next;
+                        if (next == factories.end()) next = factories.begin();
+                        startInstrument(next->first);
                     }
                     else if(keyPressed->code == sf::Keyboard::Key::N){
                     if(challenge.isFinished() && level.hasNext()){

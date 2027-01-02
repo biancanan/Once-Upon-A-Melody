@@ -154,3 +154,11 @@ Harp loadHarp(const std::string& path){
     }
     return Harp(chapter, keys, strings);
 }
+
+Piano loadPiano(const std::string& path){
+    const nlohmann::json data = readJsonFile(path);
+    const std::string chapter = data.at("chapter").get<std::string>();
+    const Keyboard keyboard = loadKeyboard(path);
+    
+    return Piano(chapter, keyboard);
+}

@@ -9,7 +9,6 @@
   "nextLevel": "Press N for the next level",
   "listensLeft": "Listens left: ",
   "noListens": "No listens left.",
-  "pianoChapter": "Echo of the Notes",
   "fingers": ["open", "finger 1", "finger 2", "finger 3"],
   "labels": {
     "piano": "01 · PIANO · ",
