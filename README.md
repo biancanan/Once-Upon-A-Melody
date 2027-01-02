@@ -47,7 +47,7 @@ The musical challenges will be based on selected fragments of Franz Liszt's *Lie
 
 ## Development Status
 
-The piano chapter is playable, with three difficulty levels.
+All four instruments are playable, each with three difficulty levels.
 
 - [x] Game concept and storyline.
 - [x] Definition of the main gameplay mechanics.
@@ -60,11 +60,11 @@ The piano chapter is playable, with three difficulty levels.
 - [x] Object-oriented game architecture.
 - [x] Graphical user interface: musical staff, playable keyboard, result screen.
 - [x] Audio playback system.
-- [ ] Instrument-specific gameplay.
+- [x] Instrument-specific gameplay.
   - [x] Piano: Easy, Medium and Hard levels with fragments in the original key.
-  - [ ] Violin.
-  - [ ] Harp.
-  - [ ] Flute.
+  - [x] Violin: four strings with three finger positions each, Shift lowers a note to its flat.
+  - [x] Harp: fourteen strings and seven pedals that change a note on every string at once.
+  - [x] Flute: fingerings with six holes, half-closed holes for the flats, Shift plays an octave higher.
 - [ ] Level progression and scoring system.
   - [x] Star rating based on accuracy and rhythm.
   - [x] Note names on the staff and on the keys, for players who do not read music.
@@ -298,30 +298,31 @@ This project is developed as part of the Object-Oriented Programming course at t
 
 ### Requirements
 
-- [ ] Separate class declarations and implementations into `.h`/`.hpp` and `.cpp` files.
-- [ ] Implement a custom inheritance hierarchy containing at least one base class and three derived classes sharing the same base class.
-  - [ ] Virtual or pure virtual functions invoked through base-class pointers from a class containing a base-class pointer member.
-  - [ ] At least one meaningful virtual function specific to the application, excluding basic input/output and library rendering functions.
-  - [ ] Virtual constructors through the `clone()` mechanism.
-  - [ ] Virtual printing with a non-virtual interface.
-  - [ ] Invoke base-class constructors from derived-class constructors.
-- [ ] Implement a class containing a pointer to the base class.
-  - [ ] Correct copy construction and copy assignment using the copy-and-swap idiom.
-  - [ ] Meaningful downcasting using `dynamic_cast` or `std::dynamic_pointer_cast`.
-  - [ ] Smart pointers, where appropriate (recommended, optional).
-- [ ] Implement a custom exception hierarchy derived from `std::exception` or one of its derived classes.
-  - [ ] At least three exception classes representing distinct error categories.
-  - [ ] Meaningful use of `throw`, `try`, and `catch`.
-  - [ ] The exception hierarchy must be independent of the main inheritance hierarchy.
-- [ ] Static member functions and data members.
-- [ ] Standard Template Library (STL).
-- [ ] Appropriate use of `const`.
-- [ ] High-level member functions, minimizing unnecessary getters and setters.
+- [x] Separate class declarations and implementations into `.h`/`.hpp` and `.cpp` files.
+- [x] Implement a custom inheritance hierarchy containing at least one base class and three derived classes sharing the same base class.
+  - [x] Virtual or pure virtual functions invoked through base-class pointers from a class containing a base-class pointer member.
+  - [x] At least one meaningful virtual function specific to the application, excluding basic input/output and library rendering functions.
+  - [x] Virtual constructors through the `clone()` mechanism.
+  - [x] Virtual printing with a non-virtual interface.
+  - [x] Invoke base-class constructors from derived-class constructors.
+- [x] Implement a class containing a pointer to the base class.
+  - [x] Correct copy construction and copy assignment using the copy-and-swap idiom.
+  - [x] Meaningful downcasting using `dynamic_cast` or `std::dynamic_pointer_cast`.
+  - [x] Smart pointers, where appropriate (recommended, optional).
+- [x] Implement a custom exception hierarchy derived from `std::exception` or one of its derived classes.
+  - [x] At least three exception classes representing distinct error categories.
+  - [x] Meaningful use of `throw`, `try`, and `catch`.
+  - [x] The exception hierarchy must be independent of the main inheritance hierarchy.
+- [x] Static member functions and data members.
+  - `Note::keyLabel`, `InstrumentView::flashColor` and `Note::SEMITONES_IN_OCTAVE`.
+- [x] Standard Template Library (STL).
+- [x] Appropriate use of `const`.
+- [x] High-level member functions, minimizing unnecessary getters and setters.
 - [ ] Reach the required 75–78% threshold for original C++ code, excluding tests and following the course-specific calculation method.
-- [ ] Create a separate commit introducing a new fourth derived class, in addition to the three existing derived classes, without modifying the remaining code.
+- [x] Create a separate commit introducing a new fourth derived class, in addition to the three existing derived classes, without modifying the remaining code.
   - The new derived class must not be a previously deleted class.
   - The new class must be meaningfully integrated into the application.
-- [ ] Git version tag on the commit satisfying all requirements, such as `v0.2`.
+- [x] Git version tag on the commit satisfying all requirements, such as `v0.2`.
 - [ ] Code review #2 for two projects.
 
 ## Assignment 3
