@@ -317,5 +317,36 @@ int main(){
     pedalChallenge.useInstrument(hardHarp);
     result = pedalChallenge.press('D', 0.0);
     assert(result == PressResult::Correct);
+
+    const Flute flute = loadFlute("assets/instruments/flute.json");
+    assert(flute.chapter() == "A Breath of Dreams");
+    assert(flute.keyFor('D') == 57);
+    assert(flute.keyFor('E') == 56);
+    assert(flute.keyFor('P') == -1);
+    assert(flute.noteFor('D', true) == 69);
+    assert(flute.noteFor('P', true) == -1);
+
+    const std::unique_ptr<Instrument> fluteClone(flute.clone());
+    assert(fluteClone->chapter() == "A Breath of Dreams");
+    assert(fluteClone->noteFor('D', true) == 69);
+
+    const Fingering halfClosed('E', 2.5, laFlat);
+    assert(halfClosed.coverage(1) == 1.0);
+    assert(halfClosed.coverage(2) == 0.5);
+    assert(halfClosed.coverage(3) == 0.0);
+
+    const auto playOnFlute = [&](const std::string& path, const std::string& keys, const std::string& shift) {
+        Challenge fluteChallenge(loadMelody(path), flute, level);
+        for (std::size_t i = 0; i < keys.size(); i++) {
+            const PressResult pressed = fluteChallenge.press(keys[i], 0.0, shift[i] == '1');
+            assert(pressed == PressResult::Correct);
+        }
+        assert(fluteChallenge.isFinished());
+    };
+    
+    playOnFlute("assets/melodies/flute_easy.json",   "DDDSAKLA", "10000110");
+    playOnFlute("assets/melodies/flute_medium.json", "JJJFEAWE", "10000000");
+    playOnFlute("assets/melodies/flute_hard.json",   "JJJFEAWE", "10000000");
+
     return 0;
 }

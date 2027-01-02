@@ -1,0 +1,14 @@
+{
+  "chapter": "A Breath of Dreams",
+  "fingerings": [
+    { "key": "A", "closedHoles": 0, "name": "Do", "octave": 5, "accidental": "Natural" },
+    { "key": "W", "closedHoles": 1.5, "name": "Si", "octave": 4, "accidental": "Flat" },
+    { "key": "S", "closedHoles": 1, "name": "Si", "octave": 4, "accidental": "Natural" },
+    { "key": "E", "closedHoles": 2.5, "name": "La", "octave": 4, "accidental": "Flat" },
+    { "key": "D", "closedHoles": 2, "name": "La", "octave": 4, "accidental": "Natural" },
+    { "key": "F", "closedHoles": 3, "name": "Sol", "octave": 4, "accidental": "Natural" },
+    { "key": "J", "closedHoles": 4, "name": "Fa", "octave": 4, "accidental": "Natural" },
+    { "key": "K", "closedHoles": 5, "name": "Mi", "octave": 4, "accidental": "Natural" },
+    { "key": "L", "closedHoles": 6, "name": "Re", "octave": 4, "accidental": "Natural" }
+  ]
+}

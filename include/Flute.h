@@ -1,0 +1,21 @@
+#ifndef FLUTE_H
+#define FLUTE_H
+
+#include <string>
+#include <vector>
+#include "Fingering.h"
+#include "Instrument.h"
+
+class Flute: public Instrument {
+    private:
+        std::vector<Fingering> fingerings_;
+
+    public:
+        Flute(const std::string& chapter, const std::vector<Fingering>& fingerings);
+        Flute(const Flute& other);
+        int keyFor(char key) const override;
+        int shiftOffset() const override;
+        Flute* clone() const override;
+};
+
+#endif

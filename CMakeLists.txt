@@ -116,6 +116,8 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/ViolinString.cpp
         src/Violin.cpp
         src/Harp.cpp
+        src/Fingering.cpp
+        src/Flute.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )

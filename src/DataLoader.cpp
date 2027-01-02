@@ -147,3 +147,19 @@ Piano loadPiano(const std::string& path){
     
     return Piano(chapter, keyboard);
 }
+
+Flute loadFlute(const std::string& path){
+    const nlohmann::json data = readJsonFile(path);
+    const std::string chapter = data.at("chapter").get<std::string>();
+    std::vector<Fingering> fingerings;
+
+    for(const auto& fingering: data.at("fingerings")){
+        const char key = fingering.at("key").get<std::string>().at(0);
+        const double closedHoles = fingering.at("closedHoles").get<double>();
+        const Note note = noteFrom(fingering, Note::Duration::Quarter);
+
+        fingerings.push_back(Fingering(key, closedHoles, note));
+    }
+
+    return Flute(chapter, fingerings);
+}
