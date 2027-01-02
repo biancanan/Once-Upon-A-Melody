@@ -314,5 +314,18 @@ int main(){
     otherPiano = piano;
     assert(otherPiano.chapter() == "Echo of the Notes");
     assert(otherPiano.keyFor('S') == piano.keyFor('S'));
+
+    Harp hardHarp = loadHarp("assets/instruments/harp.json");
+    Challenge pedalChallenge(loadMelody("assets/melodies/harp_medium.json"), hardHarp, level);
+    result = pedalChallenge.press('N', 0.0);
+    assert(result == PressResult::Correct);
+    result = pedalChallenge.press('D', 0.0);
+    assert(result == PressResult::Wrong);
+
+    hardHarp.movePedal(siPedal);
+    hardHarp.movePedal(siPedal);
+    pedalChallenge.useInstrument(hardHarp);
+    result = pedalChallenge.press('D', 0.0);
+    assert(result == PressResult::Correct);
     return 0;
 }

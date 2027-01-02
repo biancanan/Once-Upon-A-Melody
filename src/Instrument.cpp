@@ -8,6 +8,10 @@ const std::string& Instrument::chapter() const {
 int Instrument::noteFor(char key, bool flat) const {
     int keyNumber = keyFor(key);
     if(keyNumber == -1) return -1;
-    if(flat) return keyNumber - 1;
+    if(flat) return keyNumber + shiftOffset();
     return keyNumber;
+}
+
+int Instrument::shiftOffset() const {
+    return 0;
 }

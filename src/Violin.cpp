@@ -17,6 +17,10 @@ const ViolinString& Violin::stringAt(std::size_t index) const {
     return strings_.at(index);
 }
 
+int Violin::shiftOffset() const {
+    return -1;
+}
+
 Violin::Violin(const Violin& other): Instrument(other), strings_(other.strings_) {}
 
 Violin& Violin::operator=(const Violin& other) {

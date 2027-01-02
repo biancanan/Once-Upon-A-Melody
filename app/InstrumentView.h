@@ -12,6 +12,7 @@ class InstrumentView {
 
     protected:
         static sf::Color flashColor(const sf::Color& normal, bool flashing, bool target, PressResult result, const Theme& theme);
+        static void drawCentered(sf::RenderWindow& window, sf::Text& text, sf::Vector2f center);
 
 };
 

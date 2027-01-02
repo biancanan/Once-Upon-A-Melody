@@ -19,6 +19,7 @@
 #include "Piano.h"
 #include "ButtonColumn.h"
 #include "ViolinView.h"
+#include "HarpView.h"
 
 namespace {
     constexpr int LOWEST_KEY = 42;
@@ -58,6 +59,7 @@ int main() {
 
        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
+        window.setKeyRepeatEnabled(false);
 
         PressResult lastResult = PressResult::Ignored;
         sf::Clock flashClock;
@@ -92,6 +94,11 @@ int main() {
                 const Violin violin = loadViolin(level.layoutPath());
                 instrumentView = std::make_unique<ViolinView>(240.f, 420.f, 800.f, 220.f, violin, textsObject.at("fingers").get<std::vector<std::string>>());
                 instrument = std::make_unique<Violin>(violin);
+            }
+            else if(instrumentName == "harp") {
+                const Harp harp = loadHarp(level.layoutPath());
+                instrumentView = std::make_unique<HarpView>(240.f, 420.f, 800.f, 220.f, harp);
+                instrument = std::make_unique<Harp>(harp);
             }
             else {
                 const Keyboard keyboard = loadKeyboard(level.layoutPath());
@@ -173,10 +180,15 @@ int main() {
                             skipText = true;
                         }
                     }
-                    else if (keyPressed->code == sf::Keyboard::Key::Tab) startInstrument(instrumentName == "piano" ? "violin" : "piano");
+                    else if (keyPressed->code == sf::Keyboard::Key::Tab) {
+                        if (instrumentName == "piano") startInstrument("violin");
+                        else if (instrumentName == "violin") startInstrument("harp");
+                        else startInstrument("piano");
+                    }
                     else if(keyPressed->code == sf::Keyboard::Key::N){
                     if(challenge.isFinished() && level.hasNext()){
                         startLevel(level.nextName());
+                        skipText = true;
                     }
                    }
 
@@ -186,10 +198,9 @@ int main() {
                     else if (textEntered->unicode < 128 && !player.isPlaying()) {
                         char c = static_cast<char>(std::toupper(static_cast<int>(textEntered->unicode)));
                         if (typedDigit != '\0') c = typedDigit;
-                        const bool flat = shiftHeld && instrumentName == "violin";
-                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds(), flat);
+                        lastResult = challenge.press(c, attemptClock.getElapsedTime().asSeconds(), shiftHeld);
                         lastKey = instrument->keyFor(c);
-                        sounds->play(instrument->noteFor(c, flat));
+                        sounds->play(instrument->noteFor(c, shiftHeld));
                         flashClock.restart();
                         }
                     }
@@ -197,6 +208,18 @@ int main() {
                     if (mousePressed->button == sf::Mouse::Button::Left) {
                         const sf::Vector2f point = window.mapPixelToCoords(mousePressed->position);
                         doAction(buttons.actionAt(point));
+                        auto* harp = dynamic_cast<Harp*>(instrument.get());
+                        auto* harpView = dynamic_cast<HarpView*>(instrumentView.get());
+
+                        if(harp != nullptr && harpView != nullptr) {
+                            const int pedal = harpView->pedalClicked(point);
+
+                            if(pedal != -1) {
+                                harp->movePedal(static_cast<std::size_t>(pedal));
+                                harpView->update(*harp);
+                                challenge.useInstrument(*harp);
+                            }
+                        }
                     }
                 }
             }

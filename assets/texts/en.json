@@ -13,10 +13,12 @@
   "fingers": ["open", "finger 1", "finger 2", "finger 3"],
   "labels": {
     "piano": "01 · PIANO · ",
-    "violin": "02 · VIOLIN · "
+    "violin": "02 · VIOLIN · ",
+    "harp": "03 · HARP · "
   },
   "hints": {
     "piano": "Press the letter written on a piano key to play its note",
-    "violin": "Each row of keys is a string: the first key is the open string, the next ones are fingers 1, 2, 3. Shift = flat"
+    "violin": "Each row of keys is a string: the first key is the open string, the next ones are fingers 1, 2, 3. Shift = flat",
+    "harp": "Press a letter to pluck its string. Click a pedal to make that note flat, natural or sharp on every string"
   }
 }

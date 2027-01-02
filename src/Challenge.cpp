@@ -29,6 +29,10 @@ bool Challenge::hasNextLevel() const {
     return level_.hasNext();
 }
 
+void Challenge::useInstrument(const Instrument& instrument){
+    instrument_.reset(instrument.clone());
+}
+
 PressResult Challenge::press(char key, double seconds, bool flat){
     if(this->isFinished()) return PressResult::Ignored;
     int currentKeyNumber = instrument_->noteFor(key,flat);

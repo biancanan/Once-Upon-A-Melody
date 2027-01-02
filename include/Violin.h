@@ -17,6 +17,7 @@ class Violin: public Instrument {
         const ViolinString& stringAt(std::size_t index) const;
         Violin(const Violin& other);
         Violin& operator=(const Violin& other);
+        int shiftOffset() const override;
         Violin* clone() const override;
 };
 

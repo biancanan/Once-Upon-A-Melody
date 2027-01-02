@@ -36,6 +36,18 @@ int Harp::keyFor(char key) const {
     return note.getKeyNumber() + pedals_.at(pedal);
 }
 
+std::size_t Harp::stringCount() const {
+    return strings_.size();
+}
+
+const Note& Harp::noteAt(std::size_t index) const {
+    return strings_.at(index);
+}
+
+char Harp::computerKeyAt(std::size_t index) const {
+    return keys_.at(index);
+}
+
 Harp* Harp::clone() const {
     return new Harp(*this);
 }

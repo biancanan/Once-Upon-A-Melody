@@ -5,13 +5,6 @@ namespace {
     constexpr unsigned NOTE_SIZE = 16;
     constexpr unsigned KEY_SIZE = 16;
     constexpr unsigned LABEL_SIZE = 16;
-
-    void drawCentered(sf::RenderWindow& window, sf::Text& text, sf::Vector2f center) {
-        const sf::FloatRect bounds = text.getLocalBounds();
-        text.setOrigin(bounds.position + bounds.size / 2.f);
-        text.setPosition(center);
-        window.draw(text);
-    }
 }
 
 ViolinView::ViolinView(float left, float top, float width, float height, const Violin& violin, const std::vector<std::string>& fingers): left_(left), top_(top), width_(width), height_(height), violin_(violin), fingers_(fingers){}
