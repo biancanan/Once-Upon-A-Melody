@@ -30,6 +30,17 @@ float HarpView::baseY() const {
     return top_ + height_ * 0.62f;
 }
 
+int HarpView::pedalClicked(sf::Vector2f point) const {
+    for(std::size_t slot = 0; slot < PEDAL_ORDER.size(); slot++){
+        if(pedalArea(slot).contains(point)) return static_cast<int>(PEDAL_ORDER.at(slot));
+    }
+    return -1;
+}
+
+void HarpView::update(const Harp& harp) {
+    harp_ = harp;
+}
+
 void HarpView::drawFrame(sf::RenderWindow& window, const Theme& theme) const {
     const sf::Color wood = theme.color("wood");
     sf::VertexArray curve(sf::PrimitiveType::TriangleStrip);

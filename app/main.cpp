@@ -59,6 +59,7 @@ int main() {
 
        sf::RenderWindow window(sf::VideoMode({1280u, 720u}), "My Window");
         window.setFramerateLimit(60);
+        window.setKeyRepeatEnabled(false);
 
         PressResult lastResult = PressResult::Ignored;
         sf::Clock flashClock;
@@ -187,6 +188,7 @@ int main() {
                     else if(keyPressed->code == sf::Keyboard::Key::N){
                     if(challenge.isFinished() && level.hasNext()){
                         startLevel(level.nextName());
+                        skipText = true;
                     }
                    }
 
@@ -206,6 +208,18 @@ int main() {
                     if (mousePressed->button == sf::Mouse::Button::Left) {
                         const sf::Vector2f point = window.mapPixelToCoords(mousePressed->position);
                         doAction(buttons.actionAt(point));
+                        auto* harp = dynamic_cast<Harp*>(instrument.get());
+                        auto* harpView = dynamic_cast<HarpView*>(instrumentView.get());
+
+                        if(harp != nullptr && harpView != nullptr) {
+                            const int pedal = harpView->pedalClicked(point);
+
+                            if(pedal != -1) {
+                                harp->movePedal(static_cast<std::size_t>(pedal));
+                                harpView->update(*harp);
+                                challenge.useInstrument(*harp);
+                            }
+                        }
                     }
                 }
             }

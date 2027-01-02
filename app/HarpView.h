@@ -22,6 +22,8 @@ class HarpView: public InstrumentView {
         void drawPedals(sf::RenderWindow& window, const Theme& theme) const;
 
     public:
+        int pedalClicked(sf::Vector2f point) const;
+        void update(const Harp& harp);
         HarpView(float left, float top, float width, float height, const Harp& harp);
         void draw(sf::RenderWindow& window, const Theme& theme, int flashKey, PressResult flashResult, int targetKey) const override;
 

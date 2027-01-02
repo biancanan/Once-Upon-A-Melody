@@ -40,6 +40,7 @@ class Challenge {
         int stars()const;
         std::size_t position() const;
         bool hasNextLevel() const;
+        void useInstrument(const Instrument& instrument);
 
         friend std::ostream& operator<<(std::ostream& os, const Challenge& challenge);
 
