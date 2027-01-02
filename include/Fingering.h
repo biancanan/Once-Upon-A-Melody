@@ -13,7 +13,7 @@ class Fingering {
     public:
         Fingering(char computerKey, double closedHoles, const Note& note);
         char computerKey() const;
-        bool usesComputerKey(char computerKey) const;
+        bool usesComputerKey(char pressedKey) const;
         double coverage(std::size_t hole) const;
         const Note& note() const;
 };

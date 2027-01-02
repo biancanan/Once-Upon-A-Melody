@@ -7,8 +7,8 @@ char Fingering::computerKey() const {
     return computerKey_;
 }
 
-bool Fingering::usesComputerKey(char computerKey) const {
-    return computerKey == computerKey_;
+bool Fingering::usesComputerKey(char pressedKey) const {
+    return pressedKey == computerKey_;
 }
 
 const Note& Fingering::note() const {

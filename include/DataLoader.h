@@ -10,7 +10,7 @@
 #include "Violin.h"
 #include "Harp.h"
 #include "Piano.h"
-#include "FLute.h"
+#include "Flute.h"
 
 Melody loadMelody(const std::string& path);
 Keyboard loadKeyboard(const std::string& path);
