@@ -7,14 +7,6 @@ int Piano::keyFor(char key) const {
 
 Piano::Piano(const Piano& other): Instrument(other), keyboard_(other.keyboard_) {}
 
-Piano& Piano::operator=(const Piano& other) {
-    if(this != &other) {
-        Instrument::operator=(other);
-        keyboard_ = other.keyboard_;
-    }
-
-    return *this;
-}
 Piano* Piano::clone() const {
     return new Piano(*this);
 }

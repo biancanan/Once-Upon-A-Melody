@@ -10,6 +10,7 @@
 #include "Violin.h"
 #include "Harp.h"
 #include "Piano.h"
+#include "Flute.h"
 
 Melody loadMelody(const std::string& path);
 Keyboard loadKeyboard(const std::string& path);
@@ -18,4 +19,6 @@ Level loadLevel(const std::string& path, const std::string& levelName);
 Violin loadViolin(const std::string& path);
 Harp loadHarp(const std::string& path);
 Piano loadPiano(const std::string& path);
+Flute loadFlute(const std::string& path);
+
 #endif

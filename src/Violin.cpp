@@ -23,13 +23,6 @@ int Violin::shiftOffset() const {
 
 Violin::Violin(const Violin& other): Instrument(other), strings_(other.strings_) {}
 
-Violin& Violin::operator=(const Violin& other) {
-    if(this != & other) {
-        Instrument::operator=(other);
-        strings_ = other.strings_;
-    }
-    return *this;
-}
 
 Violin* Violin::clone() const {
     return new Violin(*this);

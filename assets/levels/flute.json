@@ -1,0 +1,27 @@
+{
+  "easy": {
+    "melody": "assets/melodies/flute_easy.json",
+    "layout": "assets/instruments/flute.json",
+    "listens": 3,
+    "hideNotes": false,
+    "rhythmStar": false,
+    "next": "medium"
+  },
+  "medium": {
+    "melody": "assets/melodies/flute_medium.json",
+    "layout": "assets/instruments/flute.json",
+    "listens": 3,
+    "hideNotes": false,
+    "rhythmStar": false,
+    "next": "hard"
+  },
+  "hard": {
+    "melody": "assets/melodies/flute_hard.json",
+    "layout": "assets/instruments/flute.json",
+    "listens": 5,
+    "hideNotes": true,
+    "rhythmStar": true,
+    "next": ""
+  },
+  "tempoTolerance": 2.0
+}

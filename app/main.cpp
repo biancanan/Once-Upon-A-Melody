@@ -21,6 +21,7 @@
 #include "PianoFactory.h"
 #include "ViolinFactory.h"
 #include "HarpFactory.h"
+#include "FluteFactory.h"
 
 namespace {
     constexpr int LOWEST_KEY = 42;
@@ -40,6 +41,7 @@ int main() {
         factories["piano"] = std::make_unique<PianoFactory>();
         factories["violin"] = std::make_unique<ViolinFactory>(textsObject.at("fingers").get<std::vector<std::string>>());
         factories["harp"] = std::make_unique<HarpFactory>();
+        factories["flute"] = std::make_unique<FluteFactory>();
 
         std::string instrumentName = "piano";
         Level level = loadLevel("assets/levels/piano.json", "easy");

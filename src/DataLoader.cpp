@@ -56,6 +56,14 @@ namespace {
 
         return iterator->second;
     }
+
+    Note noteFrom(const nlohmann::json& data, Note::Duration duration) {
+        const Note::NoteName name = noteNameFrom(data.at("name").get<std::string>());
+        const int octave = data.at("octave").get<int>();
+        const Note::Accidental accidental = noteAccidentalFrom(data.at("accidental").get<std::string>());
+
+        return Note(name, octave, accidental, duration);
+    }
 }
 
 nlohmann::json readJsonFile(const std::string& path){
@@ -71,18 +79,10 @@ Melody loadMelody(const std::string& path){
     
     nlohmann::json data = readJsonFile(path);
     std::vector<Note> notes;
+
     for(const auto& item: data.at("notes")){
-        std::string nameText = item.at("name").get<std::string>();
-        int octave = item.at("octave").get<int>();
-        std::string accidentalText = item.at("accidental").get<std::string>();
-        std::string durationText = item.at("duration").get<std::string>();
-
-        Note::NoteName name = noteNameFrom(nameText);
-        Note::Accidental accidental = noteAccidentalFrom(accidentalText);
-        Note::Duration duration = noteDurationFrom(durationText);
-
-        Note note(name, octave, accidental, duration);
-        notes.push_back(note);
+        const Note::Duration duration = noteDurationFrom(item.at("duration").get<std::string>());
+        notes.push_back(noteFrom(item, duration));
     }
     std::string title = data.at("title").get<std::string>();
     int tempo = data.at("tempo").get<int>();
@@ -91,16 +91,7 @@ Melody loadMelody(const std::string& path){
 
 Keyboard loadKeyboard(const std::string& path){
     nlohmann::json data = readJsonFile(path);
-    const auto& lowestNoteObject = data.at("lowestNote");
-    std::string lowestNoteName = lowestNoteObject.at("name").get<std::string>();
-    int lowestNoteOctave = lowestNoteObject.at("octave").get<int>();
-    std::string lowestNoteAccidental = lowestNoteObject.at("accidental").get<std::string>();
-
-    Note::NoteName name = noteNameFrom(lowestNoteName);
-    Note::Accidental accidental = noteAccidentalFrom(lowestNoteAccidental);
-
-    Note lowestNote = Note(name, lowestNoteOctave, accidental, Note::Duration::Quarter);
-
+    const Note lowestNote = noteFrom(data.at("lowestNote"), Note::Duration::Quarter);
     std::string computerKeys = data.at("computerKeys").get<std::string>();
 
     return Keyboard(lowestNote, computerKeys);
@@ -117,21 +108,18 @@ Level loadLevel(const std::string& path, const std::string& levelName){
 }
 
 Violin loadViolin(const std::string& path){
-    nlohmann::json data =readJsonFile(path);
+    nlohmann::json data = readJsonFile(path);
     std::string chapter = data.at("chapter").get<std::string>();
     std::vector<ViolinString> strings;
+
     for(const auto& string: data.at("strings")){
         std::vector<Note> notes;
         std::string keys = string.at("keys").get<std::string>();
+
         for(const auto& note: string.at("notes")){
-            std::string nameString = note.at("name").get<std::string>();
-            int octave = note.at("octave").get<int>();
-            std::string accidentalString = note.at("accidental").get<std::string>();
-            Note::NoteName name = noteNameFrom(nameString);
-            Note::Accidental accidental = noteAccidentalFrom(accidentalString);
-            Note noteObject = Note(name, octave, accidental, Note::Duration::Quarter);
-            notes.push_back(noteObject);
+            notes.push_back(noteFrom(note, Note::Duration::Quarter));
         }
+
         ViolinString stringObject = ViolinString(keys, notes);
         strings.push_back(stringObject);
     }
@@ -146,12 +134,9 @@ Harp loadHarp(const std::string& path){
     std::vector<Note> strings;
 
     for(const auto& string: data.at("strings")){
-        Note::NoteName name = noteNameFrom(string.at("name").get<std::string>());
-        int octave = string.at("octave").get<int>();
-        Note::Accidental accidental = noteAccidentalFrom(string.at("accidental").get<std::string>());
-
-        strings.push_back(Note(name, octave, accidental, Note::Duration::Quarter));
+        strings.push_back(noteFrom(string, Note::Duration::Quarter));
     }
+
     return Harp(chapter, keys, strings);
 }
 
@@ -161,4 +146,20 @@ Piano loadPiano(const std::string& path){
     const Keyboard keyboard = loadKeyboard(path);
     
     return Piano(chapter, keyboard);
+}
+
+Flute loadFlute(const std::string& path){
+    const nlohmann::json data = readJsonFile(path);
+    const std::string chapter = data.at("chapter").get<std::string>();
+    std::vector<Fingering> fingerings;
+
+    for(const auto& fingering: data.at("fingerings")){
+        const char key = fingering.at("key").get<std::string>().at(0);
+        const double closedHoles = fingering.at("closedHoles").get<double>();
+        const Note note = noteFrom(fingering, Note::Duration::Quarter);
+
+        fingerings.push_back(Fingering(key, closedHoles, note));
+    }
+
+    return Flute(chapter, fingerings);
 }
